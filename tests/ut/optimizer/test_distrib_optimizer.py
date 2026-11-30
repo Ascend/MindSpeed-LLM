@@ -143,11 +143,18 @@ class TestDistributedOptimizer:
         monkeypatch.setattr(distrib_optimizer, 'partition_buckets', partition)
         ranges = [object() for _ in buffers]
         opt_ranges = [{'orig_group': {'params': params[:2]}}, {'orig_group': {'params': params[2:]}}]
-        main_groups = tuple([object()] for _ in range(5))
+        group_map = {params[0]: (0, 1), params[1]: (0, 0), params[2]: (1, 0)}
+        main_groups = (
+            [[params[0], params[1]], []],
+            [[], [params[2]]],
+            [[object(), object()], []],
+            [[], [object()]],
+            [[object(), object()], []],
+        )
         target = SimpleNamespace(
             _build_gbuf_range_map=mock.Mock(side_effect=ranges),
             _build_model_param_gbuf_map=mock.Mock(return_value=mock.sentinel.param_map),
-            _build_optimizer_group_ranges=mock.Mock(return_value=(mock.sentinel.group_map, opt_ranges)),
+            _build_optimizer_group_ranges=mock.Mock(return_value=(group_map, opt_ranges)),
             _build_model_and_main_param_groups=mock.Mock(return_value=main_groups),
         )
         chunks = [SimpleNamespace(ddp_config=SimpleNamespace(use_custom_fsdp=False))]
@@ -179,7 +186,13 @@ class TestDistributedOptimizer:
         target._build_model_and_main_param_groups.assert_called_once_with(
             ranges, mock.sentinel.param_map, opt_ranges, kwargs['config']
         )
-        assert target.model_param_group_index_map is mock.sentinel.group_map and target.opt_group_ranges is opt_ranges
+        assert target.model_param_group_index_map is group_map
+        assert target.model_param_group_index_map == {
+            params[0]: (0, 0),
+            params[1]: (0, 1),
+            params[2]: (1, 0),
+        }
+        assert target.opt_group_ranges is opt_ranges
         attributes = (
             'model_float16_groups',
             'model_fp32_groups',

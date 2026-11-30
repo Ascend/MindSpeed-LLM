@@ -18,34 +18,35 @@ from typing import Callable, Dict, List, Optional
 import torch.distributed
 from apex.optimizers import FusedAdam as Adam
 
-from megatron.training import get_args
 from megatron.core.distributed.param_and_grad_buffer import _ParamAndGradBuffer
 from megatron.core.optimizer.grad_scaler import MegatronGradScaler
 from megatron.core.optimizer import OptimizerConfig
 from megatron.core.optimizer.optimizer import MixedPrecisionOptimizer
 from megatron.core.distributed.param_and_grad_buffer import partition_buckets
-from mindspeed.core.memory.reuse_param.adaptor import reuse_fp32_param_distrib_optimizer_init_wrapper
 from megatron.core.optimizer.cpu_offloading import HybridDeviceOptimizer
 from megatron.core.transformer.module import MegatronModule
 from megatron.core.config_logger import has_config_logger_enabled, log_config_to_disk
+from mindspeed.core.memory.reuse_param.adaptor import reuse_fp32_param_distrib_optimizer_init_wrapper
 
 
 def distributed_optimizer_init(
-        self,
-        optimizer: torch.optim.Optimizer,
-        config: OptimizerConfig,
-        grad_scaler: MegatronGradScaler,
-        init_state_fn: Optional[Callable],
-        model_chunks: List[MegatronModule],
-        per_model_buffers: Dict[int, List[_ParamAndGradBuffer]],
-        data_parallel_group: torch.distributed.ProcessGroup,
-        data_parallel_group_gloo: Optional[torch.distributed.ProcessGroup],
-        data_parallel_group_idx: int,
-        distributed_optimizer_instance_id: int,
+    self,
+    optimizer: torch.optim.Optimizer,
+    config: OptimizerConfig,
+    grad_scaler: MegatronGradScaler,
+    init_state_fn: Optional[Callable],
+    model_chunks: List[MegatronModule],
+    per_model_buffers: Dict[int, List[_ParamAndGradBuffer]],
+    data_parallel_group: torch.distributed.ProcessGroup,
+    data_parallel_group_gloo: Optional[torch.distributed.ProcessGroup],
+    data_parallel_group_idx: int,
+    distributed_optimizer_instance_id: int,
 ):
     if has_config_logger_enabled(config):
         log_config_to_disk(config, locals(), prefix=type(self).__name__)
 
+    # 直接调用基类初始化，避免进入被替换的 DistributedOptimizer.__init__。
+    # pylint: disable-next=unnecessary-dunder-call
     MixedPrecisionOptimizer.__init__(self, optimizer, config, grad_scaler, init_state_fn)
     self.model_chunks = model_chunks
     self.ddp_config = self.model_chunks[0].ddp_config
@@ -55,10 +56,7 @@ def distributed_optimizer_init(
     self.distributed_optimizer_instance_id = distributed_optimizer_instance_id
 
     if not isinstance(optimizer, (Adam, HybridDeviceOptimizer)) and optimizer is not None:
-        raise ValueError(
-            "Only Adam and HybridDeviceOptimizer currently supported, "
-            "due to checkpointing requirements."
-        )
+        raise ValueError("Only Adam and HybridDeviceOptimizer currently supported, due to checkpointing requirements.")
 
     # when freezing sub-models we have no real optimizer
     # but still need a stub DistributedOptimizer class
@@ -95,18 +93,10 @@ def distributed_optimizer_init(
     self.per_bucket_numel_unpadded = []
     for buffer in self.buffers:
         self.per_bucket_numel.append(
-            {
-                (buffer.param_dtype, buffer.grad_dtype): [
-                    bucket.grad_data.numel() for bucket in buffer.buckets
-                ]
-            }
+            {(buffer.param_dtype, buffer.grad_dtype): [bucket.grad_data.numel() for bucket in buffer.buckets]}
         )
         self.per_bucket_numel_unpadded.append(
-            {
-                (buffer.param_dtype, buffer.grad_dtype): [
-                    bucket.numel_unpadded for bucket in buffer.buckets
-                ]
-            }
+            {(buffer.param_dtype, buffer.grad_dtype): [bucket.numel_unpadded for bucket in buffer.buckets]}
         )
         self.gbuf_ranges.append(self._build_gbuf_range_map(buffer, self.data_parallel_group))
     self.model_param_gbuf_map = self._build_model_param_gbuf_map(self.gbuf_ranges)
@@ -141,6 +131,12 @@ def distributed_optimizer_init(
         self.gbuf_ranges, self.model_param_gbuf_map, self.opt_group_ranges, config
     )
 
+    for group_index, (model_fp32_params, model_float16_params) in enumerate(
+        zip(self.model_fp32_groups, self.model_float16_groups)
+    ):
+        for group_order, model_param in enumerate([*model_fp32_params, *model_float16_params]):
+            self.model_param_group_index_map[model_param] = (group_index, group_order)
+
     if isinstance(self.optimizer, HybridDeviceOptimizer):
         self.optimizer = HybridDeviceOptimizer(
             params=[g["orig_group"] for g in self.opt_group_ranges], **self.optimizer.defaults
@@ -153,7 +149,6 @@ def distributed_optimizer_init(
 def distributed_optimizer_init_wrapper(fn):
     @wraps(fn)
     def wrapper(self, *args, **kwargs):
-
         distributed_optimizer_init(self, *args, **kwargs)
 
     return wrapper
@@ -163,6 +158,7 @@ def distributed_optimizer_init_for_reuse_fp32_wrapper(fn):
     @wraps(fn)
     def wrapper(self, *args, **kwargs):
         distributed_optimizer_init(self, *args, **kwargs)
+
     return reuse_fp32_param_distrib_optimizer_init_wrapper(wrapper)
 
 
@@ -180,32 +176,35 @@ def get_parameter_state_dp_zero_with_high_availability_wrapper(func):
 
         sorted_save_rank_list = sorted(save_rank_list)  # torch内部按照这种方式保存
         ti_to_si = self.get_index_map(self.ori_dp_list, sorted_save_rank_list, self.replica_num)
-        save_group_gloo = torch.distributed.new_group(sorted_save_rank_list, backend="gloo",
-                                                      use_local_synchronization=True)
+        save_group_gloo = torch.distributed.new_group(
+            sorted_save_rank_list, backend="gloo", use_local_synchronization=True
+        )
 
         # gather buffer res
         buffer_res_full_shard = []
         for shard_main_param_res_buffer in self.shard_main_param_res_buffers:
             if self.disable_gloo_group and global_rank == save_rank:
-                recv_tensors = [torch.empty(shard_main_param_res_buffer.numel(), dtype=torch.float16, device="cpu")
-                                for _ in range(len(save_rank_list))]
+                recv_tensors = [
+                    torch.empty(shard_main_param_res_buffer.numel(), dtype=torch.float16, device="cpu")
+                    for _ in range(len(save_rank_list))
+                ]
             elif global_rank == save_rank:
-                recv_tensors = [torch.empty((shard_main_param_res_buffer.numel(),), dtype=torch.float16, device="cpu")
-                                for _ in range(len(save_rank_list))]
+                recv_tensors = [
+                    torch.empty((shard_main_param_res_buffer.numel(),), dtype=torch.float16, device="cpu")
+                    for _ in range(len(save_rank_list))
+                ]
             else:
                 recv_tensors = None
 
             send_tensor = torch.empty((shard_main_param_res_buffer.numel(),), dtype=torch.float16, device="cpu")
-            send_tensor_bf16_view = torch.tensor(send_tensor.data.untyped_storage(), dtype=torch.bfloat16,
-                                                 device=send_tensor.device)
+            send_tensor_bf16_view = torch.tensor(
+                send_tensor.data.untyped_storage(), dtype=torch.bfloat16, device=send_tensor.device
+            )
             send_tensor_bf16_view.copy_(shard_main_param_res_buffer.detach().cpu())  # gather支持fp16
             if self.disable_gloo_group:
                 from mindspeed.utils import _gather_hccl
-                _gather_hccl(
-                    send_tensor,
-                    recv_tensors,
-                    self.data_parallel_group
-                )
+
+                _gather_hccl(send_tensor, recv_tensors, self.data_parallel_group)
             else:
                 torch.distributed.gather(
                     send_tensor,
@@ -218,12 +217,12 @@ def get_parameter_state_dp_zero_with_high_availability_wrapper(func):
                 for i in range(len(save_rank_list)):
                     res.append(recv_tensors[ti_to_si.get(i)])
                 if len(res) != len(recv_tensors):
-                    raise ValueError(
-                        "The length of received doesn`t match the expected number of receive tensors.")
+                    raise ValueError("The length of received doesn`t match the expected number of receive tensors.")
                 buffer_res_full_shard.append(torch.cat(res))
 
         state['shard_main_param_res'] = buffer_res_full_shard
         return state
+
     return wrapper
 
 
@@ -232,19 +231,24 @@ def get_parameter_state_dp_zero_wrapper(fn):
     In the context of scale-in training scenarios, have the replica rank with the fault perform
     an addition gather operation.
     """
+
     @wraps(fn)
     def wrapper(self):
         from mindspeed_llm.core.high_availability import elastic_training_common
+
         if not elastic_training_common.zit_scale_in_running_state():
             return fn(self)
         state = None
         if not elastic_training_common.zit_fault_rank_in_dp_cp_replica_group():
             state = fn(self)
-        if (elastic_training_common.zit_fault_rank_in_dp_cp_replica_group()
-                or elastic_training_common.zit_is_fault_replica_rank()):
+        if (
+            elastic_training_common.zit_fault_rank_in_dp_cp_replica_group()
+            or elastic_training_common.zit_is_fault_replica_rank()
+        ):
             dp_group_gloo = self.data_parallel_group_gloo
             self.data_parallel_group_gloo = elastic_training_common.zit_get_scale_in_dp_cp_replica_group_gloo()
             state = fn(self)
             self.data_parallel_group_gloo = dp_group_gloo
         return state
+
     return wrapper

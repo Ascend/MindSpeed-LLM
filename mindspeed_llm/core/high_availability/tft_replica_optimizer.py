@@ -577,6 +577,11 @@ class TTPReplicaOptimizer(DistributedOptimizer):
     def state_dict_memory(self):
         return self.state_dict()
 
+    def load_state_dict(self, state_dict):
+        if len(self.optimizer.state) == 0 and self.init_state_fn is not None:
+            self.init_state_fn(self.optimizer, self.config)
+        super().load_state_dict(state_dict)
+
     def load_state_dict_memory(self, state_dict):
         self.load_state_dict(state_dict)
 
