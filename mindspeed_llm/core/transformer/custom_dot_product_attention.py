@@ -41,6 +41,28 @@ except ImportError:
 ACTUAL_SEQ_LEN_THRESHOLD = 2048
 
 
+def varlen_valid_rows(actual_seq_len):
+    if isinstance(actual_seq_len, torch.Tensor):
+        if actual_seq_len.numel() == 0:
+            return None
+        return int(actual_seq_len.reshape(-1)[-1].item())
+    if isinstance(actual_seq_len, (list, tuple)):
+        flat = []
+
+        def flatten(x):
+            for e in x:
+                if isinstance(e, (list, tuple)):
+                    flatten(e)
+                else:
+                    flat.append(e)
+
+        flatten(actual_seq_len)
+        if not flat:
+            return None
+        return int(flat[-1])
+    return None
+
+
 class CustomDotProductAttentionImpl:
     """
     Implementation of dot product attention with non-CP (no context-parallel) support.
@@ -383,11 +405,20 @@ class CustomDotProductAttentionImpl:
                     elif args.shape_order == "BNSD":
                         query, key, value = [rearrange(x, 'b h s d -> b s h d') for x in [query, key, value]]
 
-                    topk_indices = topk_indices.unsqueeze(2)
-                    query_rope = rearrange(query_rope, 's b h d -> b s h d')
-                    key_rope = rearrange(key_rope, 's b h d -> b s h d')
-                    actual_seq_len = torch.tensor([query.shape[1]], dtype=torch.int32, device=query.device)
-                    key = key.view(-1).view(key.shape).contiguous()
+                    if args.shape_order == 'TND':
+                        query_rope = rearrange(query_rope, 's b h d -> (b s) h d')
+                        key_rope = rearrange(key_rope, 's b h d -> (b s) h d')
+                        if packed_seq_params is not None and packed_seq_params.cu_seqlens_q is not None:
+                            actual_seq_len = packed_seq_params.cu_seqlens_q.to(torch.int32)
+                        layout = 'TND'
+                        topk_indices = topk_indices.transpose(0, 1).contiguous()
+                    else:
+                        topk_indices = topk_indices.unsqueeze(2)
+                        query_rope = rearrange(query_rope, 's b h d -> b s h d')
+                        key_rope = rearrange(key_rope, 's b h d -> b s h d')
+                        actual_seq_len = torch.tensor([query.shape[1]], dtype=torch.int32, device=query.device)
+                        key = key.view(-1).view(key.shape).contiguous()
+                        layout = 'BSND'
 
                     output, softmax_max, softmax_sum, *_ = torch_npu.npu_sparse_flash_attention(
                         query,
@@ -401,8 +432,8 @@ class CustomDotProductAttentionImpl:
                         key_rope=key_rope,
                         scale_value=self.scale,
                         sparse_block_size=1,
-                        layout_query='BSND',
-                        layout_kv='BSND',
+                        layout_query=layout,
+                        layout_kv=layout,
                         sparse_mode=3,
                         attention_mode=2,  # 0: GQA/MHA, 1: MLA-naive, 2: MLA-absorb
                         return_softmax_lse=True,  # it must be True in training mode
@@ -463,6 +494,10 @@ class CustomDotProductAttentionImpl:
         # 9) Restore to canonical [S, B, H*Dh] layout expected by upper layers
         # ---------------------------------------------------------------------
         if args.shape_order == "TND":  # varlen FA
+            valid_rows = varlen_valid_rows(actual_seq_len)
+            if valid_rows is not None and 0 <= valid_rows < output.shape[0]:
+                row_ids = torch.arange(output.shape[0], device=output.device)
+                output = output.masked_fill((row_ids >= valid_rows).view(-1, 1, 1), 0)
             output = rearrange(output, '(b s) h d -> s b (h d)', s=seq_length)
         elif args.shape_order == "BNSD":
             output = rearrange(output, 'b h s d -> s b (h d)')

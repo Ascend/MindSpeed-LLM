@@ -1059,10 +1059,19 @@ def fused_lightning_indexer(
     layout_query='BSND',
     layout_key='BSND',
 ):
-    q = rearrange(q, 's b h d -> b s h d').to(torch.bfloat16)
-    k = rearrange(k, 's b h d -> b s h d').to(torch.bfloat16)
-    k = k.view(-1).view(k.shape).contiguous()
-    weights = rearrange(weights, 's b d -> b s d').to(torch.bfloat16)
+    if actual_seq_qlen is not None:
+        actual_seq_qlen = actual_seq_qlen.to(torch.int32)
+    if actual_seq_klen is not None:
+        actual_seq_klen = actual_seq_klen.to(torch.int32)
+    if layout_query == 'TND':
+        q = rearrange(q, 's b h d -> (b s) h d').to(torch.bfloat16)
+        k = rearrange(k, 's b h d -> (b s) h d').to(torch.bfloat16)
+        weights = rearrange(weights, 's b d -> (b s) d').to(torch.bfloat16)
+    else:
+        q = rearrange(q, 's b h d -> b s h d').to(torch.bfloat16)
+        k = rearrange(k, 's b h d -> b s h d').to(torch.bfloat16)
+        k = k.view(-1).view(k.shape).contiguous()
+        weights = rearrange(weights, 's b d -> b s d').to(torch.bfloat16)
 
     topk_indices, topk_score = torch_npu.npu_lightning_indexer(
         q,
@@ -1135,15 +1144,28 @@ def fused_sparse_lightning_indexer_kl_loss(
     next_tokens=65536,
 ):
     """NPU Sparse Lightning Indexer KL Divergence Loss Function"""
-    query, key, query_index, key_index, weights = [
-        x.transpose(0, 1) for x in [query, key, query_index, key_index, weights]
-    ]
-    topk_indices = topk_indices.unsqueeze(2)
-    if query_rope is not None:
-        query_rope, key_rope = [x.transpose(0, 1) for x in [query_rope, key_rope]]
+    if actual_seq_qlen is not None:
+        actual_seq_qlen = actual_seq_qlen.to(torch.int32)
+    if actual_seq_klen is not None:
+        actual_seq_klen = actual_seq_klen.to(torch.int32)
+    if layout == 'TND':
+        query, key, query_index, key_index = [
+            rearrange(x, 's b h d -> (b s) h d').contiguous() for x in [query, key, query_index, key_index]
+        ]
+        weights = rearrange(weights, 's b d -> (b s) d').contiguous()
+        topk_indices = topk_indices.transpose(0, 1).contiguous()
+        if query_rope is not None:
+            query_rope, key_rope = [rearrange(x, 's b h d -> (b s) h d').contiguous() for x in [query_rope, key_rope]]
+        num_tokens = query.shape[0]
+    else:
+        query, key, query_index, key_index, weights = [
+            x.transpose(0, 1) for x in [query, key, query_index, key_index, weights]
+        ]
+        topk_indices = topk_indices.unsqueeze(2)
+        if query_rope is not None:
+            query_rope, key_rope = [x.transpose(0, 1) for x in [query_rope, key_rope]]
+        num_tokens = query.shape[0] * query.shape[1]
 
-    bsz = query.shape[0]
-    sq = query.shape[1]
     loss = LILossTrain.apply(
         query,
         key,
@@ -1163,7 +1185,8 @@ def fused_sparse_lightning_indexer_kl_loss(
         pre_tokens,
         next_tokens,
     )
-    return loss / (sq * bsz)
+
+    return loss / num_tokens
 
 
 class LILossTrain(torch.autograd.Function):

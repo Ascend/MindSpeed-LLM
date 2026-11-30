@@ -500,6 +500,206 @@ class ReasoningTemplate(LFDefaultTemplate):
 
 
 @dataclass
+class GLM52Template(Template):
+    r"""GLM-5.2 chat template aligned with the official ``chat_template.jinja``."""
+
+    PREFIX: ClassVar[str] = "[gMASK]<sop>"
+    SYSTEM_TOKEN: ClassVar[str] = "<|system|>"
+    USER_TOKEN: ClassVar[str] = "<|user|>"
+    ASSISTANT_TOKEN: ClassVar[str] = "<|assistant|>"
+    OBSERVATION_TOKEN: ClassVar[str] = "<|observation|>"
+    THINKING_START: ClassVar[str] = "<think>"
+    THINKING_END: ClassVar[str] = "</think>"
+
+    def encode_oneturn(
+        self,
+        tokenizer: "PreTrainedTokenizer",
+        messages: List[Dict[str, Any]],
+        system: Optional[str] = None,
+        tools: Optional[str] = None,
+        cutoff_len: int = 1_000_000,
+        reserved_label_len: int = 1,
+    ) -> Tuple[List[int], List[int]]:
+        encoded_pairs = self._encode(tokenizer, messages, system, tools, cutoff_len, reserved_label_len)
+        if not encoded_pairs:
+            return [], []
+
+        prompt_ids = []
+        for source_ids, target_ids in encoded_pairs[:-1]:
+            prompt_ids += source_ids + target_ids
+        prompt_ids += encoded_pairs[-1][0]
+        return prompt_ids, encoded_pairs[-1][1]
+
+    def encode_multiturn(
+        self,
+        tokenizer: "PreTrainedTokenizer",
+        messages: List[Dict[str, Any]],
+        system: Optional[str] = None,
+        tools: Optional[str] = None,
+        cutoff_len: int = 1_000_000,
+        reserved_label_len: int = 1,
+    ) -> Sequence[Tuple[List[int], List[int]]]:
+        return self._encode(tokenizer, messages, system, tools, cutoff_len, reserved_label_len)
+
+    def _encode(
+        self,
+        tokenizer: "PreTrainedTokenizer",
+        messages: List[Dict[str, Any]],
+        system: Optional[str],
+        tools: Optional[str],
+        cutoff_len: int,
+        reserved_label_len: int,
+    ) -> Sequence[Tuple[List[int], List[int]]]:
+        messages = deepcopy(messages)
+        last_user_index = max(
+            (index for index, message in enumerate(messages) if message.get("role") == Role.USER.value),
+            default=-1,
+        )
+
+        source_text = self.PREFIX
+        if self.enable_thinking is not False:
+            effort = "High" if self.reasoning_effort == "high" else "Max"
+            source_text += f"{self.SYSTEM_TOKEN}Reasoning Effort: {effort}"
+        source_text += self._render_tools(tools)
+        if system:
+            source_text += self.SYSTEM_TOKEN + self._visible_text(system)
+
+        encoded_messages: List[List[int]] = []
+        previous_role = None
+        for index, message in enumerate(messages):
+            role = message.get("role")
+            if role == Role.USER.value:
+                source_text += self.USER_TOKEN + self._visible_text(message.get("content", ""))
+            elif role == Role.SYSTEM.value:
+                source_text += self.SYSTEM_TOKEN + self._visible_text(message.get("content", ""))
+            elif role in (Role.OBSERVATION.value, "tool"):
+                if previous_role not in (Role.OBSERVATION.value, "tool"):
+                    source_text += self.OBSERVATION_TOKEN
+                source_text += self._render_tool_response(message.get("content", ""))
+            elif role in (Role.ASSISTANT.value, Role.FUNCTION.value):
+                source_text += self.ASSISTANT_TOKEN
+                target_text = self._render_assistant(message, index, last_user_index)
+                encoded_messages.append(self._to_ids(tokenizer, source_text))
+                encoded_messages.append(self._to_ids(tokenizer, target_text))
+                source_text = ""
+            else:
+                raise NotImplementedError(f"GLM52Template: unsupported role {role!r}")
+            previous_role = role
+
+        return self._make_pairs(encoded_messages, cutoff_len, reserved_label_len)
+
+    def _to_ids(self, tokenizer: "PreTrainedTokenizer", text: str) -> List[int]:
+        return tokenizer.encode(text, add_special_tokens=False) if text else []
+
+    @classmethod
+    def _visible_text(cls, content: Any) -> str:
+        if isinstance(content, str):
+            return content
+        if isinstance(content, list):
+            parts = []
+            for item in content:
+                if isinstance(item, str):
+                    parts.append(item)
+                elif isinstance(item, dict) and item.get("type") == "text":
+                    parts.append(str(item.get("text", "")))
+                elif isinstance(item, dict) and item.get("type") in {
+                    "image",
+                    "image_url",
+                    "video",
+                    "video_url",
+                    "audio",
+                    "audio_url",
+                    "input_audio",
+                }:
+                    media_type = item["type"].replace("_url", "").replace("input_", "")
+                    parts.append(
+                        f"<reminder>You are unable to process this {media_type} because you don't have multi-modal "
+                        "input ability. Try different methods.</reminder>"
+                    )
+            return "".join(parts)
+        return "" if content is None else str(content)
+
+    def _render_assistant(self, message: Dict[str, Any], index: int, last_user_index: int) -> str:
+        content = self._visible_text(message.get("content", ""))
+        reasoning_content = message.get("reasoning_content")
+        if not isinstance(reasoning_content, str) and self.THINKING_END in content:
+            reasoning_content = content.split(self.THINKING_END)[0].split(self.THINKING_START)[-1]
+            content = content.split(self.THINKING_END)[-1]
+
+        preserve_history = not self.drop_thinking
+        if isinstance(reasoning_content, str) and (preserve_history or index > last_user_index):
+            rendered = self.THINKING_START + reasoning_content + self.THINKING_END
+        else:
+            rendered = self.THINKING_START + self.THINKING_END
+
+        tool_calls = message.get("tool_calls")
+        if message.get("role") == Role.FUNCTION.value and not tool_calls:
+            try:
+                tool_calls = json.loads(content)
+                content = ""
+            except (TypeError, json.JSONDecodeError):
+                tool_calls = []
+        if content.strip():
+            rendered += content.strip()
+        for tool_call in tool_calls or []:
+            function = tool_call.get("function", tool_call)
+            arguments = function.get("arguments", {})
+            if isinstance(arguments, str):
+                try:
+                    arguments = json.loads(arguments)
+                except json.JSONDecodeError:
+                    arguments = {}
+            rendered += f"<tool_call>{function.get('name', '')}"
+            for key, value in arguments.items():
+                value_text = value if isinstance(value, str) else json.dumps(value, ensure_ascii=False)
+                rendered += f"<arg_key>{key}</arg_key><arg_value>{value_text}</arg_value>"
+            rendered += "</tool_call>"
+        return rendered
+
+    @classmethod
+    def _render_tool_response(cls, content: Any) -> str:
+        if isinstance(content, str):
+            return f"<tool_response>{content}</tool_response>"
+        if isinstance(content, list) and content and isinstance(content[0], dict):
+            if content[0].get("type") == "tool_reference":
+                return "<tool_response></tool_response>"
+            if "output" in content[0]:
+                return "".join(f"<tool_response>{item.get('output', '')}</tool_response>" for item in content)
+        return f"<tool_response>{cls._visible_text(content)}</tool_response>"
+
+    @classmethod
+    def _render_tools(cls, tools: Optional[str]) -> str:
+        if not tools:
+            return ""
+        try:
+            parsed_tools = json.loads(tools) if isinstance(tools, str) else tools
+        except json.JSONDecodeError as error:
+            raise ValueError("GLM52Template: tools must be valid JSON.") from error
+        if not parsed_tools:
+            return ""
+
+        tool_lines = []
+        for tool in parsed_tools:
+            function = tool.get("function", tool)
+            if function.get("defer_loading"):
+                continue
+            function = {key: value for key, value in function.items() if key not in ("defer_loading", "strict")}
+            tool_lines.append(json.dumps(function, ensure_ascii=False))
+
+        if not tool_lines:
+            return ""
+        return (
+            f"{cls.SYSTEM_TOKEN}\n# Tools\n\n"
+            "You may call one or more functions to assist with the user query.\n\n"
+            "You are provided with function signatures within <tools></tools> XML tags:\n<tools>\n"
+            + "\n".join(tool_lines)
+            + "\n</tools>\n\nFor each function call, output the function name and arguments within the following "
+            "XML format:\n<tool_call>{function-name}<arg_key>{arg-key-1}</arg_key><arg_value>{arg-value-1}"
+            "</arg_value><arg_key>{arg-key-2}</arg_key><arg_value>{arg-value-2}</arg_value>...</tool_call>"
+        )
+
+
+@dataclass
 class DeepSeek4Template(LFDefaultTemplate):
     # ------------------------------------------------------------------
     # V4 special tokens.
@@ -1212,6 +1412,10 @@ def register_custom_template(
 ) -> str:
     if name in templates:
         if name == 'deepseek4' and reasoning_effort is not None:
+            templates[name].reasoning_effort = reasoning_effort
+            templates[name].drop_thinking = drop_thinking
+        elif name == 'glm52':
+            templates[name].enable_thinking = enable_thinking
             templates[name].reasoning_effort = reasoning_effort
             templates[name].drop_thinking = drop_thinking
         return name

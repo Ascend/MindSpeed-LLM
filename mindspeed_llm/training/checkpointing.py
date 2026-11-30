@@ -111,6 +111,43 @@ def _load_base_checkpoint_wrapper(fn):
     return wrapper
 
 
+def swap_optimizer_states_to_device(train_args, skip_check=None):
+    # With swap_optimizer, device-side states are empty placeholders; swapping
+    # them back to device before load/save avoids copying into/from a NULL ptr.
+    if skip_check is not None:
+        if getattr(train_args, skip_check, False):
+            return []
+    elif getattr(train_args, "finetune", False) or getattr(train_args, "no_load_optim", False):
+        return []
+    if not getattr(train_args, "swap_optimizer", False):
+        return []
+    from mindspeed.core.optimizer.swap_optimizer.swap_optimizer import SwapDistributedOptimizer
+
+    params = [p for p, s in SwapDistributedOptimizer.param_to_cpu_states_map.items() if s]
+    for p in params:
+        SwapDistributedOptimizer.swap_tensors_to_device(p)
+    return params
+
+
+def swap_optimizer_states_to_host(params):
+    from mindspeed.core.optimizer.swap_optimizer.swap_optimizer import SwapDistributedOptimizer
+
+    for p in params:
+        SwapDistributedOptimizer.swap_tensors_to_host(p)
+
+
+def refresh_swap_param_group_map():
+    # Rebuild param -> param_group map after swapping back to host.
+    from mindspeed.core.optimizer.swap_optimizer.swap_optimizer import SwapDistributedOptimizer
+
+    for op in SwapDistributedOptimizer.ALL_OPTIMIZER:
+        inner = op.optimizer
+        inner.param_to_group_map = {}
+        for group in inner.param_groups:
+            for p in group['params']:
+                inner.param_to_group_map[p] = group
+
+
 def load_checkpoint_wrapper(fn):
     """
     Wrapper for loading checkpoint with loose loading support.
@@ -138,7 +175,15 @@ def load_checkpoint_wrapper(fn):
         args_ = get_args()
         if not getattr(args_, "use_torch_fsdp2", False):
             ddp_model = unwrap_model(ddp_model)
-        return fn(ddp_model, optimizer, opt_param_scheduler, strict=strict, *args, **kwargs)
+        # swap_optimizer fix: move optimizer states to device before load, back to host after.
+        swapped_params = swap_optimizer_states_to_device(args_)
+
+        try:
+            return fn(ddp_model, optimizer, opt_param_scheduler, strict=strict, *args, **kwargs)
+        finally:
+            if swapped_params:
+                swap_optimizer_states_to_host(swapped_params)
+                refresh_swap_param_group_map()
 
     return wrapper
 
@@ -277,7 +322,14 @@ def save_checkpoint_wrapper(fn):
         ):
             optim_checkpoint_name = get_distributed_optimizer_checkpoint_name(checkpoint_name)
             ensure_directory_exists(optim_checkpoint_name)
-            optimizer.save_parameter_state(optim_checkpoint_name)
+            # swap_optimizer fix: states live on host; swap to device so
+            # get_parameter_state_dp_zero reads valid data, then swap back.
+            swapped_save_params = swap_optimizer_states_to_device(args, skip_check="no_save_optim")
+            try:
+                optimizer.save_parameter_state(optim_checkpoint_name)
+            finally:
+                if swapped_save_params:
+                    swap_optimizer_states_to_host(swapped_save_params)
 
         # Async save is only supported for distributed + torch_dist format.
         async_save_request = None

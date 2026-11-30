@@ -149,6 +149,7 @@ def add_data_args(parser):
             'qwen_lf',
             'gpt_oss',
             'deepseek4',
+            'glm52',
         ],
         help='Which template to use for constructing prompts in training.e.g., "qwen"',
     )

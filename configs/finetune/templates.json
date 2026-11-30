@@ -229,6 +229,19 @@
     "template_class": "ReasoningTemplate"
   },
   {
+    "name": "glm52",
+    "stop_words": [
+      "<|user|>",
+      "<|observation|>"
+    ],
+    "thought_words": [
+      "<think>",
+      "</think>"
+    ],
+    "efficient_eos": true,
+    "template_class": "GLM52Template"
+  },
+  {
     "name": "chatml",
     "format_user": {
       "slots": [
