@@ -1,4 +1,3 @@
-# Copyright 2024 Huawei Technologies Co., Ltd.
 #
 # This file is derived from modeling_deepseek_v4.py in the HuggingFace
 # Transformers project (Copyright 2026 The HuggingFace Inc. team. All
@@ -6,6 +5,7 @@
 # https://github.com/huggingface/transformers), and adapted for FSDP2
 # training on Ascend NPU in MindSpeed-LLM.
 #
+# Copyright 2024 Huawei Technologies Co., Ltd.
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
 # You may obtain a copy of the License at

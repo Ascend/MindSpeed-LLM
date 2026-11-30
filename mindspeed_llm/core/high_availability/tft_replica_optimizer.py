@@ -1,8 +1,8 @@
-# Copyright 2024 Huawei Technologies Co., Ltd.
 # Copyright (c) 2024, NVIDIA CORPORATION. All rights reserved.
 # Modifications Copyright (c) Huawei Technologies Co., Ltd. 2025-2025. All rights reserved.
 # Modification description：Modify DistributedOptimizer for MindIo.
 
+# Copyright 2024 Huawei Technologies Co., Ltd.
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
 # You may obtain a copy of the License at
