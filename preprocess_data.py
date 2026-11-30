@@ -490,8 +490,14 @@ def main():
             )
             params = [args_, subset, tokenizer, splitter]
             params_list.append(params)
-        with multiprocessing.Pool() as pool:
-            sub_idx_files = pool.map(handle_subset, params_list)
+        # Use close+join instead of `with Pool`: Pool.__exit__ terminates forked
+        # workers (which carry torch_npu(acl) background-thread locks copied at
+        # fork time) with SIGTERM, causing a dead-lock / zombie-storm.
+        # pylint: disable-next=consider-using-with
+        pool = multiprocessing.Pool()
+        sub_idx_files = pool.map(handle_subset, params_list)
+        pool.close()
+        pool.join()
 
         output_idx_files = {}
         for key in sub_idx_files[0].keys():
