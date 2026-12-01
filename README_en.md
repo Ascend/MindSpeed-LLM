@@ -410,6 +410,7 @@ MindSpeed LLM released version maintenance policy:
 
 | MindSpeed LLM Version | Corresponding Tag | Maintenance Policy | Current Status | Release Date | Next Status | EOL Date |
 | --------------------- | ------------| ------------ | ------------ | ------------ | ---------------------- | ----------- |
+| 26.2.0                | v26.2.0      | Regular release     | Development         | Expected to be released on Sep. 30, 2026   | Expected to enter no-maintenance status starting Mar. 30, 2027 |             |
 | 26.1.0                | v26.1.0      | Regular release     | Development         | Expected to be released on Jun. 30, 2026   | Expected to enter no-maintenance status starting Dec. 30, 2026 |             |
 | 26.0.0                | v26.0.0      | Regular release     | Maintenance         | Mar. 30, 2026   | Expected to enter no-maintenance status starting Sep. 30, 2026    |             |
 | 2.3.0                 | v2.3.0       | Regular release     | Maintenance         | Dec. 30, 2025   | Expected to enter no-maintenance status starting Jun. 30, 2026   |             |
