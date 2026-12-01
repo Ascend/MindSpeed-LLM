@@ -24,19 +24,14 @@ env:
   target_branch: ${{ atomgit.event.pull_request.base.ref }}
   org_name: "Ascend"
 
-permissions:
-  project: read
-  repository: read
-  id-token: write
-  pr: write
-  note: write
-  action: read
-
 stages:
   stage_1:
     name: only_doc
     jobs:
       Detect_file_changes:
+        permissions:
+          pr: read
+          repository: read
         name: Detect_file_changes
         runs-on: [self-hosted, default, x86, cpu=2]
         container:
@@ -94,6 +89,9 @@ stages:
               overwrite: true
 
       associate_pr_comment:
+        permissions:
+          repository: read
+          action: read
         name: associate_pr_comment
         select: selected_by_default
         runs-on: [ self-hosted, default, x86, cpu=2 ]
@@ -145,6 +143,9 @@ stages:
               SKIP: clang-tidy
 
       sca-pr:
+        permissions:
+          repository: read
+          id-token: write
         if : ${{ jobs.Detect_file_changes.outputs.need_build_ut == 'yes' }}
         runs-on: [ self-hosted, default, x86, cpu=2 ]
         steps:
@@ -156,6 +157,9 @@ stages:
               project-name: MindSpeed
 
       malicious-scan:
+        permissions:
+          repository: read
+          id-token: write
         if : ${{ jobs.Detect_file_changes.outputs.need_build_ut == 'yes' }}
         runs-on: [ self-hosted, default, x86, cpu=2 ]
         steps:
@@ -197,6 +201,9 @@ stages:
 post:
   jobs:
     query_pipeline:
+      permissions:
+        repository: read
+        action: read
       steps:
         - name: query_pipeline
           id: query_pipeline
