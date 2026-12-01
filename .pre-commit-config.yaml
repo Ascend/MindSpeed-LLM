@@ -6,28 +6,19 @@ ci:
   autofix_prs: false
   autoupdate_schedule: monthly
 
-# Use the manual stage for the license changes in !5271.
-# Remove these per-hook overrides to restore automatic checks.
 repos:
   # pre-commit basic checks
   - repo: https://gitcode.com/pre-commit/pre-commit-hooks
     rev: v4.6.0
     hooks:
       - id: trailing-whitespace
-        stages: [manual]
       - id: end-of-file-fixer
-        stages: [manual]
       - id: check-yaml
-        stages: [manual]
         args: ["--allow-multiple-documents"]
       - id: check-added-large-files
-        stages: [manual]
       - id: check-merge-conflict
-        stages: [manual]
       - id: detect-private-key
-        stages: [manual]
       - id: check-json
-        stages: [manual]
 
   # -------------------------- Python Core Checks --------------------------
   # Ruff: load configuration from pre-commit/pyproject.toml
@@ -35,11 +26,9 @@ repos:
     rev: v0.14.14
     hooks:
       - id: ruff-check
-        stages: [manual]
         args: ["--config", "pre-commit/pyproject.toml", "--output-format", "github", "--fix"]
         types: [python]
       - id: ruff-format
-        stages: [manual]
         args: ["--config", "pre-commit/pyproject.toml"]
         types: [python]
         exclude: ^mindspeed_llm/training/training\.py$
@@ -49,7 +38,6 @@ repos:
     rev: v2.4.1
     hooks:
       - id: codespell
-        stages: [manual]
         args: [
             "-L",
             "CANN,cann,NNAL,nnal,ASCEND,ascend,EnQue,CopyIn,ArchType,AND,ND,tbe,copyin,alog",
@@ -62,7 +50,6 @@ repos:
     rev: v4.0.5
     hooks:
       - id: pylint
-        stages: [manual]
         name: pylint (Python code quality check)
         types: [python]
         args: ["--rcfile=pre-commit/pyproject.toml"]
@@ -73,7 +60,6 @@ repos:
     rev: 1.9.4
     hooks:
       - id: bandit
-        stages: [manual]
         name: bandit (Python security vulnerability scan)
         types: [python]
         args: [
@@ -86,7 +72,6 @@ repos:
     rev: v1.32.0
     hooks:
       - id: typos
-        stages: [manual]
         args: ["--force-exclude", "--config", "pre-commit/typos.toml"]
 
   #--------------- C++ Core Checks ---------------------------------------------
@@ -94,7 +79,6 @@ repos:
     rev: v18.1.8
     hooks:
       - id: clang-format
-        stages: [manual]
         files: \.(c|h|cpp|hpp|cc|hh|cxx|hxx)$
         args:
           - "--style=file"  # Load .clang-format configuration file
@@ -104,7 +88,6 @@ repos:
   - repo: local
     hooks:
       - id: gitleaks-offline-scan
-        stages: [manual]
         name: Gitleaks Secret Scan(Local Binary)
         entry: ./gitleaks
         language: system
@@ -114,3 +97,4 @@ repos:
           - --verbose
           - --redact
           - --config=pre-commit/.gitleaks.toml
+        stages: [pre-commit]
