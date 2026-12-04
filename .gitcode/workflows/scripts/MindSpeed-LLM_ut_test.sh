@@ -19,11 +19,19 @@ cp -r megatron "${WORKSPACE}"/CODE/
 cd ..
 
 if [ ${branch} == "master" ]; then
-    TORCHAO_ASCEND_TAG="${TORCHAO_ASCEND_TAG:-TorchAO-Ascend-CI-1120}"
-    git clone --depth 1 -b "${TORCHAO_ASCEND_TAG}" \
-        https://gitcode.com/Ascend/torchao-ascend.git "${WORKSPACE}/torchao-ascend"
-    pip install -e "${WORKSPACE}/torchao-ascend" --no-build-isolation --no-deps
-    echo "[CI] torchao-ascend pinned: ${TORCHAO_ASCEND_TAG} @ $(git -C "${WORKSPACE}/torchao-ascend" rev-parse HEAD)"
+    TORCHAO_ASCEND_VERSION="${TORCHAO_ASCEND_VERSION:-0.18.0.dev20261129160855}"
+    # --no-deps keeps the pinned torch/torch_npu intact: the nightly wheel
+    # declares torch>=2.11.0, which this repo's base environment may not use.
+    TORCHAO_ASCEND_URL="https://ascend.devcloud.huaweicloud.com/pypi/nightly/torchao-ascend/torchao_ascend-${TORCHAO_ASCEND_VERSION}-py3-none-any.whl"
+    if pip install --no-deps "${TORCHAO_ASCEND_URL}"; then
+        echo "[CI] torchao-ascend pinned: torchao_ascend-${TORCHAO_ASCEND_VERSION}"
+    else
+        echo "[CI][ERROR] failed to install torchao_ascend-${TORCHAO_ASCEND_VERSION} from ${TORCHAO_ASCEND_URL}"
+        echo "[CI][HINT] the nightly index may have rotated this build; check"
+        echo "[CI][HINT] https://ascend.devcloud.huaweicloud.com/pypi/nightly/torchao-ascend/"
+        echo "[CI][HINT] and re-run with TORCHAO_ASCEND_VERSION set to an available build"
+        exit 1
+    fi
 
     git clone https://gitcode.com/Ascend/FSDPTurbo.git
     cd FSDPTurbo
