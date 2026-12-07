@@ -17,7 +17,7 @@ MindSpeed-LLM is a distributed training suite for large language models tailored
 
 ## Supported Tags and Dockerfile Links
 
-Tags of MindSpeed-LLM **26.1.0 and later** follow this format: `v{MindSpeed LLM Version}-cann{CANN Version}-torch_npu{TorchNPU Version}-{ChipType}-{OS}-py{Python Version}`. Historical tags of **26.0.0 and earlier** use a different naming scheme without the `v` prefix and without the CANN and TorchNPU segments; see [Supported Tags](https://gitcode.com/Ascend/MindSpeed-LLM/blob/master/docker/supported_tags.md) for the full list.
+Tags of MindSpeed-LLM **26.1.0 and later** follow this format: `v{MindSpeed LLM Version}-cann{CANN Version}-torch_npu{TorchNPU Version}-{ChipType}-{OS}-py{Python Version}`. Historical tags of **26.0.0 and earlier** use a different naming scheme without the `v` prefix and without the CANN and TorchNPU version segments. See [Supported Tags](https://gitcode.com/Ascend/MindSpeed-LLM/blob/master/docker/supported_tags.md) for the full list.
 
 | Field | Example Value | Description |
 | ------ | ------ | -------- |
@@ -48,6 +48,8 @@ The following table lists all multi-architecture image tags for the latest MindS
 `docker/Dockerfile`
 
 ## Project Directory Structure Specification
+
+Docker project directories follow a clear hierarchical structure for easy maintenance and extension.
 
 ### Directory Structure
 
@@ -90,7 +92,7 @@ The `image_build.sh` script supports flexible parameter configuration. Its defau
 
 **Note:** The latest published image tags and `image_build.sh` cover `910b` (Atlas A2 training products), `a3` (Atlas A3 training products), and `950` (Ascend 950 series products).
 
-### Basic Build Examples
+#### Basic Build Examples
 
 Only pass the parameters that need to be changed. Any omitted parameters use the defaults listed above.
 
@@ -237,7 +239,6 @@ docker run -it \
 | Python | 3.12 |
 | PyTorch | 2.10.0 |
 | TorchNPU | 26.2.0 |
-| torch-npu package | 2.10.0.post7 |
 | Triton-Ascend | 3.6.0 |
 | MindSpeed LLM | 26.2.0 |
 

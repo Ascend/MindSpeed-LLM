@@ -1,6 +1,6 @@
 # LU-LoRA Fine-Tuning Introduction
 
-Local-update LoRA (LU-LoRA) is a novel parameter-efficient fine-tuning (PEFT) method. Compared with full fine-tuning and PEFT methods such as LoRA, it significantly reduces memory usage and speeds up fine-tuning. This method combines local learning rules with the parameter-efficient LoRA method in an effective way. Figure 1a shows the conventional method that updates adapters through backpropagation. LU-LoRA proposes replacing backpropagation-based weight updates with local updates in some adapters. The overall scheme is shown in Figure 1b.
+Local-update LoRA (LU-LoRA) is a novel parameter-efficient fine-tuning (PEFT) method. Compared with full fine-tuning and PEFT methods such as LoRA, it significantly reduces memory usage and shortens the fine-tuning time. This method combines local learning rules with the parameter-efficient LoRA method in an effective way. Figure 1a shows the conventional method that updates adapters through backpropagation. LU-LoRA proposes replacing backpropagation-based weight updates with local updates in some adapters. The overall scheme is shown in Figure 1b.
 
 ## How LU-LoRA Works
 
@@ -102,7 +102,7 @@ After LU-LoRA fine-tuning, the obtained LU-LoRA weights differ from the base wei
 
 #### Merging LU-LoRA Weights and Converting Them to Hugging Face Weights
 
-If you want to merge LU-LoRA weights and convert them to the Hugging Face format, you can use the same LoRA conversion command:
+If you want to merge LU-LoRA weights and convert them to the Hugging Face (HF) format, you can use the same LoRA conversion command:
 
 ```shell
 source /usr/local/Ascend/cann/set_env.sh # Replace this with the actual Toolkit installation path
@@ -122,7 +122,7 @@ python convert_ckpt_v2.py \
 The example launch script is as follows:
 
 ```shell
-# Start the job
+#Start the job
 bash tests/poc/llama2/ckpt_convert_llama2_mcore2hf_lora.sh
 ```
 
@@ -145,7 +145,7 @@ CHECKPOINT="./model_weights/llama-2-7b-mcore"
 CHECKPOINT_LORA="./ckpt/llama-2-7b-lora/"
 TOKENIZER_PATH="./model_from_hf/llama-2-7b-hf/"
 
-# Start the job
+#Start the job
 # For script content, see: https://gitcode.com/Ascend/MindSpeed-LLM/blob/26.0.0/examples/mcore/llama2/generate_llama2_7b_lora_ptd.sh
 bash examples/mcore/llama2/generate_llama2_7b_lora_ptd.sh
 ```

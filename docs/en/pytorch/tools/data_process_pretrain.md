@@ -1,5 +1,7 @@
 # Pretraining Dataset Processing
 
+This document describes pretraining dataset processing, covering common pretraining datasets, dataset download methods, the preprocessing script and the Parameters section, and the processing results. It applies if you need to prepare datasets for LLM pretraining.
+
 ## Common Pretraining Datasets
 
 - [Alpaca Dataset](https://huggingface.co/datasets/tatsu-lab/alpaca)
@@ -48,7 +50,7 @@ bash tests/poc/llama2/data_convert_llama2_pretrain.sh
 
 `--input`
 
-You can point this parameter to a dataset directory or a specific file. If you pass a directory, the tool processes all files. It supports `.parquet`, `.csv`, `.json`, `.jsonl`, `.txt`, and `.arrow` formats. Data in the same folder must use the same format.
+You can point this parameter to a dataset directory or a specific file. If you pass a directory, the tool processes all files. It supports `.parquet`, `.csv`, `.json`, `.jsonl`, and `.arrow` formats. Data in the same folder must use the same format.
 
 `--tokenizer-type`
 
@@ -89,7 +91,7 @@ This parameter sets the number of processes that handle the dataset simultaneous
 
 `--n-subs`
 
-This parameter accelerates preprocessing for large datasets. When you need to preprocess a large dataset, set `--n-subs` to enable parallel processing. The preprocessing step splits the original dataset into `n-subs` subsets, processes the subsets in parallel, and then merges the results. Add this parameter when the dataset is larger than 1 GB.
+This parameter accelerates preprocessing for large datasets. When you need to preprocess a large dataset, you can speed it up through parallel processing: set `--n-subs` to the number of parallel processes. The preprocessing step splits the original dataset into `n-subs` subsets, processes the subsets in parallel, and then merges the results. Add this parameter when the dataset is larger than 1 GB.
 
 ### Processing Results
 

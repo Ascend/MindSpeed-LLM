@@ -51,7 +51,7 @@ The measured pretraining performance of MindSpeed LLM is as follows.
 <table>
   <thead>
     <tr>
-      <th>Scheme Type</th>
+      <th>Scheme Name</th>
       <th>MCore</th>
       <th>Released</th>
       <th>Contributor</th>
@@ -256,7 +256,7 @@ The measured instruction fine-tuning performance of MindSpeed LLM is as follows.
   <tr>
     <th>Model</th>
     <th>Hardware</th>
-    <th>Cluster</th>
+    <th>Cluster Size</th>
     <th>Scheme</th>
     <th>Sequence</th>
     <th>Throughput (Tokens/s)</th>
@@ -281,7 +281,7 @@ The measured instruction fine-tuning performance of MindSpeed LLM is as follows.
     <td rowspan="1">DeepSeek-V3-671B</td>
     <td rowspan="1">Atlas 900 A2 PODc</td>
     <td rowspan="1">8x8</td>
-    <td>LoRA</td>
+    <td>LoRA fine-tuning</td>
     <td><a href="../../../../examples/mcore/deepseek3/tune_deepseek3_671b_4k_lora_ptd.sh">4K</a></td>
     <td>978.914</td>
   </tr>
@@ -326,7 +326,7 @@ The measured instruction fine-tuning performance of MindSpeed LLM is as follows.
 <table><thead>
   <tr>
     <th>Scenario</th>
-    <th>Feature</th>
+    <th>Feature Name</th>
     <th>MCore</th>
     <th>Released</th>
     <th>Contributor</th>

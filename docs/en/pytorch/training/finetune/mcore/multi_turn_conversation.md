@@ -68,7 +68,7 @@ bash examples/mcore/gemma2/data_convert_gemma2_instruction.sh
 
 The instruction fine-tuning dataset processing results are as follows:
 
-```shell
+```output
 ./finetune_dataset/alpaca_packed_attention_mask_document.bin
 ./finetune_dataset/alpaca_packed_attention_mask_document.idx
 ./finetune_dataset/alpaca_packed_input_ids_document.bin

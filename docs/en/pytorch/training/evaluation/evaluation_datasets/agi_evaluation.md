@@ -1,5 +1,7 @@
 # AGI Evaluation
 
+This document describes AGI evaluation, including the 20 tasks that make up the AGIEval benchmark, the impact of the two evaluation modes (direct evaluation mode and alternative template output mode), and the recommended parameter settings for each mode. It is intended for users who evaluate the comprehensive capabilities of foundation models with MindSpeed LLM.
+
 ## Use Cases
 
 ### Problem Description
@@ -12,7 +14,7 @@ The new version updates the Chinese Gaokao datasets for chemistry, biology, and 
 
 ![AGIEval](../../../figures/evaluation/AGIEval_tasks.png)
 
-Currently, the MindSpeed LLM repository provides the following AGI evaluation modes.
+Currently, the MindSpeed LLM repository provides two AGI evaluation modes: direct evaluation mode and alternative template output mode.
 
 ## Usage
 
@@ -32,7 +34,7 @@ Set this to 3.
 
 #### Impact
 
-- Unlike `Direct Evaluation Mode`, this mode uses the fixed template in [agi_utils](../../../../../../mindspeed_llm/tasks/evaluation/eval_utils/agi_utils.py) from `template_mapping`. It concatenates that template with the question the model needs to answer, then feeds the result to the model for evaluation.
+- Unlike direct evaluation mode, this mode uses the fixed template in `template_mapping` from [agi_utils](../../../../../../mindspeed_llm/tasks/evaluation/eval_utils/agi_utils.py). It concatenates that template with the question the model needs to answer, then feeds the result to the model for evaluation.
 
 #### Recommended Parameters
 

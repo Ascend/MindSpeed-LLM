@@ -1,5 +1,7 @@
 # HellaSwag Evaluation
 
+This document describes the HellaSwag evaluation set, which tests how natural language processing models perform on commonsense reasoning tasks. It is intended for users who need to evaluate the commonsense reasoning capabilities of LLMs.
+
 ## Use Cases
 
 ### Problem Description
@@ -17,7 +19,7 @@ The HellaSwag evaluation set focuses on the following aspects:
 5. **High-quality annotation**: The dataset undergoes strict human annotation and verification to ensure accuracy and consistency.
 6. **Suitable for multiple tasks**: It can be used for model training, evaluation, and optimization, and it performs especially well in practical applications such as dialogue systems and intelligent assistants.
 
-Currently, the MindSpeed LLM repository supports the following evaluation mode for the HellaSwag evaluation set:
+Currently, the MindSpeed LLM repository supports direct evaluation for the HellaSwag evaluation set.
 
 ## Usage
 

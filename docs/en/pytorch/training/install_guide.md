@@ -53,7 +53,7 @@ Installation from source (unified installation using submodules): This optional 
 > [!NOTE] Note
 >
 > - Before using the image, confirm the machine model. The latest image supports the AArch64 and X86_64 architectures. Run `uname -a` to verify that your environment meets the requirements.
-> - The image is pre-installed with CANN 9.2.0, TorchNPU 26.2.0 and Triton-Ascend 3.6.0. You can use it as needed.
+> - The image is pre-installed with the matching CANN 9.2.0, TorchNPU 26.2.0, and Triton-Ascend 3.6.0 software. You can use them as needed.
 > - If your environment is incompatible with the provided image, choose [Method 2: Installation from Source](#method-2-installation-from-source).
 > - The master branch will be updated with new images. For custom image building, see [Image Overview](../../../../docker/OVERVIEW.md).
 
@@ -130,7 +130,7 @@ Installation from source (unified installation using submodules): This optional 
    |--privileged|Removes the default permission restrictions of the container and grants the container almost host-level permissions, ensuring that Ascend driver invocation, `npu-smi`, and other tools can interact with hardware devices properly.|
    |--shm-size|Specifies the size of the shared memory (`/dev/shm`) of the container. You can set it as needed. `512g` is an example value.<br>This value must not exceed the remaining physical memory on the host. Run `free -h` to check.|
    |--device|Maps host devices to the container. Each `--device` parameter shares a host device (for example, a hardware acceleration device or other hardware) with the container for direct access.<ul><li>`/dev/davinci_manager`: Davinci-related management device.</li><li>`/dev/hisi_hdc`: HDC-related management device.</li><li>`/dev/devmm_svm`: Memory management-related device.</li><li>`/dev/davinci*X*`: NPU device, where *X* is the ID, for example, davinci0.</li></ul>Run `ll /dev/ \| grep davinci` to query the device count and names, and bind devices as needed by modifying `--device=****` in the command.|
-   |-v|Maps a physical machine folder to the corresponding directory in the container. Modify the following parameters based on the actual paths.<ul><li>`/usr/local/Ascend/driver`: Contains hardware driver files. The driver is installed on the host and must be mapped to the container for use inside the container.</li><li>`/usr/local/Ascend/firmware`: Contains hardware firmware files. The firmware is installed on the host and must be mapped to the container for use inside the container.</li><li>`/usr/local/bin/npu-smi`: Contains the `npu-smi` and other NPU status query commands. Modify based on the actual path.</li><li>`/usr/local/dcmi`: Mount point for the DCMI tool.</li><li>`/usr/local/Ascend/driver/version.info`: Contains the driver version information file.</li><li>`/etc/ascend_install.info`: Contains the installation version information file.</li><li>`/data`: Mount path for datasets, pointing to the dataset directory for the container to access datasets.</li><li>`/weights`: Mount path for weights, pointing to the weight directory for the container to access weights.</li></ul>|
+   |-v|Maps a host folder to the corresponding directory in the container. Modify the following parameters based on the actual paths.<ul><li>`/usr/local/Ascend/driver`: Contains hardware driver files. The driver is installed on the host and must be mapped to the container for use inside the container.</li><li>`/usr/local/Ascend/firmware`: Contains hardware firmware files. The firmware is installed on the host and must be mapped to the container for use inside the container.</li><li>`/usr/local/bin/npu-smi`: Contains the `npu-smi` and other NPU status query commands. Modify based on the actual path.</li><li>`/usr/local/dcmi`: Mount point for the DCMI tool.</li><li>`/usr/local/Ascend/driver/version.info`: Contains the driver version information file.</li><li>`/etc/ascend_install.info`: Contains the installation version information file.</li><li>`/data`: Mount path for datasets, pointing to the dataset directory for the container to access datasets.</li><li>`/weights`: Mount path for weights, pointing to the weight directory for the container to access weights.</li></ul>|
 
 3. Load the container and verify the environment.
 
@@ -214,16 +214,26 @@ Follow these steps to obtain the corresponding source code, install the required
    cd ..
    ```
 
-6. Install the FSDPTurbo acceleration library.
+6. Install Ascend for TorchAO.
+
+   ```shell
+   git clone https://gitcode.com/Ascend/torchao-ascend.git
+   cd torchao-ascend
+   git checkout TorchAO-Ascend-CI-1120
+   pip3 install -e . --no-build-isolation --no-deps
+   cd ..
+   ```
+
+7. Install the FSDPTurbo acceleration library.
 
    ```shell
    git clone https://gitcode.com/Ascend/FSDPTurbo.git
    cd FSDPTurbo
-   pip3 install -e .
+   pip3 install -e . --no-build-isolation --no-deps
    cd ..
    ```
 
-7. Prepare the MindSpeed LLM and Megatron-LM source code.
+8. Prepare the MindSpeed LLM and Megatron-LM source code.
 
    ```shell
    git clone https://gitcode.com/ascend/MindSpeed-LLM.git
@@ -248,6 +258,7 @@ Follow these steps to obtain the corresponding source code, install the required
 MindSpeed LLM supports unified management of third-party dependency repositories through Git submodules, which facilitates version tracing and collaborative development. The submodules are placed in the `3rdparty/` directory:
 
 - **MindSpeed**: Pulls the latest code from the remote master branch by default.
+- **torchao-ascend**: Is pinned to the tag `TorchAO-Ascend-CI-1120`.
 - **FSDPTurbo**: Pulls the latest code from the remote main branch by default.
 - **Megatron-LM**: Is pinned to the tag `core_v0.12.1`.
 
@@ -270,7 +281,7 @@ MindSpeed LLM supports unified management of third-party dependency repositories
    >
    > To update the submodules, perform the following operations:
    > - MindSpeed and FSDPTurbo track the latest remote versions by default. They are refreshed during initialization. To pull the latest commits later, run `git submodule update --init --remote 3rdparty/MindSpeed 3rdparty/FSDPTurbo`. (Commits in the `3rdparty` directory can be ignored.)
-   > - Megatron-LM is pinned to the corresponding version. Running `git submodule update --init` always checks out this version and does not update it automatically. To switch versions, see the following section [(Optional) Switch the submodule version](#checkout_submodules).
+   > - Ascend for TorchAO and Megatron-LM are pinned to the corresponding versions. Running `git submodule update --init` always checks out these versions and does not update them automatically. To switch versions, see the following section [(Optional) Switch the submodule version](#checkout_submodules).
 
    The source code structure is as follows:
 
@@ -278,8 +289,9 @@ MindSpeed LLM supports unified management of third-party dependency repositories
    MindSpeed-LLM/
    ├── 3rdparty/
    │   ├── MindSpeed/          # Acceleration library (corresponds to step 5 of Method 2)
-   │   ├── FSDPTurbo/          # FSDP acceleration library (corresponds to step 6 of Method 2)
-   │   └── Megatron-LM/        # Megatron-LM core code (corresponds to step 7 of Method 2)
+   │   ├── torchao-ascend/     # Ascend for TorchAO (corresponds to step 6 of Method 2)
+   │   ├── FSDPTurbo/          # FSDP acceleration library (corresponds to step 7 of Method 2)
+   │   └── Megatron-LM/        # Megatron-LM core code (corresponds to step 8 of Method 2)
    └── ...
    ```
 
@@ -290,6 +302,9 @@ MindSpeed LLM supports unified management of third-party dependency repositories
    ```shell
    # Install MindSpeed dependencies
    pip3 install -r 3rdparty/MindSpeed/requirements.txt
+
+   # Install torchao-ascend
+   pip3 install -e 3rdparty/torchao-ascend --no-build-isolation --no-deps
 
    # Create symbolic links to the dependency repository source code in the MindSpeed LLM root directory
    ln -s 3rdparty/MindSpeed/mindspeed mindspeed

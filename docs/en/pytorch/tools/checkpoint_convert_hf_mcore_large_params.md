@@ -95,7 +95,7 @@ Weight conversion converts Hugging Face weights to the MCore format. It supports
 | `--load-model-type` | Source model type. Options are `hf` or `mg`. | `hf` | ❌ |
 | `--save-model-type` | Converted model type. Options are `hf` or `mg`. | `mg` | ❌ |
 | `--load-dir` | Source model path. | None | ❌ |
-| `--save-dir` | Path where the converted model weights are stored. | None | ❌ |
+| `--save-dir` | Path where the converted model weights are stored | None | ❌ |
 | `--hf-cfg-dir` | Path to the source Hugging Face weight configuration directory. This is an optional parameter. During mg2hf conversion, necessary configuration files are copied to the weight save directory to generate ready-to-use Hugging Face format weights. | None | ❌ |
 | `--model-type-hf` | Hugging Face model family. The default is `qwen3`. For already supported models, the script is preconfigured. Therefore, you do not need to change it. | `qwen3` | ❌ |
 | `--target-tensor-parallel-size` | TP. Specifies the tensor parallel size. | 1 | ✅ |
@@ -211,7 +211,7 @@ If you need to use reduced-layer debugging together with the training script, en
 
 `--first-k-dense-replace`
 
-This specifies the number of dense layers before MoE layers in the reduced model. It cannot exceed the number of dense layers in the original model. The default value is None. **When you do not use reduced layers, the value comes from the configuration file. Therefore, you do not need to specify this parameter.**
+This specifies the number of dense layers before MoE layers in the reduced model. It cannot exceed the number of dense layers in the original model. Default value is `None`. **When you do not use reduced layers, the value comes from the configuration file. Therefore, you do not need to specify this parameter.**
 
 If you need to use reduced-layer debugging together with the training script, ensure that this parameter is **consistent with the training script**.
 

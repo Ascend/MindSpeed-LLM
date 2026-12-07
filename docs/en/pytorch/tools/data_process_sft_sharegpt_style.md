@@ -1,5 +1,7 @@
 # ShareGPT Datasets
 
+This document describes ShareGPT datasets, including common ShareGPT dialogue instruction-tuning datasets, how to download ShareGPT-style datasets, the ShareGPT data format, and how to use the preprocessing script. It is intended for users who perform instruction tuning with MindSpeed LLM.
+
 ## Common ShareGPT Datasets
 
 Common instruction-tuning datasets for dialogue include:
@@ -21,7 +23,7 @@ cd ..
 
 ## Processing ShareGPT-Style Datasets
 
-The ShareGPT format supports more role types, such as `human`, `gpt`, `observation`, and `function_call`. These roles make up a list of objects in the `conversations` column.
+The ShareGPT style supports more role types, such as `human`, `gpt`, `observation`, and `function_call`. These roles make up a list of objects in the `conversations` column.
 
 ShareGPT-style example:
 
@@ -76,13 +78,13 @@ This option specifies the model template and helps the base model develop strong
 
 `--map-keys`
 
-The `--map-keys` parameter configures field mappings for dataset usage. The default value is
+The `--map-keys` parameter configures field mappings for dataset usage. The default value is:
 
 `'{"messages":"conversations", "tags":{"role_tag": "from","content_tag": "value","user_tag": "human","assistant_tag": "gpt","system_tag": "system", "observation_tag":"observation", "function_tag":"function_call"}}'`
 
 The key values `"messages"` and `"tags"` represent the mapped dataset attributes. These names are fixed in the code and must not change. Within the value, `"conversations"` corresponds to the dataset column name, `"from"` corresponds to the role tag, `"human"`, `"gpt"`, `"system"`, `"observation"`, and `"function_call"` correspond to the role types, and `"value"` corresponds to the content field.
 
-The OpenAI format is a special case of the ShareGPT format. The first message can be a system prompt.
+For example, the OpenAI format is a special case of the ShareGPT format, where the first message can be a system prompt.
 
 Example of the OpenAI format:
 
@@ -157,7 +159,7 @@ bash tests/poc/llama2/data_convert_llama2_instruction.sh
 
 The instruction-tuning dataset processing results are as follows:
 
-```shell
+```output
 ./finetune_dataset/openai_packed_attention_mask_document.bin
 ./finetune_dataset/openai_packed_attention_mask_document.idx
 ./finetune_dataset/openai_packed_input_ids_document.bin

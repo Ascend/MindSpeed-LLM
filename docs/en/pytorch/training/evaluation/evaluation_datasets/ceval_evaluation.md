@@ -1,5 +1,7 @@
 # CEval Evaluation
 
+This document describes CEval evaluation and explains the modes for evaluating the CEval Chinese multidisciplinary evaluation dataset, including direct evaluation mode, fine-tuned template evaluation mode, and alternative template output mode. These modes apply to users who use MindSpeed LLM to evaluate the Chinese capabilities of pretrained or fine-tuned weights.
+
 ## Use Cases
 
 ### Problem Description
@@ -38,7 +40,7 @@ Set this to 2 to ensure that a single option character is generated.
 
 #### Usage Instructions
 
-This mode reads the `_dev.csv` files for the corresponding questions in the sibling `dev` folder under the `DATA_PATH` path in your startup script. It uses those files as template questions and processes them before feeding them to the model.
+This mode reads the `_dev.csv` files for the corresponding questions in the sibling `dev` folder of the `DATA_PATH` path in your startup script. It uses those files as template questions and processes them before feeding them to the model. To enable this mode, set the corresponding mode selection parameter in the evaluation script to specify how to switch from the default mode to fine-tuned template evaluation mode.
 
 Unlike direct evaluation mode, this mode shuffles the template questions in the `dev` file based on the seed. After they are concatenated with the questions the model needs to answer and processed through the chat template, the resulting dialogue dictionary is fed into the model for evaluation.
 
@@ -58,7 +60,7 @@ This parameter specifies the model template type. It should match the `--prompt-
 
 #### Usage Instructions
 
-Like fine-tuned template evaluation mode, this mode also uses the `_dev.csv` files for the corresponding questions in the sibling `dev` folder under the `DATA_PATH` path in your evaluation script as template questions.
+Like fine-tuned template evaluation mode, this mode also uses the `_dev.csv` files for the corresponding questions in the sibling `dev` folder of the `DATA_PATH` path in your evaluation script as template questions.
 
 Unlike the other evaluation modes, this mode does not shuffle the template questions. After the template questions are concatenated with the questions the model needs to answer, the dialogue dictionary is not processed. Instead, the result is fed directly to the model to obtain the forward output.
 

@@ -184,7 +184,7 @@ MindSpeed LLM includes training solutions such as distributed pretraining and di
   </tbody>
 </table>
 
-> [!NOTE]
+> [!NOTE] Note
 >
 > In the table, "Released" indicates that the commercial version has been released, "✅" indicates support, and "❌" indicates no support.
 
@@ -410,7 +410,6 @@ MindSpeed LLM released version maintenance policy:
 
 | MindSpeed LLM Version | Corresponding Tag | Maintenance Policy | Current Status | Release Date | Next Status | EOL Date |
 | --------------------- | ------------| ------------ | ------------ | ------------ | ---------------------- | ----------- |
-| 26.2.0                | v26.2.0      | Regular release     | Development         | Expected to be released on Sep. 30, 2026   | Expected to enter no-maintenance status starting Mar. 30, 2027 |             |
 | 26.1.0                | v26.1.0      | Regular release     | Development         | Expected to be released on Jun. 30, 2026   | Expected to enter no-maintenance status starting Dec. 30, 2026 |             |
 | 26.0.0                | v26.0.0      | Regular release     | Maintenance         | Mar. 30, 2026   | Expected to enter no-maintenance status starting Sep. 30, 2026    |             |
 | 2.3.0                 | v2.3.0       | Regular release     | Maintenance         | Dec. 30, 2025   | Expected to enter no-maintenance status starting Jun. 30, 2026   |             |
@@ -471,11 +470,11 @@ Ways to join:
 1. The models provided by MindSpeed LLM are for non-commercial use only.
 2. Third-party open source software that MindSpeed LLM depends on, such as Megatron, is provided and maintained by third-party communities. Fixes for problems caused by third-party open source software depend on contributions from and feedback to the relevant communities. You should understand that the MindSpeed LLM repository does not guarantee fixes for problems in the third-party open source software itself, and it also does not guarantee that it tests or corrects all vulnerabilities and errors in third-party open source software.
 3. For each model, the MindSpeed LLM platform only suggests datasets that you can use for training. Huawei does not provide any datasets. If you use these datasets for training, you must especially ensure that you comply with the license of the corresponding dataset. If you become involved in an infringement dispute because of your use of a dataset, Huawei bears no responsibility.
-4. If you find any issues while using MindSpeed LLM models, including but not limited to functional issues and compliance issues, please submit an issue on AtomGit. We will review and address it in a timely manner.
+4. If you find any issues while using MindSpeed LLM models, including but not limited to functional issues and compliance issues, please submit an issue on GitCode. We will review and address it in a timely manner.
 
 ## To Dataset Owners
 
-If you do not want your dataset to be mentioned in MindSpeed LLM model descriptions, or if you want to update the description of your dataset in MindSpeed LLM, please submit an issue on AtomGit. We will delete or update the dataset description according to your request. We sincerely thank you for your understanding and contribution to MindSpeed LLM.
+If you do not want your dataset to be mentioned in MindSpeed LLM model descriptions, or if you want to update the description of your dataset in MindSpeed LLM, please submit an issue on GitCode. We will delete or update the dataset description according to your request. We sincerely thank you for your understanding and contribution to MindSpeed LLM.
 
 # License Statement
 

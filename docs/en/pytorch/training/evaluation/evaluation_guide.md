@@ -1,6 +1,6 @@
 # Evaluation Guide
 
-MindSpeed-LLM supports accurate evaluation of large models on public benchmark datasets.
+MindSpeed LLM supports accurate evaluation of large models on public benchmark datasets.
 For detailed statistics, see [models_evaluation.md](./models_evaluation.md).
 
 ## Environment Variables
@@ -11,7 +11,7 @@ Refer to [Model Script Environment Variables](../../features/mcore/environment_v
 
 ### 1. Benchmark Evaluation
 
-The naming convention and startup method for MindSpeed-LLM benchmark evaluation scripts are as follows:
+The naming convention and startup method for MindSpeed LLM benchmark evaluation scripts are as follows:
 
 ```shell
 # Naming and startup: examples/mcore/model_name/evaluate_xxx.sh

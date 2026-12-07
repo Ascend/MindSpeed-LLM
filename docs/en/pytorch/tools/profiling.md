@@ -29,7 +29,7 @@ Here are two groups of parameter snippets to append to the training command, sho
     --profile-step-start  5                         # Start collecting from step 5
     --profile-step-end 6                            # End at step 6, excluding step 6
     --profile-ranks 0                               # Collect data from device 0
-    --profile-level level1                          # Collect application-layer data, lower-level NPU data, NPU operator latency and communication operator latency, AscendCL data at the CANN layer, NPU AI Core performance metrics, and latency information for small communication operators
+    --profile-level level1                          # Collect application-layer data, lower-level NPU data, NPU compute operator latency and communication operator latency, AscendCL data at the CANN layer, NPU AI Core performance metrics, and latency information for small communication operators
     --profile-with-cpu                              # Collect CPU data for communication and scheduling analysis
     --profile-with-stack                            # Collect instruction execution stack information
     --profile-with-memory                           # Collect operator memory information
@@ -163,5 +163,5 @@ The following briefly introduces the main interfaces of MindStudio Insight:
 
 > [!NOTE] Note
 >
-> - If you want to learn more about how to use the tool, refer to the [MindStudio Insight system tuning](https://gitcode.com/Ascend/msinsight/blob/master/docs/en/user_guide/system_tuning/system_tuning_overview.md) section in the official MindStudio Insight documentation.
+> - If you want to learn more about how to use the tool, refer to [MindStudio Insight system tuning](https://gitcode.com/Ascend/msinsight/blob/master/docs/en/user_guide/system_tuning/system_tuning_overview.md) in the official MindStudio Insight documentation.
 > - If you need a more customized profiling collection method, refer to the ["Performance Data Collection and Automatic Parsing"](https://www.hiascend.com/document/detail/en/CANNCommunityEdition/920/devaids/Profiling/atlasprofiling_16_0033.html) section in the *CANN Performance Tuning Tool User Guide* to customize data collection and analysis by modifying the collection code.

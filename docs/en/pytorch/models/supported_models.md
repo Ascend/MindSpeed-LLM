@@ -1523,19 +1523,19 @@ SSMs are sequence models based on state-space representations and can efficientl
 
 > [!NOTE] Note
 >
-> The open-source Mamba2 series does not provide vocabulary files. The vocabulary file used in internal tests, `mamba2_2.7b_from_8b.model`, is a custom design. You are advised to build your own vocabulary, and training results are not guaranteed.
+> - The open-source Mamba2 series does not provide vocabulary files. The vocabulary file used in internal tests, `mamba2_2.7b_from_8b.model`, is a custom design. You are advised to build your own vocabulary, and training results are not guaranteed.
+> - The Mamba3 model is not open source yet. The repository only provides a runnable demo example. To run the demo, make the following changes:
 >
-> The Mamba3 model is not open source yet. The repository only provides a runnable demo example. To run the demo, make the following changes:
+>   1. Configuration file: Reuse `mamba2-2.7b` `config.json` and add the following two settings:
 >
->1. Configuration file: Reuse `mamba2-2.7b` `config.json` and add the following two settings:
+>       ```json
+>       "model_type": "mamba2",
+>       "is_mimo": false
+>       ```
 >
->    ```json
->     "model_type": "mamba2",
->     "is_mimo": false
->     ```
+>       Set `is_mimo` to `false` or `true` as needed.
 >
->     Set `is_mimo` to `false` or `true` as needed.
->2. Vocabulary: You are advised to build your own vocabulary. You can also use the vocabulary from other open-source models, such as Qwen3-Next, but training results are not guaranteed.
+>   2. Vocabulary: You are advised to build your own vocabulary. You can also use the vocabulary from other open-source models, such as Qwen3-Next, but training results are not guaranteed.
 
 ## Multimodal Models
 

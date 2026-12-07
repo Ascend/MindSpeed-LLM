@@ -1,5 +1,7 @@
 # NeedleBench Accuracy Test
 
+This document describes the NeedleBench accuracy test. It covers how to download the test set and the tiktoken cache file, the parameter configuration, and the accuracy comparison between MindSpeed LLM and the community version. Use it when you need to evaluate the long-text processing capability of LLMs.
+
 ## Overview
 
 NeedleBench is a framework developed by a research team at Shanghai Artificial Intelligence Laboratory and Tsinghua University to evaluate the retrieval and reasoning capabilities of LLMs when processing ultra-long text with context windows of up to one million tokens. It is designed specifically to stress-test the long-text processing capabilities of a model in bilingual Chinese-English contexts.

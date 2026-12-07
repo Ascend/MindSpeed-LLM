@@ -6,7 +6,7 @@ Within a batch, the input text sequence usually comes from concatenating multipl
 
 ## Solution
 
-The variable-length mode of the underlying Flash Attention operator supports this training scenario.
+The variable-length mode of the underlying FlashAttention operator supports this training scenario.
 
 ## Usage
 
@@ -36,7 +36,7 @@ After you enable it, the system generates the `actual_seq_len` variable based on
 
 ### 1. Before Enablement
 
-Initialize `attn_mask` as a compressed lower-triangular matrix (2048*2048).
+Initialize `attn_mask` as a compressed lower-triangular matrix (2048 × 2048).
 
 <img alt="Triangular causal attention mask before enablement" src="../../figures/variable_length_flash_attention/causal_mask.png" width="261"/>
 

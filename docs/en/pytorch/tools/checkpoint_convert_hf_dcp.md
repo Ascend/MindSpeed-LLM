@@ -68,7 +68,7 @@ This example limits the size of each shard to 2 GB. Therefore, it helps reduce t
 
 ## Outputs
 
-1. When the total model size does not exceed `shard-size`, the output is a single file:
+1. When the total model size does not exceed `--shard-size`, the output is a single file:
 
     ```text
     output_directory/
@@ -77,7 +77,7 @@ This example limits the size of each shard to 2 GB. Therefore, it helps reduce t
     └── tokenizer.json
     ```
 
-2. When the total model size exceeds `shard-size`, the output is split into shards:
+2. When the total model size exceeds `--shard-size`, the output is split into shards:
 
     ```text
     output_directory/

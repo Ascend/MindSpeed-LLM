@@ -178,7 +178,7 @@ PyTorch training data supports importing performance data directories that end w
 
 The Timeline lays out the runtime status of the host and device during training on a time axis, visually presenting the API time on the host side and the Task time on the device side.
 
-**Figure 1**  Common lanes and views of the timeline
+**Figure 1** Common lanes and views of the timeline
 
 <img alt="Common lanes and views of the timeline" src="../figures/performance_tuning/timeline_overview.png" width="80%"/>
 
@@ -305,7 +305,7 @@ Handle only one main bottleneck at a time, and re-measure with the same criteria
 
 For the latest details, see [Operator Performance Issue Optimization Solutions](https://www.hiascend.com/document/detail/en/mindstudio/2610/practicalcases/GeneralPerformanceIssue/MindStudio/26.1.0/en/cases/general_performance_issue_troubleshooting_guide/solution_to_top2.md).
 
-**Table 1**  Common optimization cases
+**Table 1** Common optimization cases
 
 | Problem Type | Model Problem | Code Optimization Suggestion |
 | --- | --- | --- |
@@ -446,7 +446,7 @@ Except for the task queue and CPU core binding, all other features require the c
 | Feature | Applicable Model/Service | Primary Benefit | How to Enable | Constraints and Risks |
 | --- | --- | --- | --- | --- |
 | ChunkLoss | Causal LM pretraining, where [`batch`, `seq`, `vocab`] logits cause memory spikes. Especially effective for large vocabularies or long sequences | Computes the LM Head and loss in chunks to lower the logits peak. | `--optimization.chunk_loss_size 1024` | The current training entry uses it only with `stage=pt`. The model forward/LM Head must support `loss_ctx`. |
-| CP-Ulysses | Long sequences where the number of heads is divisible by CP, and Attention activations or computation are excessive | Splits the sequence and rearranges Heads with all-to-all. | `--parallel.cp_size N --parallel.cp_type ulysses` | `num_attention_heads % N == 0`. For short sequences, communication may outweigh the benefit. |
+| CP-Ulysses | Long sequences where the number of heads is divisible by CP, and Attention activations or computation are excessive | Splits the sequence and rearranges heads with all-to-all. | `--parallel.cp_size N --parallel.cp_type ulysses` | `num_attention_heads % N == 0`. For short sequences, communication overhead may outweigh the benefit. |
 | CP-Ring | Extremely long sequences where you expect Attention computation to cover point-to-point communication | Splits the sequence and pipelines the KV exchange. | `--parallel.cp_size N --parallel.cp_type ring` | The current fixed-length splitting usually requires the sequence to be divisible by `2 * N`. You are advised to enable it only when the local sequence on each rank is long enough. |
 | EP | MoE expert parameters or expert computation is too large. | Splits parameters and computation along the expert dimension. | `--parallel.ep_size N` | The total number of experts must be divisible by `N`. It introduces token dispatch/combine. |
 | FSDP within EP | Local expert parameters/optimizer states on a single rank remain too large after EP. | Further splits expert parameters, gradients, and states. | `--parallel.ep_fsdp_size N` | Adds expert parameter all-gather/reduce-scatter. The mesh divisibility of the world size must be satisfied. |

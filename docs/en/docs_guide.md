@@ -173,7 +173,7 @@ docs/en/
 | Category | Content | Description |
 |------|------|------|
 | Quick Start | [fsdp2_quick_start](pytorch/training/fsdp2_quick_start.md) |Quick start for Qwen3-8B model pretraining and fine-tuning (follow-along tutorial)|
-| Fine-tuning | [finetune_fsdp2](pytorch/training/finetune/fsdp2/finetune_fsdp2.md) |FSDP2 full-parameter fine-tuning guide (model, dataset, YAML configuration, and parameter description)|
+| Fine-tuning | [finetune_fsdp2](pytorch/training/finetune/fsdp2/finetune_fsdp2.md) |FSDP2 full-parameter fine-tuning guide (model, dataset, YAML configuration, and parameters)|
 
 ### Toolchain
 

@@ -8,6 +8,7 @@ The DeepSeek series models introduced Multi-Head Latent Attention (MLA) to repla
 Specifically, MLA uses low-rank joint key-value compression to reduce KV cache overhead during inference, and its model quality remains comparable to traditional MHA.
 
 The evolution from MHA to MLA is shown in the figure.
+
 ![](../../figures/mla/image_01.png)
 
 ### Feature Description
@@ -20,7 +21,7 @@ Use this flag to enable MLA. When you enable this parameter in a script, it repl
 
 ![](../../figures/mla/image_04.png)
 
-As shown in the figure, when this feature is disabled and the dimensions of `query` and `key` do not match the dimension of `value`, the system pads the `value` dimension to the same size as `query` and `key` before it enters FA for computation. When you enable this feature, the system skips padding before FA. Therefore, it reduces padding operations, lowers extra memory usage, and improves training performance.
+As shown in the figure, when this feature is disabled and the dimensions of `query` and `key` do not match the dimension of `value`, the system pads the `value` dimension to the same size as `query` and `key` before it enters Flash Attention (FA) for computation. When you enable this feature, the system skips padding before FA. Therefore, it reduces padding operations, lowers extra memory usage, and improves training performance.
 
 ![](../../figures/mla/image_02.png)
 
@@ -39,7 +40,7 @@ When the system upsamples the compressed `q_compressed` and `kv_compressed` tens
 
 `--enable-mla-absorb`
 
-Matrix absorption is an optimization technique in MLA. It merges the upsampling matrices and the output projection matrix, which converts the original MHA-based attention mechanism in MLA into MQA and therefore reduces memory overhead. In the MLA attention flow, the system would normally first use the upsampling matrices to restore the low-rank latent representation to the full dimension, then perform attention computation, and finally use the output projection matrix to produce the final output. Matrix absorption merges the `q` and `k` upsampling matrices, the `v` upsampling matrix, and the output projection matrix in advance, and it performs attention computation directly in the low-rank latent space.
+Matrix absorption is an optimization technique in MLA. It merges the upsampling matrices and the output projection matrix, which converts the original MHA-based attention mechanism in MLA into MQA and therefore reduces memory overhead. In the MLA attention process, the system would normally first use the upsampling matrices to restore the low-rank latent representation to the full dimension, then perform attention computation, and finally use the output projection matrix to produce the final output. Matrix absorption merges the `q` and `k` upsampling matrices, the `v` upsampling matrix, and the output projection matrix in advance, and it performs attention computation directly in the low-rank latent space.
 
 - At present, you must use matrix absorption together with `--use-sparse-flash-attn`.
 

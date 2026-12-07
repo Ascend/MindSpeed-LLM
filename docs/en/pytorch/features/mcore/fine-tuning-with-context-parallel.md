@@ -52,7 +52,7 @@ Use the specified parameter to select a CP algorithm. The available algorithms a
 
 ## Results
 
-| Model | Sequence Length | Distributed Strategy (TP/PP/CP) | gbs | CP Type | attention-mask-type | reset-attention-mask | Memory Usage | Throughput TFLOP/s/GPU |
+| Model | Sequence Length | Distributed Strategy (TP/PP/CP) | Global Batch Size (GBS) | CP Type | attention-mask-type | reset-attention-mask | Memory Usage | Throughput TFLOP/s/NPU |
 |:-----:|:---------------:|:-------------------------------:|:---:|:-------:|:-------------------:|:--------------------:|:------------:|:----------------------:|
 | Llama-2-7B | 32k | 2/1/4 | 16 | megatron_cp_algo | general | True | 52777 | 102.7 |
 | Llama-2-7B | 32k | 2/1/4 | 16 | ulysses_cp_algo | general | True | 53681 | 192.3 |

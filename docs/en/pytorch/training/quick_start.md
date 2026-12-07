@@ -9,17 +9,17 @@ Using Qwen3-8B as an example, this document guides you through the pretraining a
 - Prepare weights and datasets: Download the Qwen3-8B open-source model weights from Hugging Face and obtain the Alpaca dataset.
 - Start training tasks: Run pretraining and fine-tuning on Ascend NPUs.
 
-> [!NOTE] Note
->
-> MindSpeed LLM supports <term>Ascend 950PR&950DT products</term>, <term>Atlas A3 training products</term>, and <term>Atlas A2 training products</term>. Single-NPU on-chip memory of 64 GB or more is required. For details, see [Supported Models in the PyTorch Framework](../models/supported_models.md).
->
-> The current Qwen3-8B example script uses `NPUS_PER_NODE=8`, which requires 8 NPUs. If your actual configuration is lower than this, you may encounter OOM (Out of Memory) issues.
-
 Developer prerequisites:
 
 - Basic experience with PyTorch.
 - Basic Python development experience.
 - Basic understanding of [Megatron-LM](https://github.com/NVIDIA/Megatron-LM).
+
+> [!NOTE] Note
+>
+> MindSpeed LLM supports <term>Ascend 950PR&950DT products</term>, <term>Atlas A3 training products</term>, and <term>Atlas A2 training products</term>. Single-NPU on-chip memory of 64 GB or more is required. For details, see [Supported Models in the PyTorch Framework](../models/supported_models.md).
+>
+> The current Qwen3-8B example script uses `NPUS_PER_NODE=8`, which requires 8 NPUs. If your actual configuration is lower than this, you may encounter OOM (Out of Memory) issues.
 
 ## Environment Preparation
 

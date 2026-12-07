@@ -28,9 +28,9 @@ Use the [chat script](https://gitcode.com/Ascend/MindSpeed-LLM/blob/26.1.0/examp
 Therefore, for the preceding example, set the paths as follows:
 
 ```shell
-CHECKPOINT="./model_weights/llama-2-7b-mcore/"
-TOKENIZER_PATH="./model_from_hf/llama-2-7b-hf-chat/"
-TOKENIZER_MODEL="./model_from_hf/llama-2-7b-hf-chat/tokenizer.model"
+CHECKPOINT="./model_weights/llama-2-13b-mcore/"
+TOKENIZER_PATH="./model_from_hf/llama-2-13b-hf-chat/"
+TOKENIZER_MODEL="./model_from_hf/llama-2-13b-hf-chat/tokenizer.model"
 ```
 
 `--tokenizer-name-or-path` and `--tokenizer-model`
@@ -65,7 +65,7 @@ You can find the parameter settings for the multi-turn conversation script and s
 
 `--task`
 
-The default value is `chat`, which specifies a multi-turn conversation task.
+Default value is `chat`, which specifies a multi-turn conversation task.
 
 `--history-turns`
 

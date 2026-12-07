@@ -1,18 +1,20 @@
 # BoolQ Evaluation
 
+This document describes BoolQ evaluation. It covers the data scale, generation method, context complexity, and domain distribution of the BoolQ Boolean question-answering dataset, and explains how to configure parameters for direct evaluation mode and alternative template output mode in MindSpeed LLM. It is intended for users who evaluate datasets with MindSpeed LLM.
+
 ## Use Cases
 
 ### Problem Description
 
 BoolQ is a boolean question-answering dataset created by Google Research. It has the following core features:
 
-- Dataset size: It contains 15,942 triples of question, passage, and answer.
+ - Dataset size: It contains 15,942 triples of question, passage, and answer.
 
-- Natural generation: The questions come from real search scenarios rather than being created manually.
+ - Natural generation: The questions come from real search scenarios rather than being created manually.
 
-- Complex context: The average passage length reaches 163 words, which requires deep semantic understanding.
+ - Complex context: The average passage length reaches 163 words, which requires deep semantic understanding.
 
-- Domain coverage: It spans more than 650 topics and includes knowledge from multiple domains.
+ - Domain coverage: It spans more than 650 topics and includes knowledge from multiple domains.
 
 ### Features
 
@@ -41,11 +43,11 @@ MindSpeed LLM evaluates the content in the `dev` question set.
 
 #### Impact
 
-- MindSpeed LLM does not use any prompt template for BoolQ evaluation. Instead, it evaluates the target question directly and outputs the final answer. In other words, the model receives the question-passage pair directly, without any prompt template.
+ - MindSpeed LLM does not use any prompt template for BoolQ evaluation. Instead, it evaluates the target question directly and outputs the final answer. In other words, the model receives the question-passage pair directly, without any prompt template.
 
-- The output layer computes the token probabilities of `Yes` and `No`. The final prediction is determined by comparing the probabilities. `P(Yes) > P(No)` maps to `True`, and all other cases map to `False`.
+ - The output layer computes the token probabilities of `Yes` and `No`. The final prediction is determined by comparing the probabilities. `P(Yes) > P(No)` maps to `True` | all other cases map to `False`.
 
-- Note that the accuracy may be 3 to 5 percentage points too high.
+ - Note that the accuracy may be 3 to 5 percentage points too high.
 
 #### Recommended Parameters
 
@@ -57,7 +59,7 @@ Set this to 3 or 4.
 
 #### Impact
 
-- Like direct evaluation mode, this mode does not use a prompt template. Unlike direct evaluation mode, this mode expects the model to output option `A` or `B`, which correspond to the `True` and `False` answers respectively. That is, `A` maps to `True`, and `B` maps to `False`.
+ - Like direct evaluation mode, this mode does not use a prompt template. Unlike direct evaluation mode, this mode expects the model to output option `A` or `B`, which correspond to the `True` and `False` answers respectively. That is, `A` maps to `True`, and `B` maps to `False`.
 
 #### Recommended Parameters
 

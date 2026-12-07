@@ -4,13 +4,13 @@ Refer to [High-Dimensional Tensor Parallelism](https://gitcode.com/Ascend/MindSp
 
 ## Use Cases
 
-Use this feature when the cluster scale is large and the TP domain is large, for example when training Llama-3-405B on A3 with `TP=16`.
+You are advised to enable high-dimensional tensor parallelism when the cluster scale is large and you set a large TP domain, for example when training Llama-3-405B on Atlas A3 training products with `TP=16`.
 
 ## Usage
 
 ### Basic Parameters
 
-Add `--tp-2d` to the training script argument list to enable 2D tensor parallelism. Set the split sizes on the x and y axes with `--tp-x N1` and `--tp-y N2`, respectively. Ensure that `tp = N1 * N2` and that `N1 > 1` and `N2 > 1`.
+Add `--tp-2d` to the training script argument list to enable high-dimensional tensor parallelism. Set the split sizes on the x and y axes with `--tp-x N1` and `--tp-y N2`, respectively. Ensure that `tp = N1 × N2` and that `N1 > 1` and `N2 > 1`.
 For example:
 
 ```bash
@@ -28,6 +28,7 @@ These parameters help hide communication overhead for the 2D tensor parallelism 
  - `--enable-overlap-matmul-with-rs`: Hides matmul computation behind reduce-scatter communication during the linear layer forward pass to improve performance.
  - `--coc-fused-kernel`: Enables a fused compute and communication operator during the linear layer forward pass. This fuses matmul with all-gather and reduce-scatter at the operator level for further acceleration. This feature is incompatible with the previous two features and depends on the ATB acceleration library.
  - `--enable-backward-overlap-ag-with-matmul`: Hides all-gather communication behind matmul when computing gradients in the linear layer backward pass to improve performance. This feature depends on the ATB acceleration library.
+ 
 **Note:** Only one of the three forward-pass optimization parameters, `--enable-overlap-ag-with-matmul`, `--enable-overlap-matmul-with-rs`, and `--coc-fused-kernel`, can be enabled at the same time.
 
 ## Usage Constraints

@@ -27,7 +27,7 @@ The following figure shows the data flow and working principle of the native dis
 
 ![](../../figures/high_availability/grad_buffer_sharding.png)
 
-The replica optimizer backs up optimizer states by distributing optimizer parameters evenly across the replica DP groups. Therefore, it provides mechanism-level support for the TTP and UCE features.
+The replica optimizer backs up optimizer states by distributing optimizer parameters evenly across the replica data parallel groups. Therefore, it provides mechanism-level support for the TTP and UCE features.
 
 ![](../../figures/high_availability/replica_optimizer.png)
 
@@ -48,15 +48,15 @@ MindIO features are provided as a wheel package.
 
 ### Adding Launch Arguments to the Startup Script
 
-`--enable-high-availability`: enables the global switch for high-availability features and the TTP checkpoint feature. When saving a checkpoint, the system requires at least one complete copy of the optimizer data globally.
+- `--enable-high-availability`: enables the global switch for high-availability features and the TTP checkpoint feature. When saving a checkpoint, the system requires at least one complete copy of the optimizer data globally.
 
-`--enable-hbmfault-repair`: enables the on-chip memory fault and step-level recomputation feature. This feature performs online worker-level repair. When repairing a failure, the system requires at least one replica device for the faulty device to exist globally.
+- `--enable-hbmfault-repair`: enables the switch for on-chip memory fault repair and the step-level recomputation feature. This feature performs online worker-level repair. When repairing a failure, the system requires at least one replica device for the faulty device to exist globally.
 
-`--enable-worker-reboot`: enables the air-refueling feature. When you enable it together with the MindCluster components that support the related features, the system performs process-level restart-based repair and continues training during general failures. This feature restarts the node that hosts the faulty device. When repairing a failure, the system requires at least one complete copy of the optimizer data to exist on the non-faulty nodes.
+- `--enable-worker-reboot`: enables the air-refueling feature. When you enable it together with the MindCluster components that support the related features, the system performs process-level restart-based repair and continues training during general failures. This feature restarts the node that hosts the faulty device. When repairing a failure, the system requires at least one complete copy of the optimizer data to exist on the non-faulty nodes.
 
-`--distributed-optimizer-no-replica`: uses checkpoint files for recomputation and air-refueling repair instead of the replica optimizer. A checkpoint file must exist when a failure occurs.
+- `--distributed-optimizer-no-replica`: uses checkpoint files for recomputation and air-refueling repair instead of the replica optimizer. A checkpoint file must exist when a failure occurs.
 
-`--enable-elastic-training`: enables elastic training. When you enable it together with the MindCluster components that support the related features, the system shrinks some nodes and continues training during general failures when no idle chip resources are available. When chip resources become available, the system expands back to the original size and continues training. This feature removes the node that corresponds to the data parallel domain of the faulty device. When repairing a failure, the system requires at least one complete copy of the optimizer data to exist on the non-faulty nodes.
+- `--enable-elastic-training`: enables elastic training. When you enable it together with the MindCluster components that support the related features, the system shrinks some nodes and continues training during general failures when no idle chip resources are available. When chip resources become available, the system expands back to the original size and continues training. This feature removes the node that corresponds to the data parallel domain of the faulty device. When repairing a failure, the system requires at least one complete copy of the optimizer data to exist on the non-faulty nodes.
 
 ### Adding Environment Variables to the Startup Script
 
@@ -89,7 +89,7 @@ To avoid configuring switches for multiple components when you use MindX, add en
 
 In addition to the usage constraints above, elastic training also requires the following constraints.
 
-1. Currently, the system supports only `enable-high-availability` and `use-distributed-optimizer`.
+1. Currently, the system supports only `--enable-high-availability` and `--use-distributed-optimizer`.
 
 2. Currently, the system supports only scenarios where `use-custom-fsdp` and `reuse-fp32-param` are disabled.
 
@@ -101,6 +101,6 @@ See: [MindIO TTP Constraints and Limitations](https://gitcode.com/Ascend/mind-cl
 
 ### Checkpoint Saving and Loading Optimization
 
-When `enable-high-availability` is enabled and the MindIO ACP SDK is installed in the environment, the system uses the first-level asynchronous checkpoint saving and loading optimization from `mindio_acp`.
+When `--enable-high-availability` is enabled and the MindIO ACP SDK is installed in the environment, the system uses the first-level asynchronous checkpoint saving and loading optimization from `mindio_acp`.
 
 See: [MindIO TTP Constraints and Limitations](https://gitcode.com/Ascend/mind-cluster/blob/branch_v26.1.0/docs/en/scheduling/07_references/00_fault_recovery_acceleration/02_installation_and_deployment.md#%E7%BA%A6%E6%9D%9F%E9%99%90%E5%88%B6)

@@ -1,5 +1,7 @@
 # CMMLU Evaluation
 
+This document describes the subject classification and features of the CMMLU evaluation set, the three evaluation modes provided by MindSpeed LLM (direct evaluation, fine-tuned template evaluation, and alternative template output), and the recommended parameter settings for developers who need to evaluate the Chinese understanding capabilities of a model.
+
 ## Use Cases
 
 ### Problem Description
