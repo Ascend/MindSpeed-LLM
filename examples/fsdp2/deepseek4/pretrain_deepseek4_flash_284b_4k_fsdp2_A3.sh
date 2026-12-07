@@ -32,6 +32,7 @@ torchrun $DISTRIBUTED_ARGS train_fsdp2.py examples/fsdp2/deepseek4/pretrain_deep
     --training.per_device_train_batch_size 2 \
     --training.gradient_accumulation_steps 4 \
     --training.output_dir ./output \
+    --training.save_hf_weights False \
     --optimization.use_fused_rmsnorm True \
     --optimization.use_fused_rotary_pos_emb True \
     --optimization.use_sparse_flash_attn True \
