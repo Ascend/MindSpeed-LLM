@@ -44,6 +44,24 @@ if [ ${branch} == "master" ]; then
     git checkout master
     cp -r mindspeed "${WORKSPACE}"/CODE/
 
+elif [ ${branch} == "26.3.0" ]; then
+    TORCHAO_ASCEND_TAG="${TORCHAO_ASCEND_TAG:-TorchAO-Ascend-CI-1120}"
+    git clone --depth 1 -b "${TORCHAO_ASCEND_TAG}" \
+        https://gitcode.com/Ascend/torchao-ascend.git "${WORKSPACE}/torchao-ascend"
+    pip install -e "${WORKSPACE}/torchao-ascend" --no-build-isolation --no-deps
+    echo "[CI] torchao-ascend pinned: ${TORCHAO_ASCEND_TAG} @ $(git -C "${WORKSPACE}/torchao-ascend" rev-parse HEAD)"
+
+    git clone https://gitcode.com/Ascend/FSDPTurbo.git
+    cd FSDPTurbo
+    git checkout main
+    cp -r fsdp_turbo "${WORKSPACE}"/CODE/
+    cd ..
+
+    git clone https://gitcode.com/ascend/MindSpeed.git
+    cd MindSpeed
+    git checkout master
+    cp -r mindspeed "${WORKSPACE}"/CODE/
+
 elif [ ${branch} == "26.2.0" ]; then
     git clone https://gitcode.com/Ascend/FSDPTurbo.git
     cd FSDPTurbo
