@@ -1,0 +1,108 @@
+{
+    "test_gpt_forward": [
+        {
+            "label": "False-False-False",
+            "labels": false,
+            "router": false,
+            "cache": false
+        },
+        {
+            "label": "True-False-False",
+            "labels": true,
+            "router": false,
+            "cache": false
+        },
+        {
+            "label": "True-True-False",
+            "labels": true,
+            "router": true,
+            "cache": false
+        },
+        {
+            "label": "False-False-True",
+            "labels": false,
+            "router": false,
+            "cache": true
+        }
+    ],
+    "test_attention_sink": [
+        {
+            "label": "False",
+            "masked": false
+        },
+        {
+            "label": "True",
+            "masked": true
+        }
+    ],
+    "test_gpt_router": [
+        {
+            "label": "False",
+            "compact": false
+        },
+        {
+            "label": "True",
+            "compact": true
+        }
+    ],
+    "test_rope_recovery": [
+        {
+            "label": "nan",
+            "invalid": "nan"
+        },
+        {
+            "label": "inf",
+            "invalid": "inf"
+        },
+        {
+            "label": "0",
+            "invalid": "0"
+        },
+        {
+            "label": "100",
+            "invalid": "100"
+        }
+    ],
+    "test_expert_ep_reference": [
+        {
+            "label": "0_False",
+            "sizes": [
+                1,
+                2,
+                1,
+                2
+            ],
+            "fused": false
+        },
+        {
+            "label": "0_True",
+            "sizes": [
+                1,
+                2,
+                1,
+                2
+            ],
+            "fused": true
+        },
+        {
+            "label": "1_False",
+            "sizes": [
+                0,
+                3,
+                0,
+                1
+            ],
+            "fused": false
+        },
+        {
+            "label": "1_True",
+            "sizes": [
+                0,
+                3,
+                0,
+                1
+            ],
+            "fused": true
+        }
+    ]
+}

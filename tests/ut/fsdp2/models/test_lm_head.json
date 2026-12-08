@@ -1,0 +1,52 @@
+{
+    "test_linear_and_loss_context": [
+        {
+            "label": "common-False-float32",
+            "head_name": "common",
+            "bias": false,
+            "dtype": "float32"
+        },
+        {
+            "label": "common-False-float64",
+            "head_name": "common",
+            "bias": false,
+            "dtype": "float64"
+        },
+        {
+            "label": "common-True-float32",
+            "head_name": "common",
+            "bias": true,
+            "dtype": "float32"
+        },
+        {
+            "label": "common-True-float64",
+            "head_name": "common",
+            "bias": true,
+            "dtype": "float64"
+        },
+        {
+            "label": "qwen3-False-float32",
+            "head_name": "qwen3",
+            "bias": false,
+            "dtype": "float32"
+        },
+        {
+            "label": "qwen3-False-float64",
+            "head_name": "qwen3",
+            "bias": false,
+            "dtype": "float64"
+        },
+        {
+            "label": "qwen3-True-float32",
+            "head_name": "qwen3",
+            "bias": true,
+            "dtype": "float32"
+        },
+        {
+            "label": "qwen3-True-float64",
+            "head_name": "qwen3",
+            "bias": true,
+            "dtype": "float64"
+        }
+    ]
+}

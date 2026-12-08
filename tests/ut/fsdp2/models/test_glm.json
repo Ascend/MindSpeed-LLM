@@ -1,0 +1,34 @@
+{
+    "test_glm_forward": [
+        {
+            "label": "False-False",
+            "shared": false,
+            "labels": false
+        },
+        {
+            "label": "False-True",
+            "shared": false,
+            "labels": true
+        },
+        {
+            "label": "True-False",
+            "shared": true,
+            "labels": false
+        },
+        {
+            "label": "True-True",
+            "shared": true,
+            "labels": true
+        }
+    ],
+    "test_glm_indexer": [
+        {
+            "label": "False",
+            "mask": false
+        },
+        {
+            "label": "True",
+            "mask": true
+        }
+    ]
+}

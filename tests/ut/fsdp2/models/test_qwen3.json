@@ -1,0 +1,65 @@
+{
+    "test_forward": [
+        {
+            "label": "False-False-0",
+            "labels": false,
+            "context": false,
+            "keep": 0
+        },
+        {
+            "label": "True-False-0",
+            "labels": true,
+            "context": false,
+            "keep": 0
+        },
+        {
+            "label": "False-False-2",
+            "labels": false,
+            "context": false,
+            "keep": 2
+        },
+        {
+            "label": "False-False-[0, 2]",
+            "labels": false,
+            "context": false,
+            "keep": [
+                0,
+                2
+            ]
+        },
+        {
+            "label": "False-True-0",
+            "labels": false,
+            "context": true,
+            "keep": 0
+        },
+        {
+            "label": "True-True-2",
+            "labels": true,
+            "context": true,
+            "keep": 2
+        }
+    ],
+    "test_patch_registration": [
+        {
+            "label": "False-False",
+            "rmsnorm": false,
+            "rotary": false
+        },
+        {
+            "label": "False-True",
+            "rmsnorm": false,
+            "rotary": true
+        },
+        {
+            "label": "True-False",
+            "rmsnorm": true,
+            "rotary": false
+        },
+        {
+            "label": "True-True",
+            "rmsnorm": true,
+            "rotary": true
+        }
+    ]
+}

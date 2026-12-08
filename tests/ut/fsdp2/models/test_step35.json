@@ -1,0 +1,54 @@
+{
+    "test_routing": [
+        {
+            "label": "softmax-False",
+            "kind": "softmax",
+            "renormalize": false
+        },
+        {
+            "label": "softmax-True",
+            "kind": "softmax",
+            "renormalize": true
+        },
+        {
+            "label": "sigmoid-False",
+            "kind": "sigmoid",
+            "renormalize": false
+        },
+        {
+            "label": "sigmoid-True",
+            "kind": "sigmoid",
+            "renormalize": true
+        }
+    ],
+    "test_step_forward": [
+        {
+            "label": "False-False-False",
+            "moe": false,
+            "gated": false,
+            "cache": false
+        },
+        {
+            "label": "True-True-False",
+            "moe": true,
+            "gated": true,
+            "cache": false
+        },
+        {
+            "label": "False-True-True",
+            "moe": false,
+            "gated": true,
+            "cache": true
+        }
+    ],
+    "test_mlp_limit": [
+        {
+            "label": "None",
+            "limit": null
+        },
+        {
+            "label": "1.0",
+            "limit": 1.0
+        }
+    ]
+}

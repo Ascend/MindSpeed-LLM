@@ -1,0 +1,120 @@
+{
+    "test_stride_and_prefix": [
+        {
+            "label": "3",
+            "length": 3
+        },
+        {
+            "label": "4",
+            "length": 4
+        },
+        {
+            "label": "7",
+            "length": 7
+        }
+    ],
+    "test_chunk_compression": [
+        {
+            "label": "False",
+            "previous": false
+        },
+        {
+            "label": "True",
+            "previous": true
+        }
+    ],
+    "test_grouped_projection": [
+        {
+            "label": "1",
+            "groups": 1
+        },
+        {
+            "label": "2",
+            "groups": 2
+        }
+    ],
+    "test_router": [
+        {
+            "label": "False",
+            "hashed": false
+        },
+        {
+            "label": "True",
+            "hashed": true
+        }
+    ],
+    "test_decoder": [
+        {
+            "label": "sliding_attention_moe_False",
+            "attention": "sliding_attention",
+            "router": "moe",
+            "cache": false
+        },
+        {
+            "label": "sliding_attention_moe_True",
+            "attention": "sliding_attention",
+            "router": "moe",
+            "cache": true
+        },
+        {
+            "label": "sliding_attention_hash_moe_False",
+            "attention": "sliding_attention",
+            "router": "hash_moe",
+            "cache": false
+        },
+        {
+            "label": "sliding_attention_hash_moe_True",
+            "attention": "sliding_attention",
+            "router": "hash_moe",
+            "cache": true
+        },
+        {
+            "label": "heavily_compressed_attention_moe_False",
+            "attention": "heavily_compressed_attention",
+            "router": "moe",
+            "cache": false
+        },
+        {
+            "label": "heavily_compressed_attention_moe_True",
+            "attention": "heavily_compressed_attention",
+            "router": "moe",
+            "cache": true
+        },
+        {
+            "label": "heavily_compressed_attention_hash_moe_False",
+            "attention": "heavily_compressed_attention",
+            "router": "hash_moe",
+            "cache": false
+        },
+        {
+            "label": "heavily_compressed_attention_hash_moe_True",
+            "attention": "heavily_compressed_attention",
+            "router": "hash_moe",
+            "cache": true
+        },
+        {
+            "label": "compressed_sparse_attention_moe_False",
+            "attention": "compressed_sparse_attention",
+            "router": "moe",
+            "cache": false
+        },
+        {
+            "label": "compressed_sparse_attention_moe_True",
+            "attention": "compressed_sparse_attention",
+            "router": "moe",
+            "cache": true
+        },
+        {
+            "label": "compressed_sparse_attention_hash_moe_False",
+            "attention": "compressed_sparse_attention",
+            "router": "hash_moe",
+            "cache": false
+        },
+        {
+            "label": "compressed_sparse_attention_hash_moe_True",
+            "attention": "compressed_sparse_attention",
+            "router": "hash_moe",
+            "cache": true
+        }
+    ]
+}

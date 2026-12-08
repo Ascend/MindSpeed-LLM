@@ -1,0 +1,32 @@
+{
+    "test_decoder": [
+        {
+            "label": "eager_train",
+            "attention": "eager",
+            "cache": false,
+            "mtp": 0,
+            "training": true
+        },
+        {
+            "label": "sdpa_cache",
+            "attention": "sdpa",
+            "cache": true,
+            "mtp": 0,
+            "training": false
+        },
+        {
+            "label": "mtp_inference",
+            "attention": "eager",
+            "cache": false,
+            "mtp": 1,
+            "training": false
+        },
+        {
+            "label": "mtp_training",
+            "attention": "eager",
+            "cache": false,
+            "mtp": 1,
+            "training": true
+        }
+    ]
+}

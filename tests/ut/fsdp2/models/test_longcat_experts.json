@@ -1,0 +1,64 @@
+{
+    "test_split": [
+        {
+            "label": "1",
+            "split": 1
+        },
+        {
+            "label": "2",
+            "split": 2
+        },
+        {
+            "label": "4",
+            "split": 4
+        }
+    ],
+    "test_expert_partition": [
+        {
+            "label": "4-2-0",
+            "count": 4,
+            "size": 2,
+            "rank": 0
+        },
+        {
+            "label": "4-2-1",
+            "count": 4,
+            "size": 2,
+            "rank": 1
+        },
+        {
+            "label": "2-2-1",
+            "count": 2,
+            "size": 2,
+            "rank": 1
+        },
+        {
+            "label": "3-2-0",
+            "count": 3,
+            "size": 2,
+            "rank": 0
+        }
+    ],
+    "test_zero_expert_combine": [
+        {
+            "label": "False-False",
+            "ep_forward": false,
+            "quantized": false
+        },
+        {
+            "label": "False-True",
+            "ep_forward": false,
+            "quantized": true
+        },
+        {
+            "label": "True-False",
+            "ep_forward": true,
+            "quantized": false
+        },
+        {
+            "label": "True-True",
+            "ep_forward": true,
+            "quantized": true
+        }
+    ]
+}

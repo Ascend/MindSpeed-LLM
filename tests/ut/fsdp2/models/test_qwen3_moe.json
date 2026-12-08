@@ -1,0 +1,101 @@
+{
+    "test_moe_forward": [
+        {
+            "label": "False-False-False",
+            "labels": false,
+            "router": false,
+            "context": false
+        },
+        {
+            "label": "False-False-True",
+            "labels": false,
+            "router": false,
+            "context": true
+        },
+        {
+            "label": "False-True-False",
+            "labels": false,
+            "router": true,
+            "context": false
+        },
+        {
+            "label": "False-True-True",
+            "labels": false,
+            "router": true,
+            "context": true
+        },
+        {
+            "label": "True-False-False",
+            "labels": true,
+            "router": false,
+            "context": false
+        },
+        {
+            "label": "True-False-True",
+            "labels": true,
+            "router": false,
+            "context": true
+        },
+        {
+            "label": "True-True-False",
+            "labels": true,
+            "router": true,
+            "context": false
+        },
+        {
+            "label": "True-True-True",
+            "labels": true,
+            "router": true,
+            "context": true
+        }
+    ],
+    "test_router": [
+        {
+            "label": "False",
+            "normalize": false
+        },
+        {
+            "label": "True",
+            "normalize": true
+        }
+    ],
+    "test_moe_patches": [
+        {
+            "label": "0",
+            "enabled": []
+        },
+        {
+            "label": "1",
+            "enabled": [
+                "moe_grouped_gemm"
+            ]
+        },
+        {
+            "label": "2",
+            "enabled": [
+                "activation_offload"
+            ]
+        },
+        {
+            "label": "3",
+            "enabled": [
+                "use_fused_rmsnorm"
+            ]
+        },
+        {
+            "label": "4",
+            "enabled": [
+                "use_fused_rotary_pos_emb"
+            ]
+        },
+        {
+            "label": "5",
+            "enabled": [
+                "moe_grouped_gemm",
+                "activation_offload",
+                "use_fused_rmsnorm",
+                "use_fused_rotary_pos_emb"
+            ]
+        }
+    ]
+}

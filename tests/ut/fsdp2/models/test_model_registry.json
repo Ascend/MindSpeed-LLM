@@ -1,0 +1,52 @@
+{
+    "test_registry": [
+        {
+            "label": "4.57.1",
+            "version": "4.57.1",
+            "expected": [
+                "gpt_oss",
+                "step35",
+                "qwen3",
+                "qwen3_moe",
+                "qwen3_next",
+                "mamba3",
+                "minimax_m27",
+                "longcat_flash_ngram",
+                "glm52",
+                "ling_mini"
+            ]
+        },
+        {
+            "label": "5.8.0",
+            "version": "5.8.0",
+            "expected": [
+                "gpt_oss",
+                "step35",
+                "qwen3",
+                "qwen3_moe",
+                "qwen3_next",
+                "mamba3",
+                "minimax_m27",
+                "longcat_flash_ngram",
+                "glm52",
+                "ling_mini"
+            ]
+        },
+        {
+            "label": "5.8.1",
+            "version": "5.8.1",
+            "expected": [
+                "deepseek_v4",
+                "ling_mini"
+            ]
+        },
+        {
+            "label": "5.9.0",
+            "version": "5.9.0",
+            "expected": [
+                "deepseek_v4",
+                "ling_mini"
+            ]
+        }
+    ]
+}

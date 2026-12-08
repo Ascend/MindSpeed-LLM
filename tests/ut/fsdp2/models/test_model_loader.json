@@ -1,0 +1,238 @@
+{
+    "test_empty_weights_restores_registration": [
+        {
+            "label": "False",
+            "raises": false
+        },
+        {
+            "label": "True",
+            "raises": true
+        }
+    ],
+    "test_weight_file_priority": [
+        {
+            "label": "indexed-deduplicated",
+            "files": [
+                "extra.bin"
+            ],
+            "index": {
+                "a": "z.safetensors",
+                "b": "a.safetensors",
+                "c": "z.safetensors"
+            },
+            "expected": [
+                "a.safetensors",
+                "z.safetensors"
+            ]
+        },
+        {
+            "label": "single-safe",
+            "files": [
+                "model.safetensors",
+                "a.safetensors",
+                "a.bin"
+            ],
+            "index": null,
+            "expected": [
+                "model.safetensors"
+            ]
+        },
+        {
+            "label": "safe-shards",
+            "files": [
+                "z.safetensors",
+                "a.safetensors",
+                "a.bin"
+            ],
+            "index": null,
+            "expected": [
+                "a.safetensors",
+                "z.safetensors"
+            ]
+        },
+        {
+            "label": "bin",
+            "files": [
+                "z.bin",
+                "a.bin",
+                "a.pt"
+            ],
+            "index": null,
+            "expected": [
+                "a.bin",
+                "z.bin"
+            ]
+        },
+        {
+            "label": "pt",
+            "files": [
+                "z.pt",
+                "a.pt"
+            ],
+            "index": null,
+            "expected": [
+                "a.pt",
+                "z.pt"
+            ]
+        },
+        {
+            "label": "missing",
+            "files": [],
+            "index": null,
+            "expected": []
+        }
+    ],
+    "test_checkpoint_round_trip": [
+        {
+            "label": ".safetensors-False",
+            "extension": ".safetensors",
+            "tied": false
+        },
+        {
+            "label": ".safetensors-True",
+            "extension": ".safetensors",
+            "tied": true
+        },
+        {
+            "label": ".bin-False",
+            "extension": ".bin",
+            "tied": false
+        },
+        {
+            "label": ".bin-True",
+            "extension": ".bin",
+            "tied": true
+        },
+        {
+            "label": ".pt-False",
+            "extension": ".pt",
+            "tied": false
+        },
+        {
+            "label": ".pt-True",
+            "extension": ".pt",
+            "tied": true
+        }
+    ],
+    "test_parameter_match": [
+        {
+            "label": "exact",
+            "names": [
+                "weight",
+                "embed.weight"
+            ],
+            "target": "weight",
+            "expected": "weight"
+        },
+        {
+            "label": "suffix",
+            "names": [
+                "model.embed.weight"
+            ],
+            "target": "embed.weight",
+            "expected": "model.embed.weight"
+        },
+        {
+            "label": "missing",
+            "names": [],
+            "target": "weight",
+            "expected": null
+        }
+    ],
+    "test_model_creation": [
+        {
+            "label": "cpu-False-False-False",
+            "device": "cpu",
+            "scratch": false,
+            "explicit": false,
+            "private": false
+        },
+        {
+            "label": "cpu-False-True-False",
+            "device": "cpu",
+            "scratch": false,
+            "explicit": true,
+            "private": false
+        },
+        {
+            "label": "cpu-False-True-True",
+            "device": "cpu",
+            "scratch": false,
+            "explicit": true,
+            "private": true
+        },
+        {
+            "label": "cpu-True-False-False",
+            "device": "cpu",
+            "scratch": true,
+            "explicit": false,
+            "private": false
+        },
+        {
+            "label": "cpu-True-True-False",
+            "device": "cpu",
+            "scratch": true,
+            "explicit": true,
+            "private": false
+        },
+        {
+            "label": "cpu-True-True-True",
+            "device": "cpu",
+            "scratch": true,
+            "explicit": true,
+            "private": true
+        },
+        {
+            "label": "meta-False-False-False",
+            "device": "meta",
+            "scratch": false,
+            "explicit": false,
+            "private": false
+        },
+        {
+            "label": "meta-False-True-False",
+            "device": "meta",
+            "scratch": false,
+            "explicit": true,
+            "private": false
+        },
+        {
+            "label": "meta-False-True-True",
+            "device": "meta",
+            "scratch": false,
+            "explicit": true,
+            "private": true
+        },
+        {
+            "label": "meta-True-False-False",
+            "device": "meta",
+            "scratch": true,
+            "explicit": false,
+            "private": false
+        },
+        {
+            "label": "meta-True-True-False",
+            "device": "meta",
+            "scratch": true,
+            "explicit": true,
+            "private": false
+        },
+        {
+            "label": "meta-True-True-True",
+            "device": "meta",
+            "scratch": true,
+            "explicit": true,
+            "private": true
+        }
+    ],
+    "test_load_config": [
+        {
+            "label": "cp1",
+            "cp_size": 1
+        },
+        {
+            "label": "cp2",
+            "cp_size": 2
+        }
+    ]
+}

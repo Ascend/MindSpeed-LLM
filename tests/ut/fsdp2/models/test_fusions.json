@@ -1,0 +1,32 @@
+{
+    "test_rmsnorm": [
+        {
+            "label": "1e-06",
+            "epsilon": 1e-06
+        },
+        {
+            "label": "0.001",
+            "epsilon": 0.001
+        }
+    ],
+    "test_rotary": [
+        {
+            "label": "1",
+            "unsqueeze_dim": 1
+        },
+        {
+            "label": "2",
+            "unsqueeze_dim": 2
+        }
+    ],
+    "test_mlp": [
+        {
+            "label": "1",
+            "batch": 1
+        },
+        {
+            "label": "2",
+            "batch": 2
+        }
+    ]
+}

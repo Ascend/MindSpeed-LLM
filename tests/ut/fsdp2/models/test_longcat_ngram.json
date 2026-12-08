@@ -1,0 +1,105 @@
+{
+    "test_eos_shift": [
+        {
+            "label": "0",
+            "tokens": [
+                3,
+                4,
+                5
+            ],
+            "shift": 1,
+            "expected": [
+                0,
+                3,
+                4
+            ]
+        },
+        {
+            "label": "1",
+            "tokens": [
+                3,
+                2,
+                4,
+                5
+            ],
+            "shift": 1,
+            "expected": [
+                0,
+                3,
+                0,
+                4
+            ]
+        },
+        {
+            "label": "2",
+            "tokens": [
+                2,
+                2,
+                3
+            ],
+            "shift": 1,
+            "expected": [
+                0,
+                0,
+                0
+            ]
+        },
+        {
+            "label": "3",
+            "tokens": [
+                3,
+                4
+            ],
+            "shift": 3,
+            "expected": [
+                0,
+                0
+            ]
+        },
+        {
+            "label": "4",
+            "tokens": [
+                3,
+                4,
+                5,
+                6
+            ],
+            "shift": 2,
+            "expected": [
+                0,
+                0,
+                3,
+                4
+            ]
+        }
+    ],
+    "test_ngram_reference": [
+        {
+            "label": "0",
+            "tokens": [
+                3,
+                4,
+                5,
+                6
+            ]
+        },
+        {
+            "label": "1",
+            "tokens": [
+                3,
+                2,
+                4,
+                5
+            ]
+        },
+        {
+            "label": "2",
+            "tokens": [
+                2,
+                2,
+                3,
+                2
+            ]
+        }
+    ]
+}

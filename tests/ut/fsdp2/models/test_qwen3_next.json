@@ -1,0 +1,100 @@
+{
+    "test_delta_chunk_reference": [
+        {
+            "label": "4-2-False-False",
+            "length": 4,
+            "chunk": 2,
+            "normalize": false,
+            "initial": false
+        },
+        {
+            "label": "5-4-True-False",
+            "length": 5,
+            "chunk": 4,
+            "normalize": true,
+            "initial": false
+        },
+        {
+            "label": "7-4-True-True",
+            "length": 7,
+            "chunk": 4,
+            "normalize": true,
+            "initial": true
+        },
+        {
+            "label": "1-4-False-True",
+            "length": 1,
+            "chunk": 4,
+            "normalize": false,
+            "initial": true
+        }
+    ],
+    "test_convolution_state": [
+        {
+            "label": "False",
+            "bias": false
+        },
+        {
+            "label": "True",
+            "bias": true
+        }
+    ],
+    "test_next_decoder": [
+        {
+            "label": "False-False-False-False",
+            "linear": false,
+            "moe": false,
+            "cache": false,
+            "wrapped": false
+        },
+        {
+            "label": "False-False-False-True",
+            "linear": false,
+            "moe": false,
+            "cache": false,
+            "wrapped": true
+        },
+        {
+            "label": "False-True-True-False",
+            "linear": false,
+            "moe": true,
+            "cache": true,
+            "wrapped": false
+        },
+        {
+            "label": "False-True-True-True",
+            "linear": false,
+            "moe": true,
+            "cache": true,
+            "wrapped": true
+        },
+        {
+            "label": "True-False-False-False",
+            "linear": true,
+            "moe": false,
+            "cache": false,
+            "wrapped": false
+        },
+        {
+            "label": "True-False-False-True",
+            "linear": true,
+            "moe": false,
+            "cache": false,
+            "wrapped": true
+        },
+        {
+            "label": "True-True-True-False",
+            "linear": true,
+            "moe": true,
+            "cache": true,
+            "wrapped": false
+        },
+        {
+            "label": "True-True-True-True",
+            "linear": true,
+            "moe": true,
+            "cache": true,
+            "wrapped": true
+        }
+    ]
+}

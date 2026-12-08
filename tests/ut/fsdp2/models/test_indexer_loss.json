@@ -1,0 +1,124 @@
+{
+    "test_autoscaler": [
+        {
+            "label": "default",
+            "tokens": null,
+            "accumulation": null,
+            "expected": 1
+        },
+        {
+            "label": "tokens",
+            "tokens": 8,
+            "accumulation": 4,
+            "expected": 0.125
+        },
+        {
+            "label": "fallback",
+            "tokens": null,
+            "accumulation": 4,
+            "expected": 0.25
+        },
+        {
+            "label": "empty",
+            "tokens": 0,
+            "accumulation": 2,
+            "expected": 0.5
+        }
+    ],
+    "test_tracker": [
+        {
+            "label": "None",
+            "layers": null,
+            "scale": 2,
+            "expected": 8.0
+        },
+        {
+            "label": "2",
+            "layers": 2,
+            "scale": 2,
+            "expected": 4.0
+        },
+        {
+            "label": "4",
+            "layers": 4,
+            "scale": 2,
+            "expected": 2.0
+        }
+    ],
+    "test_fused_contract": [
+        {
+            "label": "BSND-False-None",
+            "layout": "BSND",
+            "tuple_loss": false,
+            "normalizer": null
+        },
+        {
+            "label": "BSND-False-3",
+            "layout": "BSND",
+            "tuple_loss": false,
+            "normalizer": 3
+        },
+        {
+            "label": "BSND-True-None",
+            "layout": "BSND",
+            "tuple_loss": true,
+            "normalizer": null
+        },
+        {
+            "label": "BSND-True-3",
+            "layout": "BSND",
+            "tuple_loss": true,
+            "normalizer": 3
+        },
+        {
+            "label": "TND-False-None",
+            "layout": "TND",
+            "tuple_loss": false,
+            "normalizer": null
+        },
+        {
+            "label": "TND-False-3",
+            "layout": "TND",
+            "tuple_loss": false,
+            "normalizer": 3
+        },
+        {
+            "label": "TND-True-None",
+            "layout": "TND",
+            "tuple_loss": true,
+            "normalizer": null
+        },
+        {
+            "label": "TND-True-3",
+            "layout": "TND",
+            "tuple_loss": true,
+            "normalizer": 3
+        }
+    ],
+    "test_dense_indexer_reference": [
+        {
+            "label": "1-1-False",
+            "heads": 1,
+            "key_heads": 1,
+            "selected": false
+        },
+        {
+            "label": "2-1-False",
+            "heads": 2,
+            "key_heads": 1,
+            "selected": false
+        },
+        {
+            "label": "2-2-True",
+            "heads": 2,
+            "key_heads": 2,
+            "selected": true
+        },
+        {
+            "label": "2-1-True",
+            "heads": 2,
+            "key_heads": 1,
+            "selected": true
+        }
+    ]
+}

@@ -1,0 +1,268 @@
+{
+    "test_config_class": [
+        {
+            "label": "success",
+            "outcome": "success"
+        },
+        {
+            "label": "missing_module",
+            "outcome": "missing_module"
+        },
+        {
+            "label": "missing_class",
+            "outcome": "missing_class"
+        }
+    ],
+    "test_parallel_plan": [
+        {
+            "label": "False-False-None",
+            "initialized": false,
+            "recompute": false,
+            "ignored": null
+        },
+        {
+            "label": "False-False-['head']",
+            "initialized": false,
+            "recompute": false,
+            "ignored": [
+                "head"
+            ]
+        },
+        {
+            "label": "False-True-None",
+            "initialized": false,
+            "recompute": true,
+            "ignored": null
+        },
+        {
+            "label": "False-True-['head']",
+            "initialized": false,
+            "recompute": true,
+            "ignored": [
+                "head"
+            ]
+        },
+        {
+            "label": "True-False-None",
+            "initialized": true,
+            "recompute": false,
+            "ignored": null
+        },
+        {
+            "label": "True-False-['head']",
+            "initialized": true,
+            "recompute": false,
+            "ignored": [
+                "head"
+            ]
+        },
+        {
+            "label": "True-True-None",
+            "initialized": true,
+            "recompute": true,
+            "ignored": null
+        },
+        {
+            "label": "True-True-['head']",
+            "initialized": true,
+            "recompute": true,
+            "ignored": [
+                "head"
+            ]
+        }
+    ],
+    "test_create": [
+        {
+            "label": "False-None-False-1-False",
+            "meta": false,
+            "model_id": null,
+            "direct_config": false,
+            "cp_size": 1,
+            "initialized": false
+        },
+        {
+            "label": "False-None-False-1-True",
+            "meta": false,
+            "model_id": null,
+            "direct_config": false,
+            "cp_size": 1,
+            "initialized": true
+        },
+        {
+            "label": "False-None-False-2-False",
+            "meta": false,
+            "model_id": null,
+            "direct_config": false,
+            "cp_size": 2,
+            "initialized": false
+        },
+        {
+            "label": "False-None-False-2-True",
+            "meta": false,
+            "model_id": null,
+            "direct_config": false,
+            "cp_size": 2,
+            "initialized": true
+        },
+        {
+            "label": "False-qwen3-False-1-False",
+            "meta": false,
+            "model_id": "qwen3",
+            "direct_config": false,
+            "cp_size": 1,
+            "initialized": false
+        },
+        {
+            "label": "False-qwen3-False-1-True",
+            "meta": false,
+            "model_id": "qwen3",
+            "direct_config": false,
+            "cp_size": 1,
+            "initialized": true
+        },
+        {
+            "label": "False-qwen3-False-2-False",
+            "meta": false,
+            "model_id": "qwen3",
+            "direct_config": false,
+            "cp_size": 2,
+            "initialized": false
+        },
+        {
+            "label": "False-qwen3-False-2-True",
+            "meta": false,
+            "model_id": "qwen3",
+            "direct_config": false,
+            "cp_size": 2,
+            "initialized": true
+        },
+        {
+            "label": "False-qwen3-True-1-False",
+            "meta": false,
+            "model_id": "qwen3",
+            "direct_config": true,
+            "cp_size": 1,
+            "initialized": false
+        },
+        {
+            "label": "False-qwen3-True-1-True",
+            "meta": false,
+            "model_id": "qwen3",
+            "direct_config": true,
+            "cp_size": 1,
+            "initialized": true
+        },
+        {
+            "label": "False-qwen3-True-2-False",
+            "meta": false,
+            "model_id": "qwen3",
+            "direct_config": true,
+            "cp_size": 2,
+            "initialized": false
+        },
+        {
+            "label": "False-qwen3-True-2-True",
+            "meta": false,
+            "model_id": "qwen3",
+            "direct_config": true,
+            "cp_size": 2,
+            "initialized": true
+        },
+        {
+            "label": "True-None-False-1-False",
+            "meta": true,
+            "model_id": null,
+            "direct_config": false,
+            "cp_size": 1,
+            "initialized": false
+        },
+        {
+            "label": "True-None-False-1-True",
+            "meta": true,
+            "model_id": null,
+            "direct_config": false,
+            "cp_size": 1,
+            "initialized": true
+        },
+        {
+            "label": "True-None-False-2-False",
+            "meta": true,
+            "model_id": null,
+            "direct_config": false,
+            "cp_size": 2,
+            "initialized": false
+        },
+        {
+            "label": "True-None-False-2-True",
+            "meta": true,
+            "model_id": null,
+            "direct_config": false,
+            "cp_size": 2,
+            "initialized": true
+        },
+        {
+            "label": "True-qwen3-False-1-False",
+            "meta": true,
+            "model_id": "qwen3",
+            "direct_config": false,
+            "cp_size": 1,
+            "initialized": false
+        },
+        {
+            "label": "True-qwen3-False-1-True",
+            "meta": true,
+            "model_id": "qwen3",
+            "direct_config": false,
+            "cp_size": 1,
+            "initialized": true
+        },
+        {
+            "label": "True-qwen3-False-2-False",
+            "meta": true,
+            "model_id": "qwen3",
+            "direct_config": false,
+            "cp_size": 2,
+            "initialized": false
+        },
+        {
+            "label": "True-qwen3-False-2-True",
+            "meta": true,
+            "model_id": "qwen3",
+            "direct_config": false,
+            "cp_size": 2,
+            "initialized": true
+        },
+        {
+            "label": "True-qwen3-True-1-False",
+            "meta": true,
+            "model_id": "qwen3",
+            "direct_config": true,
+            "cp_size": 1,
+            "initialized": false
+        },
+        {
+            "label": "True-qwen3-True-1-True",
+            "meta": true,
+            "model_id": "qwen3",
+            "direct_config": true,
+            "cp_size": 1,
+            "initialized": true
+        },
+        {
+            "label": "True-qwen3-True-2-False",
+            "meta": true,
+            "model_id": "qwen3",
+            "direct_config": true,
+            "cp_size": 2,
+            "initialized": false
+        },
+        {
+            "label": "True-qwen3-True-2-True",
+            "meta": true,
+            "model_id": "qwen3",
+            "direct_config": true,
+            "cp_size": 2,
+            "initialized": true
+        }
+    ]
+}

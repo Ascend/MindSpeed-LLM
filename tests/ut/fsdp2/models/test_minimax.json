@@ -1,0 +1,38 @@
+{
+    "test_minimax_forward": [
+        {
+            "label": "False-False-False",
+            "labels": false,
+            "router": false,
+            "cache": false
+        },
+        {
+            "label": "True-False-False",
+            "labels": true,
+            "router": false,
+            "cache": false
+        },
+        {
+            "label": "True-True-False",
+            "labels": true,
+            "router": true,
+            "cache": false
+        },
+        {
+            "label": "False-False-True",
+            "labels": false,
+            "router": false,
+            "cache": true
+        }
+    ],
+    "test_router_auxiliary_loss": [
+        {
+            "label": "all_tokens",
+            "masked": false
+        },
+        {
+            "label": "padding_ignored",
+            "masked": true
+        }
+    ]
+}

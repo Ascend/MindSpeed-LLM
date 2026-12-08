@@ -1,0 +1,114 @@
+{
+    "test_minimax_roundtrip": [
+        {
+            "label": "None-None-None",
+            "kv_heads": null,
+            "head_dim": null,
+            "rotary_dim": null
+        },
+        {
+            "label": "2-4-None",
+            "kv_heads": 2,
+            "head_dim": 4,
+            "rotary_dim": null
+        },
+        {
+            "label": "1-8-4",
+            "kv_heads": 1,
+            "head_dim": 8,
+            "rotary_dim": 4
+        }
+    ],
+    "test_step_roundtrip": [
+        {
+            "label": "None-False",
+            "sliding_window": null,
+            "use_cache": false
+        },
+        {
+            "label": "None-True",
+            "sliding_window": null,
+            "use_cache": true
+        },
+        {
+            "label": "16-False",
+            "sliding_window": 16,
+            "use_cache": false
+        },
+        {
+            "label": "16-True",
+            "sliding_window": 16,
+            "use_cache": true
+        }
+    ],
+    "test_glm_indexer_config": [
+        {
+            "label": "0",
+            "options": {},
+            "expected": [
+                "full",
+                "full",
+                "full",
+                "full"
+            ]
+        },
+        {
+            "label": "1",
+            "options": {
+                "index_topk_pattern": "FSSF"
+            },
+            "expected": [
+                "full",
+                "shared",
+                "shared",
+                "full"
+            ]
+        },
+        {
+            "label": "2",
+            "options": {
+                "index_topk_freq": 2
+            },
+            "expected": [
+                "full",
+                "full",
+                "shared",
+                "full"
+            ]
+        },
+        {
+            "label": "3",
+            "options": {
+                "indexer_types": [
+                    "full",
+                    "shared",
+                    "full",
+                    "shared"
+                ]
+            },
+            "expected": [
+                "full",
+                "shared",
+                "full",
+                "shared"
+            ]
+        },
+        {
+            "label": "4",
+            "options": {
+                "index_topk_pattern": [
+                    "shared",
+                    "shared",
+                    "shared",
+                    "shared"
+                ]
+            },
+            "expected": [
+                "shared",
+                "shared",
+                "shared",
+                "shared"
+            ]
+        }
+    ]
+}

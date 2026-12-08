@@ -1,0 +1,203 @@
+{
+    "test_norm_reference": [
+        {
+            "label": "None-False-False-False",
+            "group": null,
+            "before": false,
+            "gated": false,
+            "bias": false
+        },
+        {
+            "label": "None-False-False-True",
+            "group": null,
+            "before": false,
+            "gated": false,
+            "bias": true
+        },
+        {
+            "label": "None-False-True-False",
+            "group": null,
+            "before": false,
+            "gated": true,
+            "bias": false
+        },
+        {
+            "label": "None-False-True-True",
+            "group": null,
+            "before": false,
+            "gated": true,
+            "bias": true
+        },
+        {
+            "label": "None-True-False-False",
+            "group": null,
+            "before": true,
+            "gated": false,
+            "bias": false
+        },
+        {
+            "label": "None-True-False-True",
+            "group": null,
+            "before": true,
+            "gated": false,
+            "bias": true
+        },
+        {
+            "label": "None-True-True-False",
+            "group": null,
+            "before": true,
+            "gated": true,
+            "bias": false
+        },
+        {
+            "label": "None-True-True-True",
+            "group": null,
+            "before": true,
+            "gated": true,
+            "bias": true
+        },
+        {
+            "label": "2-False-False-False",
+            "group": 2,
+            "before": false,
+            "gated": false,
+            "bias": false
+        },
+        {
+            "label": "2-False-False-True",
+            "group": 2,
+            "before": false,
+            "gated": false,
+            "bias": true
+        },
+        {
+            "label": "2-False-True-False",
+            "group": 2,
+            "before": false,
+            "gated": true,
+            "bias": false
+        },
+        {
+            "label": "2-False-True-True",
+            "group": 2,
+            "before": false,
+            "gated": true,
+            "bias": true
+        },
+        {
+            "label": "2-True-False-False",
+            "group": 2,
+            "before": true,
+            "gated": false,
+            "bias": false
+        },
+        {
+            "label": "2-True-False-True",
+            "group": 2,
+            "before": true,
+            "gated": false,
+            "bias": true
+        },
+        {
+            "label": "2-True-True-False",
+            "group": 2,
+            "before": true,
+            "gated": true,
+            "bias": false
+        },
+        {
+            "label": "2-True-True-True",
+            "group": 2,
+            "before": true,
+            "gated": true,
+            "bias": true
+        }
+    ],
+    "test_segment_sums": [
+        {
+            "label": "4-2",
+            "length": 4,
+            "chunk": 2
+        },
+        {
+            "label": "5-3",
+            "length": 5,
+            "chunk": 3
+        },
+        {
+            "label": "1-1",
+            "length": 1,
+            "chunk": 1
+        }
+    ],
+    "test_block_forward": [
+        {
+            "label": "False-False",
+            "mimo": false,
+            "outnorm": false
+        },
+        {
+            "label": "False-True",
+            "mimo": false,
+            "outnorm": true
+        },
+        {
+            "label": "True-False",
+            "mimo": true,
+            "outnorm": false
+        },
+        {
+            "label": "True-True",
+            "mimo": true,
+            "outnorm": true
+        }
+    ],
+    "test_invalid_dimensions": [
+        {
+            "label": "0",
+            "kwargs": {
+                "d_model": 3,
+                "headdim": 4
+            },
+            "message": "Dimension mismatch"
+        },
+        {
+            "label": "1",
+            "kwargs": {
+                "d_model": 8,
+                "headdim": 4,
+                "rope_fraction": 0.25
+            },
+            "message": "rope_fraction"
+        },
+        {
+            "label": "2",
+            "kwargs": {
+                "d_model": 8,
+                "headdim": 4,
+                "d_state": 1
+            },
+            "message": "num_rope_angles"
+        }
+    ],
+    "test_model_base": [
+        {
+            "label": "0",
+            "layers": 0
+        },
+        {
+            "label": "1",
+            "layers": 1
+        }
+    ],
+    "test_model_gated_norm": [
+        {
+            "label": "plain",
+            "gated": false
+        },
+        {
+            "label": "silu_gate",
+            "gated": true
+        }
+    ]
+}

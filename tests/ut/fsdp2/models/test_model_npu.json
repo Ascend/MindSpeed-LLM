@@ -1,0 +1,32 @@
+{
+    "test_npu_rmsnorm": [
+        {
+            "label": "float16",
+            "dtype": "float16"
+        },
+        {
+            "label": "bfloat16",
+            "dtype": "bfloat16"
+        }
+    ],
+    "test_npu_rotary": [
+        {
+            "label": "float16",
+            "dtype": "float16"
+        },
+        {
+            "label": "bfloat16",
+            "dtype": "bfloat16"
+        }
+    ],
+    "test_npu_mlp": [
+        {
+            "label": "float16",
+            "dtype": "float16"
+        },
+        {
+            "label": "bfloat16",
+            "dtype": "bfloat16"
+        }
+    ]
+}
