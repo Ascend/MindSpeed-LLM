@@ -45,12 +45,12 @@ python ./preprocess_data.py \
     --input ./dataset/orca_rlhf.jsonl \
     --tokenizer-type PretrainedFromHF \
     --tokenizer-not-use-fast \
-    --tokenizer-name-or-path ./model_from_hf/Meta-Llama-3-8B-Instruct/ \
-    --output-prefix ./pairwise_dataset/orca_rlhf_llama3 \
+    --tokenizer-name-or-path ./model_from_hf/llama-2-7b-hf/ \
+    --output-prefix ./pairwise_dataset/orca_rlhf_llama2 \
     --workers 4 \
     --log-interval 1000 \
     --handler-name AlpacaStylePairwiseHandler \
-    --prompt-type llama3 \
+    --prompt-type llama2 \
     --map-keys '{"prompt":"question", "query":"", "system":"system"}'
 ```
 
@@ -69,20 +69,20 @@ MindSpeed-LLM微调数据集处理脚本命名风格及启动方法为：
 ```shell
 # Mcore
 # 命名及启动：examples/mcore/model_name/data_convert_xxx_pairwise.sh
-bash examples/mcore/llama3/data_convert_llama3_pairwise.sh
+bash examples/mcore/llama2/data_convert_llama2_pairwise.sh
 ```
 
 指令微调数据集处理结果如下：
 
 ```shell
-./pairwise_dataset/orca_rlhf_llama3_packed_chosen_input_ids_document.bin
-./pairwise_dataset/orca_rlhf_llama3_packed_chosen_input_ids_document.idx
-./pairwise_dataset/orca_rlhf_llama3_packed_chosen_labels_document.bin
-./pairwise_dataset/orca_rlhf_llama3_packed_chosen_labels_document.idx
-./pairwise_dataset/orca_rlhf_llama3_packed_rejected_input_ids_document.bin
-./pairwise_dataset/orca_rlhf_llama3_packed_rejected_input_ids_document.idx
-./pairwise_dataset/orca_rlhf_llama3_packed_rejected_labels_document.bin
-./pairwise_dataset/orca_rlhf_llama3_packed_rejected_labels_document.idx
+./pairwise_dataset/orca_rlhf_llama2_packed_chosen_input_ids_document.bin
+./pairwise_dataset/orca_rlhf_llama2_packed_chosen_input_ids_document.idx
+./pairwise_dataset/orca_rlhf_llama2_packed_chosen_labels_document.bin
+./pairwise_dataset/orca_rlhf_llama2_packed_chosen_labels_document.idx
+./pairwise_dataset/orca_rlhf_llama2_packed_rejected_input_ids_document.bin
+./pairwise_dataset/orca_rlhf_llama2_packed_rejected_input_ids_document.idx
+./pairwise_dataset/orca_rlhf_llama2_packed_rejected_labels_document.bin
+./pairwise_dataset/orca_rlhf_llama2_packed_rejected_labels_document.idx
 ```
 
-进行DPO训练任务时，数据集路径输入 `./pairwise_dataset/orca_rlhf_llama3` 即可，同时须设置`--is-pairwise-dataset`参数。
+进行DPO训练任务时，数据集路径输入 `./pairwise_dataset/orca_rlhf_llama2` 即可，同时须设置`--is-pairwise-dataset`参数。
