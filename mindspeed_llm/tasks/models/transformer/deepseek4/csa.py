@@ -961,7 +961,7 @@ class DeepSeek4SelfAttention(MegatronModule):
                     compress_topk_idxs = None
                     compress_topk_score = None
                     query_index = key_index = weights = None
-            else:
+            elif not self.use_sparse_flash_attn:
                 compress_topk_idxs = self.get_compress_topk_idxs(
                     self.compress_ratio, bsz, q_len_global, start_pos, offset, self.kv_allgather
                 )
