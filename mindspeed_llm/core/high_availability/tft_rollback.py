@@ -35,6 +35,7 @@ from .tft_optimizer_data_repair import (
     set_load_ckpt,
     average_losses_across_microbatches,
     get_load_ckpt,
+    restore_training_log_args,
 )
 from .tft_replica_group import destroy_repair_group
 from .utils import ha_constant
@@ -323,6 +324,7 @@ def training_log_repair(iteration: int, train_args: list):
 
     # do repair log
     ttp_logger.info(f"rank:{args.rank} repair training log at iteration: {iteration}")
+    restore_training_log_args(iteration)
     training_log(
         loss_dict,
         total_loss_dict,

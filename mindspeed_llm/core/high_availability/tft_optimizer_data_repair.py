@@ -51,12 +51,146 @@ def get_load_ckpt():
 
 
 @dataclass
+class LogSnapshot:
+    iteration = None
+    values = None
+
+
+@dataclass
 class LogArgs:
     losses_reduced_ = None
     grad_norm_ = None
     num_zeros_in_grad_ = None
     loss_size = None
     last_logged_iteration_ = None
+    mtp_log_snapshot_ = None
+    dsa_indexer_log_snapshot_ = None
+
+
+def _use_deepseek_v4_cp(args):
+    return (
+        int(getattr(args, 'context_parallel_size', 1)) > 1
+        and getattr(args, 'context_parallel_algo', '') == 'deepseek_v4_cp_algo'
+    )
+
+
+def _get_dsa_indexer_log_helper(args):
+    if _use_deepseek_v4_cp(args):
+        from mindspeed.core.transformer.deepseek_v4.indexer_loss import DSAIndexerLossLoggingHelper
+    else:
+        from mindspeed_llm.tasks.models.transformer.dsa_indexer import DSAIndexerLossLoggingHelper
+    return DSAIndexerLossLoggingHelper
+
+
+def snapshot_training_log_args(iteration):
+    """Reduce and snapshot optional metrics before the training log is emitted."""
+    args = get_args()
+    if getattr(args, 'mtp_num_layers', None):
+        from megatron.core.transformer.multi_token_prediction import MTPLossLoggingHelper
+
+        _snapshot_reduced_tracker(MTPLossLoggingHelper, iteration, 'mtp_log_snapshot_')
+    if getattr(args, 'enable_dsa_indexer', False):
+        _snapshot_reduced_tracker(_get_dsa_indexer_log_helper(args), iteration, 'dsa_indexer_log_snapshot_')
+
+
+def _snapshot_reduced_tracker(helper, iteration, snapshot_attr):
+    tracker = helper.tracker
+    if 'values' not in tracker:
+        snapshot = LogSnapshot()
+        snapshot.iteration = iteration
+    else:
+        helper.reduce_loss_in_tracker()
+        snapshot = LogSnapshot()
+        snapshot.iteration = iteration
+        snapshot.values = tracker['values'].detach().clone()
+        tracker['log_reduced'] = True
+    setattr(LogArgs, snapshot_attr, snapshot)
+
+
+def restore_training_log_args(iteration):
+    """Restore reduced optional metrics without running collectives during rollback."""
+    args = get_args()
+    if getattr(args, 'mtp_num_layers', None):
+        from megatron.core.transformer.multi_token_prediction import MTPLossLoggingHelper
+
+        _restore_reduced_tracker(
+            MTPLossLoggingHelper.tracker,
+            LogArgs.mtp_log_snapshot_,
+            iteration,
+            args.mtp_num_layers,
+            'MTP',
+        )
+    if getattr(args, 'enable_dsa_indexer', False):
+        _restore_reduced_tracker(
+            _get_dsa_indexer_log_helper(args).tracker,
+            LogArgs.dsa_indexer_log_snapshot_,
+            iteration,
+            args.num_layers,
+            'DSA indexer',
+        )
+
+
+def _restore_reduced_tracker(tracker, snapshot, iteration, expected_layers, metric_name):
+    tracker.clear()
+    if snapshot is None or snapshot.values is None:
+        return
+    if snapshot.iteration != iteration or snapshot.values.numel() != expected_layers:
+        ttp_logger.warning(
+            '%s log snapshot does not match rollback step %s, skip replaying this metric.',
+            metric_name,
+            iteration,
+        )
+        return
+    tracker['values'] = snapshot.values.detach().clone()
+    tracker['reduce_group'] = None
+    tracker['avg_group'] = None
+    tracker['log_reduced'] = True
+
+
+def track_mtp_metrics(loss_scale, iteration, writer, wandb_writer=None, total_loss_dict=None):
+    """Track MTP metrics without reducing an already snapshotted tracker again."""
+    from megatron.core.transformer.multi_token_prediction import MTPLossLoggingHelper
+
+    tracker = MTPLossLoggingHelper.tracker
+    if not tracker.pop('log_reduced', False):
+        MTPLossLoggingHelper.reduce_loss_in_tracker()
+    if 'values' not in tracker:
+        return
+    mtp_losses = tracker['values'] * loss_scale
+    for i in range(mtp_losses.shape[0]):
+        name = f'mtp_{i + 1} loss'
+        loss = mtp_losses[i]
+        if total_loss_dict is not None:
+            total_loss_dict[name] = loss
+        if writer is not None:
+            writer.add_scalar(name, loss, iteration)
+        if wandb_writer is not None:
+            wandb_writer.log({name: loss}, iteration)
+
+    for group_key in ['reduce_group', 'avg_group']:
+        if (group := tracker.get(group_key)) is not None:
+            torch.distributed.barrier(group)
+            break
+    MTPLossLoggingHelper.clean_loss_in_tracker()
+
+
+def track_dsa_indexer_metrics(loss_scale, iteration, writer, wandb_writer=None, total_loss_dict=None):
+    """Track DSA indexer metrics without reducing a snapshotted tracker again."""
+    helper = _get_dsa_indexer_log_helper(get_args())
+    tracker = helper.tracker
+    if not tracker.pop('log_reduced', False):
+        helper.reduce_loss_in_tracker()
+    if 'values' not in tracker:
+        return
+    indexer_losses = tracker['values'] * loss_scale
+    loss = indexer_losses.sum() / indexer_losses.shape[0]
+    if total_loss_dict is not None:
+        total_loss_dict['dsa_indexer_loss'] = loss
+    if writer is not None:
+        writer.add_scalar('dsa_indexer_loss', loss, iteration)
+    if wandb_writer is not None:
+        wandb_writer.log({'dsa_indexer_loss': loss}, iteration)
+    helper.clean_loss_in_tracker()
 
 
 def set_log_args(grad_norm, num_zeros_in_grad):
@@ -69,6 +203,8 @@ def tft_set_losses_reduced(losses=None):
     losses: [Tensor] for pipeline last stage
             [] for no pipeline last stage
     '''
+    if torch.is_grad_enabled():
+        snapshot_training_log_args(get_args().iteration + 1)
     LogArgs.losses_reduced_ = losses
 
 
@@ -279,6 +415,32 @@ def convert_log_tensors_to_args():
     LogArgs.loss_size = None
 
 
+def _send_reduced_loss(dest_rank, snapshot):
+    values = snapshot.values if snapshot is not None else None
+    iteration = snapshot.iteration if snapshot is not None else None
+    if values is not None and iteration is None:
+        raise ValueError('A reduced log snapshot must have an iteration')
+    num_layers = 0 if values is None else values.numel()
+    header = torch.tensor([-1 if iteration is None else iteration, num_layers], dtype=torch.long)
+    torch.distributed.send(header, dst=dest_rank, group=get_repair_group(True))
+    if num_layers:
+        torch.distributed.send(values, dst=dest_rank, group=get_repair_group())
+
+
+def _recv_reduced_loss(src_rank, expected_layers):
+    header = torch.empty(2, dtype=torch.long)
+    torch.distributed.recv(header, src=src_rank, group=get_repair_group(True))
+    iteration, num_layers = header.tolist()
+    if num_layers not in (0, expected_layers) or (num_layers and iteration < 0):
+        raise ValueError(f'Invalid reduced log snapshot header: {header.tolist()}')
+    snapshot = LogSnapshot()
+    snapshot.iteration = iteration if iteration >= 0 else None
+    if num_layers:
+        snapshot.values = torch.empty(num_layers, dtype=torch.float32, device='npu')
+        torch.distributed.recv(snapshot.values, src=src_rank, group=get_repair_group())
+    return snapshot
+
+
 def send_log_args(dest_rank):
     torch.distributed.send(LogArgs.loss_size, dst=dest_rank, group=get_repair_group(True))
     if LogArgs.loss_size.item() >= 0:
@@ -286,6 +448,11 @@ def send_log_args(dest_rank):
             torch.distributed.send(losses["lm loss"], dst=dest_rank, group=get_repair_group())
     torch.distributed.send(LogArgs.grad_norm_, dst=dest_rank, group=get_repair_group(True))
     torch.distributed.send(LogArgs.num_zeros_in_grad_, dst=dest_rank, group=get_repair_group(True))
+    args = get_args()
+    if getattr(args, 'mtp_num_layers', None):
+        _send_reduced_loss(dest_rank, LogArgs.mtp_log_snapshot_)
+    if getattr(args, 'enable_dsa_indexer', False):
+        _send_reduced_loss(dest_rank, LogArgs.dsa_indexer_log_snapshot_)
 
 
 def recv_log_args(src_rank):
@@ -298,6 +465,11 @@ def recv_log_args(src_rank):
             torch.distributed.recv(losses["lm loss"], src=src_rank, group=get_repair_group())
     torch.distributed.recv(LogArgs.grad_norm_, src=src_rank, group=get_repair_group(True))
     torch.distributed.recv(LogArgs.num_zeros_in_grad_, src=src_rank, group=get_repair_group(True))
+    args = get_args()
+    if getattr(args, 'mtp_num_layers', None):
+        LogArgs.mtp_log_snapshot_ = _recv_reduced_loss(src_rank, args.mtp_num_layers)
+    if getattr(args, 'enable_dsa_indexer', False):
+        LogArgs.dsa_indexer_log_snapshot_ = _recv_reduced_loss(src_rank, args.num_layers)
 
 
 def load_ckpt_repair(train_args):
