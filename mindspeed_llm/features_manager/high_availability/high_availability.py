@@ -16,6 +16,22 @@ from argparse import ArgumentParser
 from mindspeed.features_manager.feature import MindSpeedFeature
 
 
+def track_mtp_metrics(*args, **kwargs):
+    """延迟导入真实日志实现，避免注册补丁时引入 MindIO 依赖。"""
+    from mindspeed_llm.core.high_availability.tft_optimizer_data_repair import track_mtp_metrics as handler
+
+    return handler(*args, **kwargs)
+
+
+def track_dsa_indexer_metrics(*args, **kwargs):
+    """延迟导入真实日志实现，避免注册补丁时引入 MindIO 依赖。"""
+    from mindspeed_llm.core.high_availability.tft_optimizer_data_repair import (
+        track_dsa_indexer_metrics as handler,
+    )
+
+    return handler(*args, **kwargs)
+
+
 class HighAvailabilityFeature(MindSpeedFeature):
     def __init__(self):
         super().__init__(feature_name='high-availability', optimization_level=0)
@@ -285,9 +301,24 @@ class HighAvailabilityFeature(MindSpeedFeature):
                 )
                 patch_manager.register_patch('megatron.training.utils.print_rank_last', print_rank_last_wrapper)
             if getattr(args, 'mtp_num_layers', None) is not None:
-                from mindspeed_llm.core.transformer.multi_token_prediction import track_mtp_metrics
-
                 patch_manager.register_patch(
                     'megatron.core.transformer.multi_token_prediction.MTPLossLoggingHelper.track_mtp_metrics',
                     track_mtp_metrics,
                 )
+            if getattr(args, 'enable_dsa_indexer', False):
+                is_deepseek_v4_cp = (
+                    int(getattr(args, 'context_parallel_size', 1)) > 1
+                    and getattr(args, 'context_parallel_algo', '') == 'deepseek_v4_cp_algo'
+                )
+                if is_deepseek_v4_cp:
+                    patch_manager.register_patch(
+                        'mindspeed.core.transformer.deepseek_v4.indexer_loss.'
+                        'DSAIndexerLossLoggingHelper.track_dsa_indexer_metrics',
+                        track_dsa_indexer_metrics,
+                    )
+                else:
+                    patch_manager.register_patch(
+                        'mindspeed_llm.tasks.models.transformer.dsa_indexer.'
+                        'DSAIndexerLossLoggingHelper.track_das_indexer_metrics',
+                        track_dsa_indexer_metrics,
+                    )
