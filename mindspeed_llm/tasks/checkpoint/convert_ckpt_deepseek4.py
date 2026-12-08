@@ -77,6 +77,8 @@ class DeepSeek4Hf2MgConvert(Hf2MgConvert):
 
         self.num_layer_list = getattr(args, "num_layer_list", None)
         self.noop_layers = getattr(args, "noop_layers", None)
+        if from_train and self.noop_layers:
+            self.noop_layers = ",".join(str(x) for x in args.noop_layers)
 
         self.num_layers_per_virtual_pipeline_stage = getattr(args, "num_layers_per_virtual_pipeline_stage", None)
         self.dualpipe = getattr(args, "schedules_method", None) == "dualpipev"
