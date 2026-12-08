@@ -113,7 +113,7 @@ stages:
     name: CodeCheck
     select: selected_by_default
     jobs:
-      CodeCheck_pre_commit:
+      pre-commit:
         name: pre-commit
         if : ${{ jobs.Detect_file_changes.outputs.need_build_ut == 'yes' }}
         runs-on: [ self-hosted, default, x86, cpu=2 ]
