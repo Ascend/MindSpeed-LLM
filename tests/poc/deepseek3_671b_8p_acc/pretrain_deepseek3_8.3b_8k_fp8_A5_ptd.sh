@@ -53,7 +53,8 @@ MLA_ARGS="
     --v-head-dim 128 \
     --qk-layernorm \
     --mla-mm-split \
-    --mla-fa-without-pad
+    --mla-fa-without-pad \
+    --mla-mm-split-no-fp8 \
 "
 
 MOE_ARGS="

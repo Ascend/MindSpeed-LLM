@@ -316,16 +316,17 @@ def get_mla_self_attn_submodules(qk_layernorm, mla_mm_split, enable_dsa_indexer)
         )
 
     else:
+        SplitColumnLinear = ColumnParallelLinear if args.mla_mm_split_no_fp8 else ColumnLinear
         return MLASelfAttentionWithMMSplitSubmodules(
             linear_qkv=LinearNoTP,
             core_attention=MlaCoreAttention,
             linear_proj=RowLinear,
             q_layernorm=PTNorm if qk_layernorm else IdentityOp,
             kv_layernorm=PTNorm if qk_layernorm else IdentityOp,
-            linear_qk_nope=ColumnLinear,
-            linear_qk_rope=ColumnLinear,
-            linear_kv_nope=ColumnLinear,
-            linear_v=ColumnLinear,
+            linear_qk_nope=SplitColumnLinear,
+            linear_qk_rope=SplitColumnLinear,
+            linear_kv_nope=SplitColumnLinear,
+            linear_v=SplitColumnLinear,
             dsa_indexer=get_dsa_indexer_spec(enable_dsa_indexer=enable_dsa_indexer),
         )
 
