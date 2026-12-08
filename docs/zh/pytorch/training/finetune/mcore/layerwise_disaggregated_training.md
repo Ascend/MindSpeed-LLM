@@ -63,7 +63,7 @@
     边云协同分布式训练需要将首尾层权重合并为VPP格式，调用权重转换脚本`convert_ckpt_pp_vpp.py`进行操作：
 
     ```shell
-    python mindspeed_llm/tasks/layerwise_disaggregated_training/convert_ckpt_pp_vpp.py merge \
+    python mindspeed_llm/tasks/posttrain/ldt_sft/convert_ckpt_pp_vpp.py merge \
         --load-dir ./model_weights/qwen3_mcore/ \
         --save-dir-edge ./model_weights/qwen3_vpp_edge/ \
         --save-dir-cloud ./model_weights/qwen3_vpp_cloud/ \

@@ -63,7 +63,7 @@ Because the edge-cloud collaborative distributed training feature currently supp
     The edge-cloud collaborative distributed training workflow requires you to merge the first and last layer weights into the VPP format. Run the merge script `convert_ckpt_pp_vpp.py` as follows:
 
     ```shell
-    python mindspeed_llm/tasks/layerwise_disaggregated_training/convert_ckpt_pp_vpp.py merge \
+    python mindspeed_llm/tasks/posttrain/ldt_sft/convert_ckpt_pp_vpp.py merge \
         --load-dir ./model_weights/qwen3_mcore/ \
         --save-dir-edge ./model_weights/qwen3_vpp_edge/ \
         --save-dir-cloud ./model_weights/qwen3_vpp_cloud/ \
