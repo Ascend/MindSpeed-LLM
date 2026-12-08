@@ -327,7 +327,7 @@ python convert_ckpt.py \
     --lora-target-modules linear_qkv linear_proj linear_fc1 linear_fc2 \
     --target-tensor-parallel-size 1 \
     --target-pipeline-parallel-size 1 \
-    --save-dir ./model_from_hf/llama-2-7b-hf/    # <-- Enter the original Hugging Face model path. The new weights will be saved in ./model_from_hf/llama-2-7b-hf/mg2hg/
+    --save-dir ./model_from_hf/llama-2-7b-hf/    # <-- Enter the original Hugging Face model path. The new weights will be saved in ./model_from_hf/llama-2-7b-hf/mg2hf/
 ```
 
 **Launch Script**

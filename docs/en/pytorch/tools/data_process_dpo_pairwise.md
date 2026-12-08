@@ -69,7 +69,7 @@ MindSpeed LLM fine-tuning dataset processing scripts use the following naming co
 ```shell
 # Mcore
 # Naming and launch: examples/mcore/model_name/data_convert_xxx_pairwise.sh
-bash examples/mcore/llama3/data_convert_llama3_pairwise.sh
+bash examples/mcore/llama31/data_convert_llama31_pairwise.sh
 ```
 
 The processed instruction-tuning dataset files are as follows:
