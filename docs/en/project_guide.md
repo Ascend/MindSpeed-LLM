@@ -216,7 +216,7 @@ After understanding the project code structure, you can quickly experience how t
 ``` shell
 examples/
 ├── fsdp2/                # FSDP2 training backend
-│   ├── gpt_oss/          # gpt-oss model examples
+│   ├── qwen3/            # Qwen3 model examples
 ├── mcore/                # MCore training backend
 │   ├── qwen3/            # Qwen3 model examples, including scripts for pretraining, fine-tuning, and evaluation
 └── rlhf/                 # RLHF-related examples, including data preprocessing and training scripts
@@ -224,9 +224,9 @@ examples/
 
 Each training framework provides complete training scripts for the core models. You can choose the corresponding scripts for training according to your needs:
 
-1. gpt-oss model example for the FSDP2 training backend.
+1. Qwen3 8B model example for the FSDP2 training backend.
 
-    - Fine-tuning: Run the `examples/fsdp2/gpt_oss/tune_gpt_oss_20b_a3b_4K_fsdp2_mindspeed.sh` script for model fine-tuning.
+    - Fine-tuning: Run the `examples/fsdp2/qwen3/pretrain_qwen3_8b_4k_fsdp2_A2.sh` script for model pretraining.
     - Detailed guide: Refer to [finetune_fsdp2.md](pytorch/training/finetune/fsdp2/finetune_fsdp2.md) for complete instructions.
 
 2. Qwen3 8B pretraining example for the MCore training backend.
