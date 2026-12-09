@@ -75,6 +75,11 @@ class MLAFeature(MindSpeedFeature):
             default=False,
             help='Use sparse attention in multi-latent-attention.',
         )
+        group.add_argument(
+            '--mla-mm-split-no-fp8',
+            action='store_true',
+            help='Use the model parameter dtype for the four split MLA up-projections.',
+        )
 
     def validate_args(self, args):
         if args.multi_latent_attention:
