@@ -1,6 +1,6 @@
 # 模型输入输出采集
 
-本文档适用于快速查看指定训练step的Module前反向输入输出和batch字段等简单定位场景。需要按Module/API分层采集、调用栈或构图信息等复杂精度定位能力时，建议使用[msProbe 精度数据采集](msprobe.md)。
+本文档适用于快速查看指定训练step的Module前反向输入输出和batch字段等简单定位场景。需要按Module/API分层采集、调用栈或构图信息等复杂精度定位能力时，建议使用[msProbe精度数据采集](msprobe.md)。
 
 ## 概述
 
@@ -69,7 +69,7 @@ MindSpeed LLM提供了默认配置文件[`model_io_trace_config.json`](../../../
 
 - 单模型`text`输出会去掉`model_chunk_0`前缀，使Module名称更加简洁；多模型分块场景保留前缀以防止重名。
 
-- `include`和`exclude`使用 glob，例如：
+- `include`和`exclude`使用glob，例如：
 
     ```json
     {
@@ -136,7 +136,7 @@ training:
     bash examples/fsdp2/qwen3/pretrain_qwen3_8b_4k_fsdp2_A3.sh
     ```
 
-首个训练step完成后，rank 0的采集结果位于`/data/model_io_trace/qwen3_8b/rank0/step0/`。可先查看`output.txt`和`token_ids.log`，若定位到可疑 Module，再通过`module.include`缩小采集范围。
+首个训练step完成后，rank 0的采集结果位于`/data/model_io_trace/qwen3_8b/rank0/step0/`。可先查看`output.txt`和`token_ids.log`，若定位到可疑Module，再通过`module.include`缩小采集范围。
 
 ## 基于Megatron后端开启采集
 

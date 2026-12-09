@@ -310,11 +310,11 @@ training:
 | 配置 | 常见取值 | 说明 |
 | --- | --- | --- |
 | `model.model_id` | `gpt_oss`、`qwen3`、`qwen3_moe`、`qwen3_next`、`step35`、`mamba3`、`minimax_m27` | 指定自定义注册模型。仅路径二需要配置；使用路径一原生Transformers适配时不要配置该项。 |
-| `model.model_name_or_path` | 本地HuggingFace权重目录 | 必填，指向包含`config.json`、tokenizer 和权重文件的目录，已配置在CLI参数中。 |
+| `model.model_name_or_path` | 本地HuggingFace权重目录 | 必填，指向包含`config.json`、tokenizer和权重文件的目录，已配置在CLI参数中。 |
 | `model.trust_remote_code` | `true` / `false` | 模型依赖Hub上自定义代码时设为`true`；使用MindSpeed LLM内置模型实现时通常为`false`。 |
 | `model.train_from_scratch` | `true` / `false` | `true`表示按config随机初始化；`false`表示加载已有权重。 |
 | `model.tokenizer_name_or_path` | `null`或tokenizer目录 | `null` 表示默认使用`model_name_or_path`。 |
-| `data.dataset` | JSON字符串或数据集名称 | 原始数据路径（如 `{"file_name": "..."}`）或 dataset_info.json 中注册的数据集名称。 |
+| `data.dataset` | JSON字符串或数据集名称 | 原始数据路径（如 `{"file_name": "..."}`）或dataset_info.json中注册的数据集名称。 |
 | `data.template` | `gpt` 等模板名 | 指定样本拼接模板，GPT-OSS示例使用 `gpt`。 |
 | `data.data_manager_type` | `mg` / `lf` | `mg`用于Megatron风格预训练数据；`lf`用于LlamaFactory风格SFT数据。 |
 | `training.stage` | `pt` / `sft` | `pt`表示预训练；`sft`表示监督微调。 |
@@ -348,7 +348,7 @@ NODE_RANK=0
 
 如果是多机训练，需要按实际集群修改`NNODES`、`NODE_RANK`、`MASTER_ADDR`和`MASTER_PORT`。
 
-建议将模型权重路径、数据路径、模型切分和调试步数等随机器或任务变化较多的参数放在sh脚本中覆盖YAML默认值，避免频繁修改同一个YAML。点分参数会覆盖YAML中的同名字段，例如：
+建议将模型权重路径、数据路径、模型切分和调试步数等随机器或任务变化较多的参数放在Shell脚本中覆盖YAML默认值，避免频繁修改同一个YAML。点分参数会覆盖YAML中的同名字段，例如：
 
 ```bash
 DISTRIBUTED_ARGS="--nproc_per_node 16 --nnodes 1 --node_rank 0 --master_addr localhost --master_port 6499"

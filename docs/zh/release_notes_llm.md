@@ -43,7 +43,7 @@ MindSpeed LLM新增支持GLM5.2模型训练和DeepSeek-V4长序列，且权重/�
 
 ### 相关产品版本配套说明
 
-**表 1**  MindSpeed LLM软件版本配套表
+**表 1** MindSpeed LLM软件版本配套表
 
 | MindSpeed LLM版本 | MindSpeed Core代码分支名称 | Megatron-LM版本 | PyTorch版本  | TorchNPU版本 | CANN版本 | Triton-Ascend版本 | FSDPTurbo版本 | Python版本 |
 | ---------------- | ------------------------- | ------------ | -----------  | ------------ | ------- | ----------------- | ------------ | ---------- |
@@ -64,7 +64,7 @@ MindSpeed LLM新增支持GLM5.2模型训练和DeepSeek-V4长序列，且权重/�
 >
 > 本节表格中“/”表示不可配套，“Y”表示可配套。
 
-**表 2**  MindSpeed LLM与TorchNPU版本兼容
+**表 2** MindSpeed LLM与TorchNPU版本兼容
 
 <table style="table-layout: fixed; width: 750px; text-align:center">
   <colgroup>
@@ -116,7 +116,7 @@ MindSpeed LLM新增支持GLM5.2模型训练和DeepSeek-V4长序列，且权重/�
   </tbody>
 </table>
 
-**表 3**  MindSpeed LLM与CANN版本兼容
+**表 3** MindSpeed LLM与CANN版本兼容
 
 <table style="table-layout: fixed; width: 750px; text-align:center">
   <colgroup>

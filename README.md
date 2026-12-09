@@ -43,7 +43,7 @@ MindSpeed LLM：基于昇腾生态的大语言模型分布式训练套件，旨�
 - [Jan. 23, 2026]: 🌴 [社区版镜像配套2.2.0分支上线](https://gitcode.com/Ascend/MindSpeed-LLM/blob/2.2.0/docs/pytorch/install_guide.md) 【beta】
 - [Jan. 16, 2026]: 🌴 MindSpeed LLM发布[v2.3.0分支](https://gitcode.com/Ascend/MindSpeed-LLM/tree/2.3.0)，支持core_v0.12.1版本
 - [Dec. 24, 2025]: 🚀 **GPT-OSS** 模型支持
-- [Dec. 11, 2025]: 🚀 **Qwen3-Next** 模型训练支持triton融合加速GDN模块计算 【beta】
+- [Dec. 11, 2025]: 🚀 **Qwen3-Next** 模型训练支持Triton融合加速GDN模块计算 【beta】
 - [Nov. 25, 2025]: 🚀 [数据/权重在线加载训练](./docs/zh/pytorch/training/pretrain/mcore/train_from_hf.md)
 - [Nov. 14, 2025]: 🚀 **magistral** 模型支持 【beta】
 - [Oct. 30, 2025]: 🚀 MindSpeed LLM 模型下架[夕阳计划](https://gitcode.com/Ascend/MindSpeed-LLM/issues/943) 启动，感谢每一份曾经的贡献
@@ -71,7 +71,7 @@ MindSpeed LLM：基于昇腾生态的大语言模型分布式训练套件，旨�
 
 ---
 
-MindSpeed LLM 项目代码按照模块化设计原则进行组织，详细介绍参见 [项目导读](./docs/zh/project_guide.md)。
+MindSpeed LLM项目代码按照模块化设计原则进行组织，详细介绍参见 [项目导读](./docs/zh/project_guide.md)。
 
 ``` text
 MindSpeed-LLM/
@@ -105,11 +105,11 @@ MindSpeed-LLM/
 
 ---
 
-[文档导航](./docs/zh/docs_guide.md)提供了 MindSpeed LLM 的完整文档使用指南，包含以下核心内容：
+[文档导航](./docs/zh/docs_guide.md)提供了MindSpeed LLM的完整文档使用指南，包含以下核心内容：
 
-- **环境安装指导**：MindSpeed LLM 的安装配置说明
+- **环境安装指导**：MindSpeed LLM的安装配置说明
 - **快速入门**：从环境安装到训练拉起的入门指导
-- **模型清单**：基于 PyTorch 框架支持的模型列表
+- **模型清单**：基于PyTorch框架支持的模型列表
 - **特性清单**：性能优化和显存优化的特性说明
 - **训练方案**：预训练、微调、推理、评估等完整方案
 - **工具链**：权重转换、数据集处理、性能采集分析、确定性计算等工具使用说明
@@ -289,7 +289,7 @@ MindSpeed LLM支持HuggingFace、Megatron-core两种格式的权重互转，支�
   </thead>
   <tbody>
     <tr>
-      <td>Huggingface</td>
+      <td>HuggingFace</td>
       <td>Megatron-core</td>
       <td>tp、pp、dpp、vpp、cp、ep、loop layer</td>
       <td>❌</td>
@@ -500,11 +500,11 @@ MindSpeed LLM仓库基本使用过程中常见问题可以参考[MindSpeed LLM F
 
 ---
 
-MindSpeed LLM由华为公司的下列部门以及昇腾生态合作伙伴联合贡献 ：
+MindSpeed LLM由华为公司的下列部门以及昇腾生态合作伙伴联合贡献：
 
 生态合作伙伴：
 
 - 移动云（China Mobile Cloud）：大云震泽智算平台
 - 工商银行软件开发中心大数据人工智能实验室
 
-感谢来自社区的每一个PR，欢迎贡献 MindSpeed LLM。
+感谢来自社区的每一个PR，欢迎贡献MindSpeed LLM。

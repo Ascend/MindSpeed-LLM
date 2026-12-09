@@ -1,5 +1,7 @@
 # 权重转换
 
+本文档介绍权重转换，涵盖HuggingFace与Megatron-Mcore格式权重的相互转换、权重下载以及HuggingFace权重减层转换调试，适用于需要进行大模型权重格式转换与迁移的用户。
+
 ## 权重转换背景
 
 随着模型规模从亿级向万亿级跃迁，TB级别参数模型在实际部署与迁移过程中对系统资源提出了极高的要求，单一设备无法容纳完整模型参数。MindSpeed LLM使用了一种支持按需加载并具备内存高效性的权重转换方案，以解决大参数规模模型在转换阶段易崩溃的问题，为超大模型的高效训练与应用提供基础技术支持。
@@ -9,7 +11,7 @@
   从HuggingFace等网站下载开源模型权重，支持命令行和网页下载。
 
 - [权重转换使用](#权重转换使用)
-  - [HuggingFace权重转换至Megatron-Mcore](#huggingface权重转换至megatron-mcore格式)
+  - [HuggingFace权重转换至Megatron-Mcore格式](#huggingface权重转换至megatron-mcore格式)
 
     将HuggingFace模型权重转换为Megatron-Mcore格式，支持多种并行切分。
 
@@ -27,7 +29,7 @@
 
 **权重互转**：能够在HuggingFace、Megatron-LM主流框架之间实现任意并行切分策略的权重格式互转。
 
-**训练并行策略权重转换**：支持多种训练并行策略之间的权重转换，包括张量并行（TP）、流水线并行（PP）、专家并行（EP）、专家张量并行（ETP）和虚拟流水并行（VPP）等。无论是针对不同并行策略的训练，还是需要在不同策略之间切换的场景，都能实现灵活的权重转换，以适应各种训练和推理需求。
+**训练并行策略权重转换**：支持多种训练并行策略之间的权重转换，包括张量并行（TP）、流水线并行（PP）、专家并行（EP）、专家张量并行（ETP）和虚拟流水线并行（VPP）等。无论是针对不同并行策略的训练，还是需要在不同策略之间切换的场景，都能实现灵活的权重转换，以适应各种训练和推理需求。
 
 ## 权重下载
 
@@ -82,7 +84,7 @@ cd ../../
 
 ### HuggingFace权重转换至Megatron-Mcore格式
 
-权重转换实现了HuggingFace权重到Megatron-Mcore格式的转换，支持多种并行策略（如张量并行、流水并行等），确保转换后可以在MindSpeed LLM框架下继续训练和推理。
+权重转换实现了HuggingFace权重到Megatron-Mcore格式的转换，支持多种并行策略（如张量并行、流水线并行等），确保转换后可以在MindSpeed LLM框架下继续训练和推理。
 
 > [!NOTE] 说明
 >
@@ -154,7 +156,7 @@ bash examples/mcore/qwen3_moe/ckpt_convert_qwen3_moe_235b_hf2mcore.sh
 
 ### Megatron-Mcore权重转换至HuggingFace格式
 
-权重转换实现了Megatron-Mcore权重至HuggingFace格式的转换，支持多种并行策略（如张量并行、流水并行等）。转换过程中，模型的权重会被适配为HuggingFace的标准格式，确保可以在HuggingFace权重格式下继续进行训练和推理。
+权重转换实现了Megatron-Mcore权重至HuggingFace格式的转换，支持多种并行策略（如张量并行、流水线并行等）。转换过程中，模型的权重会被适配为HuggingFace的标准格式，确保可以在HuggingFace权重格式下继续进行训练和推理。
 
 #### 使用约束
 
@@ -164,7 +166,7 @@ bash examples/mcore/qwen3_moe/ckpt_convert_qwen3_moe_235b_hf2mcore.sh
 
 - 如果Megatron-Mcore权重配置了空层`--noop-layers`，在将Megatron-Mcore权重转换至HuggingFace格式时，需要在命令行中添加**相同的空层配置**。
 
-- 若原始Megatron-Mcore权重的专家张量并行度（ETP）为 1，则在执行mcore2hf转换脚本时，必须添加 **--expert-tensor-parallel-size 1** 参数。
+- 若原始Megatron-Mcore权重的专家张量并行度（ETP）为1，则在执行mcore2hf转换脚本时，必须添加 **--expert-tensor-parallel-size 1** 参数。
 
 #### 使用示例
 
@@ -217,8 +219,8 @@ bash examples/mcore/qwen3_moe/ckpt_convert_qwen3_moe_235b_mcore2hf.sh
 
 【--mtp-num-layers】
 
-MTP层的层数。默认值为 0，支持减层时配置MTP层，不能大于原始模型的MTP层数。
+MTP层的层数。默认值为0，支持减层时配置MTP层，不能大于原始模型的MTP层数。
 
-如需要配置MTP层，可通过命令行设置，如 `--mtp-num-layers 1`。
+如需要配置MTP层，可通过命令行设置，如`--mtp-num-layers 1`。
 
 如果需要配合训练脚本进行减层调试，请注意此参数需要**和训练脚本保持一致**。

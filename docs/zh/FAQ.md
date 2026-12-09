@@ -36,7 +36,7 @@
 
 - **问题6**
 
-  Q：训练过程中出现 NPU out of memory （OOM）？
+  Q：训练过程中出现 NPU out of memory（OOM）？
 
   A：可通过减小 micro-batch-size、缩短 seq-length、降低并行规模或开启重计算来降低显存占用。同时确认当前硬件规格是否满足对应模型的训练要求。
 

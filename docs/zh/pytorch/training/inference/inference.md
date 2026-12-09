@@ -1,5 +1,7 @@
 # MindSpeed LLM流式推理
 
+本文档介绍MindSpeed LLM流式推理，展示流式推理效果并提供使用示例与推理脚本参数说明，适用于需要运行MindSpeed LLM流式推理的用户。
+
 ## 使用效果
 
 - ChatGLM3-6b-Base流式推理效果

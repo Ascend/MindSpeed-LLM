@@ -1,4 +1,6 @@
-# msProbe 精度数据采集
+# msProbe精度数据采集
+
+本文档介绍msProbe精度数据采集，说明在FSDP2与Megatron后端训练中启用msProbe、配置采集级别与输出路径的方法，以及基于统计量定位复杂精度问题的流程，适用于需要定位训练精度问题的MindSpeed LLM用户。
 
 ## 概述
 

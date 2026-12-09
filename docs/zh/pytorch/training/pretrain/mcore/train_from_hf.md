@@ -8,7 +8,7 @@
 
 - 权重转换与训练合一：实现了从HuggingFace权重的加载、转换和训练保存。通过自动检测加载目录中的权重文件格式，系统可自动启用相关转换功能，实现HuggingFace权重到Megatron格式的双向自动转换与训练合一。用户无需单独执行权重转换步骤，实现从HuggingFace权重到训练任务的一键式启动。
 
-- 自动数据预处理：数据预处理功能在模型训练时自动识别并转换原始数据文件，用户无需手动执行原始数据转换。系统将根据输入路径自动判断是否为原始数据格式（如 .jsonl、.parquet 等），并在训练初始化阶段自动完成数据格式转换。
+- 自动数据预处理：数据预处理功能在模型训练时自动识别并转换原始数据文件，用户无需手动执行原始数据转换。系统将根据输入路径自动判断是否为原始数据格式（如`.jsonl`、`.parquet`等），并在训练初始化阶段自动完成数据格式转换。
 
 离线权重转换和数据预处理使用场景如下：
 
@@ -150,7 +150,7 @@
 
 **表 2** 参数说明
 
-| 参数 | 类型 | 默认值 |是否必需 | 描述 |
+| 参数 | 类型 | 默认值 | 是否必需 | 描述 |
 |------|------|------|------|------|
 | `--data-path` | string或list | None | 是 |原始数据路径或已转换前缀 |
 | `--handler-name` | string | "" | 是 | 数据处理handler名称 |
@@ -170,18 +170,18 @@
 > [!NOTE] 说明
 >
 > - 若未指定`--output-prefix`，处理后的数据文件将默认生成在原始数据集所在的目录下。
-> - `--handler-name`为数据处理 handler 名称：
+> - `--handler-name`为数据处理handler名称：
 >   - 对于预训练脚本，一般可以在同模型目录下的`data_xxx_pretrain.sh`脚本中找到，一般统一为`GeneralPretrainHandler`。
 >   - 对于微调脚本，一般可以在同模型目录下的`data_xxx_instruction.sh`脚本中找到，一般统一为`AlpacaStyleInstructionHandler`。
-> - `--prompt-type`为指定微调 prompt 模板，一般可以在同模型目录下的`data_xxx_instruction.sh`脚本中找到。参数全集位于`preprocess_data.py`。
+> - `--prompt-type`为指定微调prompt模板，一般可以在同模型目录下的`data_xxx_instruction.sh`脚本中找到。参数全集位于`preprocess_data.py`。
 
 ### 使用示例
 
 以Qwen3-8B模型微调为例，同时开启数据预处理和权重转换集成训练，则需要在[Qwen3-8B微调脚本](../../../../../../examples/mcore/qwen3/tune_qwen3_8b_4K_full_ptd.sh)基础上增加以下几个参数：
 
 ```bash
-DATA_PATH="/path_your_dataset/xxx.parquet"
-CKPT_LOAD_DIR="/path_to_huggingface_model/Qwen3-8B"
+DATA_PATH="/path_your_dataset/xxx.parquet"              # 原始数据集路径，支持parquet/jsonl等原始格式
+CKPT_LOAD_DIR="/path_to_huggingface_model/Qwen3-8B"     # HuggingFace权重目录，需包含config.json等配置文件
 
 bash examples/mcore/qwen3/tune_qwen3_8b_4K_full_ptd.sh \
     --data-path "${DATA_PATH}" \
