@@ -27,6 +27,8 @@ def test_megatron_basic_separates_core_and_training(feature_env, monkeypatch, tr
         "mindspeed.core.distributed.param_and_grad_buffer": "start_param_sync finish_param_sync start_grad_sync finish_grad_sync",
         "mindspeed_llm.core.distributed.param_and_grad_buffer": "param_and_grad_buffer_init",
         "mindspeed.core.optimizer.fix_duplicate_allgather": "start_param_sync step_with_ready_grads_distrib_opti_wrapper get_megatron_optimizer_wrapper",
+        "mindspeed.core.optimizer.distrib_optimizer": "distributed_optimizer_checkpoint_init_wrapper "
+        "restore_optimizer_parameter_state_wrapper",
         "mindspeed.core.fp8_utils": "quantize_param_shard",
         "mindspeed.core.megatron_basic.count_zero_fix": "step",
         "mindspeed_llm.core": "TransformerLayer",
@@ -55,12 +57,17 @@ def test_megatron_basic_separates_core_and_training(feature_env, monkeypatch, tr
     assert patches["megatron.core.distributed.distributed_data_parallel.DistributedDataParallel.start_param_sync"] == (
         "start_param_sync",
     )
+    optimizer_target = "megatron.core.optimizer.distrib_optimizer.DistributedOptimizer"
+    assert patches[f"{optimizer_target}.__init__"] == ("distributed_optimizer_checkpoint_init_wrapper",)
+    assert patches[f"{optimizer_target}._set_main_param_and_optimizer_states"] == (
+        "restore_optimizer_parameter_state_wrapper",
+    )
     assert ("megatron.training.arguments.parse_args" in patches) == training_available
     if training_available:
         assert patches["megatron.training.arguments.parse_args"] == ("parse_args_decorator",)
         assert patches["megatron.training.yaml_arguments.validate_yaml"] == ("validate_args_v2_decorator",)
         assert patches["megatron.training.initialize._compile_dependencies"] == ("_compile_dependencies",)
-    assert len(patches) == (26 if training_available else 16)
+    assert len(patches) == (28 if training_available else 18)
 
 
 def test_model_basic_preserves_tokenizer_checkpoint_and_async_routes(feature_env):
