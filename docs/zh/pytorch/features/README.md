@@ -32,7 +32,7 @@ MindSpeed LLM包含分布式预训练、分布式微调等训练方案。
     </tr>
     <tr>
       <td><a href="../../../../examples/mcore/qwen3_moe/pretrain_qwen3_30b_a3b_4K_ptd.sh">30B</a></td>
-      <td>Atlas 900 A2 PODc</td>
+      <td>Atlas 900 A2 PoD</td>
       <td>2x8</td>
       <td>2318.373</td>
     </tr>
@@ -96,7 +96,7 @@ MindSpeed LLM包含分布式预训练、分布式微调等训练方案。
     <td>✅</td>
   </tr>
   <tr>
-    <td><a href="mcore/virtual_pipeline_parallel.md">虚拟流水并行</a></td>
+    <td><a href="mcore/virtual_pipeline_parallel.md">虚拟流水线并行</a></td>
     <td>✅</td>
     <td>✅</td>
   </tr>
@@ -112,12 +112,12 @@ MindSpeed LLM包含分布式预训练、分布式微调等训练方案。
   </tr>
   <tr>
     <td rowspan="3">长序列并行</td>
-    <td><a href="mcore/ring-attention-context-parallel.md">Ascend Ring Attention 长序列并行</a></td>
+    <td><a href="mcore/ring-attention-context-parallel.md">Ascend Ring Attention长序列并行</a></td>
     <td>✅</td>
     <td>✅</td>
   </tr>
   <tr>
-    <td><a href="https://gitcode.com/Ascend/MindSpeed/blob/master/docs/zh/features/ulysses-context-parallel.md">Ulysses 长序列并行</a></td>
+    <td><a href="https://gitcode.com/Ascend/MindSpeed/blob/master/docs/zh/features/ulysses-context-parallel.md">Ulysses长序列并行</a></td>
     <td>✅</td>
     <td>✅</td>
   </tr>
@@ -128,12 +128,12 @@ MindSpeed LLM包含分布式预训练、分布式微调等训练方案。
   </tr>
   <tr>
     <td rowspan="2">MoE</td>
-    <td><a href="https://github.com/NVIDIA/Megatron-LM/blob/main/megatron/core/transformer/moe/README.md">MoE 专家并行</a></td>
+    <td><a href="https://github.com/NVIDIA/Megatron-LM/blob/main/megatron/core/transformer/moe/README.md">MoE专家并行</a></td>
     <td>✅</td>
     <td>✅</td>
   </tr>
   <tr>
-    <td><a href="https://gitcode.com/Ascend/MindSpeed/blob/master/docs/zh/features/megatron_moe/megatron-moe-allgather-dispatcher.md">MoE 重排通信优化</a></td>
+    <td><a href="https://gitcode.com/Ascend/MindSpeed/blob/master/docs/zh/features/megatron_moe/megatron-moe-allgather-dispatcher.md">MoE重排通信优化</a></td>
     <td>✅</td>
     <td>✅</td>
   </tr>
@@ -279,7 +279,7 @@ MindSpeed LLM包含分布式预训练、分布式微调等训练方案。
   </tr>
   <tr>
     <td rowspan="1">DeepSeek-V3-671B</td>
-    <td rowspan="1">Atlas 900 A2 PODc</td>
+    <td rowspan="1">Atlas 900 A2 PoD</td>
     <td rowspan="1">8x8</td>
     <td>LoRA微调</td>
     <td><a href="../../../../examples/mcore/deepseek3/tune_deepseek3_671b_4k_lora_ptd.sh">4K</a></td>

@@ -16,7 +16,7 @@
 
 本章节介绍如何基于预训练语言模型，使用单样本格式数据完成指令微调任务，其他数据格式请参考[多样本Pack微调](./multi_sample_pack_finetune.md)和[多轮对话微调](./multi_turn_conversation.md)。该使用方法是基于Qwen3-8B模型和单台`Atlas 900 A2 PoD`（1x8集群）进行全参数微调。大模型微调主要包含以下流程：
 
-**图 1**  单样本微调流程图
+**图 1** 单样本微调流程图
 
 ![微调流程图](../../../figures/instruction_finetune/process_of_instruction_tuning.png)
 
@@ -153,7 +153,7 @@
     - `is-instruction-dataset`：用于指定微调过程中采用指令微调数据集，以确保模型依据特定指令数据进行微调。
     - `no-pad-to-seq-lengths`：在不同的mini-batch间支持以动态的序列长度进行微调，默认padding到8的整数倍，可以通过`pad-to-multiple-of`参数来指定修改padding到几的倍数。假设微调时指定`--seq-length`序列长度为1024，开启`--no-pad-to-seq-lengths`后，序列长度会padding到大于等于真实数据长度且为8的整数倍的值。
 
-        **图 2**  variable-seq-lengths图示
+        **图 2** variable-seq-lengths图示
 
         ![variable-seq-lengths图示](../../../figures/instruction_finetune/variable_seq_lengths.png)
 

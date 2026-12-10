@@ -21,7 +21,7 @@
 
 本章节以Qwen3-8B模型为例，介绍了预训练启动方法。大模型分布式预训练主要包含以下流程：
 
-**图 1**  预训练流程图
+**图 1** 预训练流程图
 
 ![预训练流程图](../../../figures/pretrain/process_of_pretraining.png)
 
@@ -42,7 +42,7 @@
     - [Alpaca数据集](https://huggingface.co/datasets/tatsu-lab/alpaca)
     - [EnWiki数据集](https://huggingface.co/datasets/lsb/enwiki20230101)
     - [C4数据集](https://huggingface.co/datasets/allenai/c4)
-    - [ChineseWebText](https://huggingface.co/datasets/CASIA-LM/ChineseWebText)
+    - [ChineseWebText数据集](https://huggingface.co/datasets/CASIA-LM/ChineseWebText)
 
     然后，以[EnWiki数据集](https://huggingface.co/datasets/lsb/enwiki20230101)为例执行数据预处理，详细的脚本配置可参考[Qwen3预训练数据处理脚本](../../../../../../examples/mcore/qwen3/data_convert_qwen3_pretrain.sh)，需要修改脚本中的以下路径：
 

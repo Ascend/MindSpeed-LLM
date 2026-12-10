@@ -134,13 +134,13 @@
       <td>quant_format</td>
       <td>str</td>
       <td>&quot;E4M3&quot;</td>
-      <td>量化使用的 FP8 数据格式，支持 <code>E4M3</code>、<code>E5M2</code>、<code>HIF8</code>。</td>
+      <td>量化使用的FP8数据格式，支持<code>E4M3</code>、<code>E5M2</code>、<code>HIF8</code>。</td>
     </tr>
     <tr>
       <td>quant_block_size</td>
       <td>int</td>
       <td>32</td>
-      <td>MXFP8 分块量化块大小。</td>
+      <td>MXFP8分块量化块大小。</td>
     </tr>
     <tr>
       <td>quant_apply_modules</td>
@@ -576,7 +576,7 @@
       <td>chunk_mbs_batch_dim</td>
       <td>int</td>
       <td>0</td>
-      <td>执行ChunkMBS时分块所沿的批次维度，HuggingFace风格的decoder层通常使用0。</td>
+      <td>执行ChunkMBS时分块所沿的批次维度，Hugging Face风格的decoder层通常使用0。</td>
     </tr>
     <tr>
       <td>chunk_mbs_modules</td>
@@ -683,13 +683,13 @@
       <td>indexer_loss_coeff</td>
       <td>float</td>
       <td>1.0</td>
-      <td>indexer loss的系数。</td>
+      <td>indexer loss的系数，控制indexer损失在总训练损失中的权重。</td>
     </tr>
     <tr>
       <td>router_aux_loss_coef</td>
       <td>float</td>
       <td>0.0</td>
-      <td>aux loss的系数。</td>
+      <td>aux loss的系数，控制专家路由辅助损失在总损失中的权重。</td>
     </tr>
     <tr>
       <td>num_train_epochs</td>
@@ -815,7 +815,7 @@
       <td>save_hf_weights</td>
       <td>bool</td>
       <td>True</td>
-      <td>训练完成后，是否保存HuggingFace格式的权重。</td>
+      <td>训练完成后，是否保存Hugging Face格式的权重。</td>
     </tr>
     <tr>
       <td>mtp_loss_scaling_factor</td>
@@ -1003,19 +1003,19 @@
 <td>infer_backend</td>
 <td>Literal["huggingface"]</td>
 <td>"huggingface"</td>
-<td>指定使用的推理引擎后端。目前仅支持 huggingface。</td>
+<td>指定使用的推理引擎后端。目前仅支持Hugging Face。</td>
 </tr>
 <tr>
 <td>max_new_tokens</td>
 <td>int</td>
 <td>512</td>
-<td>生成文本的最大 token 数量（该限制仅针对生成的回复，不包含输入 prompt 自身的 token 数）。</td>
+<td>生成文本的最大token数量（该限制仅针对生成的回复，不包含输入prompt自身的token数）。</td>
 </tr>
 <tr>
 <td>do_sample</td>
 <td>bool</td>
 <td>False</td>
-<td>是否使用随机采样进行生成。如果设置为 False，则默认使用贪婪解码（Greedy Decoding）。在 FSDP 多卡推理中，为防止采样导致的多卡输出不一致死锁，通常建议保持默认的 False。</td>
+<td>是否使用随机采样进行生成。如果设置为False，则默认使用贪婪解码（Greedy Decoding）。在FSDP多卡推理中，为防止采样导致的多卡输出不一致死锁，通常建议保持默认的False。</td>
 </tr>
 </tbody>
 </table>
@@ -1056,7 +1056,7 @@
       <td>use_flash_attn</td>
       <td>bool</td>
       <td>False</td>
-      <td>是否使能FA算子。</td>
+      <td>是否使能Flash Attention（FA）算子。</td>
     </tr>
     <tr>
       <td>use_sparse_flash_attn</td>

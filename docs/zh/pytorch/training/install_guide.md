@@ -4,7 +4,7 @@
 
 ## 硬件配套和支持的操作系统
 
-**表 1**  产品硬件支持列表
+**表 1** 产品硬件支持列表
 
 |产品|是否支持|
 |--|:-:|
@@ -52,7 +52,7 @@ MindSpeed LLM支持镜像安装和源码安装。
 
 > [!NOTE] 说明
 >
-> - 使用镜像前，请先确认机器型号。最新镜像支持aarch64及X86_64架构，可通过`uname -a`命令确认当前环境是否符合要求。
+> - 使用镜像前，请先确认机器型号。最新镜像支持AArch64及X86_64架构，可通过`uname -a`命令确认当前环境是否符合要求。
 > - 镜像已预装配套的CANN 9.2.0、TorchNPU 26.2.0及Triton-Ascend 3.6.0软件，可根据需要选用。
 > - 若当前环境与提供的镜像不兼容，请选择[方式二：源码安装](#方式二源码安装)。
 > - master分支后续会更新新的镜像，如果需要自定义构建镜像请参见[镜像概述](../../../../docker/OVERVIEW.zh.md)。
@@ -117,7 +117,7 @@ MindSpeed LLM支持镜像安装和源码安装。
    > - 当前容器默认初始化NPU驱动和CANN环境信息，如需要安装新的，请自行替换或手动source，详见容器的~/.bashrc。
    > - “mindspeed-llm:_v26.2.0-cann9.2.0-torch_npu2.10.0.post7-a3-openeuler24.03-py3.12_”为镜像名称和标签，可根据实际情况修改。可在宿主机执行`docker images`命令查看当前机器上已有的镜像。
 
-   **表 2**  参数说明 <a id="table1"></a>
+   **表 2** 参数说明 <a id="table1"></a>
 
     |参数|说明|
     |----|----|
@@ -186,7 +186,7 @@ MindSpeed LLM支持镜像安装和源码安装。
 
    > [!NOTE] 说明
    >
-   > - 更多TorchNPU插件版本请单击[Link](https://gitcode.com/ascend/pytorch/releases)。
+   > - 更多TorchNPU插件版本请单击[TorchNPU插件版本发布页](https://gitcode.com/ascend/pytorch/releases)。
    > - TorchNPU相关文档请参见《[TorchNPU使用导读](https://www.hiascend.com/document/detail/zh/Pytorch/latest/index/index.html)》。
 
 4. 安装Triton-Ascend
@@ -281,7 +281,7 @@ MindSpeed LLM支持通过Git Submodule统一管理三方依赖仓库，便于版
    > [!NOTE] 说明
    >
    > 如需更新Submodule，详见如下操作：
-   > - MindSpeed和FSDPTurbo默认跟踪远端最新，初始化时已完成刷新，后续需继续拉取最新提交可执行`git submodule update --init --remote 3rdparty/MindSpeed 3rdparty/FSDPTurbo`。(3rdparty目录下commit可不关注)
+   > - MindSpeed和FSDPTurbo默认跟踪远端最新，初始化时已完成刷新，后续需继续拉取最新提交可执行`git submodule update --init --remote 3rdparty/MindSpeed 3rdparty/FSDPTurbo`。（3rdparty目录下commit可不关注）
    > - Megatron-LM固定在相应版本，执行`git submodule update --init`会始终检出该版本，不会自动更新。如需切换版本，参见下方章节[（可选）切换子模块版本](#checkout_submodules)。
 
    源码结构如下：
@@ -348,7 +348,7 @@ MindSpeed LLM支持通过Git Submodule统一管理三方依赖仓库，便于版
    cd ../..
    ```
 
-   如需将版本切换改动提交上仓:
+   如需将版本切换改动提交上仓：
 
    ```shell
    git add 3rdparty/<改动的仓库名称>

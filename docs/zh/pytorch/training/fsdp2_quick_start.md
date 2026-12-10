@@ -12,13 +12,13 @@
 
 开发者入门基础：
 
-- 具备基础的 PyTorch 使用经验
-- 具备初级的 Python 开发经验
+- 具备基础的PyTorch使用经验
+- 具备初级的Python开发经验
 - 对FSDP（Fully Sharded Data Parallel，全分片数据并行）有基本了解
 
 > [!NOTE] 说明
 >
-> MindSpeed LLM 支持<term>Ascend 950PR&950DT系列产品</term>、<term>Atlas A3训练系列产品</term>和<term>Atlas A2训练系列产品</term>，且要求单NPU的片上内存为64GB及以上，详见[模型支持列表](../models/supported_models.md)。
+> MindSpeed LLM支持<term>Ascend 950PR&950DT系列产品</term>、<term>Atlas A3训练系列产品</term>和<term>Atlas A2训练系列产品</term>，且要求单NPU的片上内存为64GB及以上，详见[模型支持列表](../models/supported_models.md)。
 >
 > 本文档为**快速入门跟练教程**。若需更换模型、注册自定义数据集或查阅更完整的YAML配置说明，请参考[FSDP2后端微调使用指南](./finetune/fsdp2/finetune_fsdp2.md)。
 >
@@ -222,8 +222,8 @@
 
 > [!NOTE] 说明
 >
-> - 多机训练需在多个终端同时启动预训练脚本（每个终端的预训练脚本只有 `NODE_RANK` 参数不同，MASTER_ADDR均为主节点的IP地址，其他参数均相同）。
-> - FSDP2 后端会自动将模型参数分片到各 NPU，确保每个 NPU 只存储部分参数，从而支持超大规模模型训练。
+> - 多机训练需在多个终端同时启动预训练脚本（每个终端的预训练脚本只有`NODE_RANK`参数不同，MASTER_ADDR均为主节点的IP地址，其他参数均相同）。
+> - FSDP2后端会自动将模型参数分片到各NPU，确保每个NPU只存储部分参数，从而支持超大规模模型训练。
 
 ## 启动微调
 
@@ -240,7 +240,7 @@
     配置示例如下：
 
     ```bash
-    source examples/fsdp2/env_config.sh                 # 加载 NPU 环境变量配置
+    source examples/fsdp2/env_config.sh                 # 加载NPU环境变量配置
 
     NPUS_PER_NODE=8             # 使用单节点的8卡NPU
     MASTER_ADDR=localhost       # 单机使用本节点IP地址或者localhost，多机所有节点都配置为主节点IP地址
@@ -361,7 +361,7 @@
 |`ep_fsdp_size`|专家并行组内的FSDP大小|正整数，如 `1`、`4`|
 |`recompute`|是否启用重计算，通过牺牲部分计算量节省显存|`True` / `False`|
 |`recompute_modules`|启用激活重计算的模型层结构|`["model.layers.{*}"]`|
-|`per_device_train_batch_size`|单卡训练 batch size|正整数，如 `1`、`4`|
+|`per_device_train_batch_size`|单卡训练batch size|正整数，如 `1`、`4`|
 |`gradient_accumulation_steps`|梯度累积步数|正整数，如 `1`、`8`|
 |`output_dir`|训练保存权重输出目录|`./output`|
 
