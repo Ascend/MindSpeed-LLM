@@ -190,11 +190,6 @@ DATA_ARGS="
     --split 100,0,0 \
 "
 
-CKPT_ARGS="
-    --enable-hf2mg-convert \
-    --enable-mg2hf-convert \
-    --model-type-hf deepseek4
-"
 
 OUTPUT_ARGS="
     --log-interval 1 \
@@ -219,5 +214,4 @@ python -m torch.distributed.launch $DISTRIBUTED_ARGS pretrain_deepseek4.py \
     $DSA_ARGS \
     $ATTN_ARGS \
     $MEM_ARGS \
-    $CKPT_ARGS \
     --distributed-backend nccl 2>&1 | tee logs/pretrain_deepseek4_flash_4k_A3_ptd.log
