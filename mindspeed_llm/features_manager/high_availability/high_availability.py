@@ -162,6 +162,13 @@ class HighAvailabilityFeature(MindSpeedFeature):
         from mindspeed_llm.core.pipeline_parallel.schedules import high_availability_get_forward_backward_func_wrapper
 
         if args.enable_high_availability:
+            if getattr(args, 'moe_router_enable_expert_bias', False):
+                # Replica optimizers compute and apply bias at the Updating boundary.
+                patch_manager.register_patch(
+                    'megatron.core.distributed.finalize_model_grads._update_router_expert_bias',
+                    lambda model, config: None,
+                    force_patch=True,
+                )
             from mindspeed_llm.tasks.high_availability.dataloader_patch import (
                 ha_build_pretraining_data_loader,
                 ha_build_train_valid_test_data_loaders_wrapper,

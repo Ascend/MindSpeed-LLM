@@ -30,7 +30,7 @@ from megatron.training import get_args
 from mindspeed_llm.tasks.high_availability.high_availability_helper import check_mindio_acp_available
 
 from mindio_ttp.framework_ttp import tft_start_updating_os, tft_end_updating_os
-from .tft_optimizer_data_repair import set_log_args
+from .tft_optimizer_data_repair import apply_router_bias_update, prepare_router_bias_update, set_log_args
 from .tft_tensor_recovery import update_optimizer_tensors_to_safe
 from mindio_ttp.utils import tft_set_update_start_time, tft_set_update_end_time
 from .utils import FileUtils
@@ -393,9 +393,11 @@ class TTPReplicaOptimizer(DistributedOptimizer):
                 ttp_logger.info(f"normal rank: {cur_rank} successfully saved parameters")
 
     def begin_to_update(self, iteration):
+        router_bias_updates = prepare_router_bias_update() if self.args.moe_router_enable_expert_bias else ()
         tft_start_updating_os()
         self.current_step = iteration
         tft_set_update_start_time()
+        apply_router_bias_update(router_bias_updates)
 
     def end_to_update(self):
         tft_set_update_end_time()

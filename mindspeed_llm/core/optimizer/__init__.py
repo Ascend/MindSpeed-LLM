@@ -23,6 +23,7 @@ from megatron.core import mpu
 from megatron.core.utils import is_te_min_version, log_single_rank
 from megatron.core.distributed.param_and_grad_buffer import _ParamAndGradBuffer
 from megatron.core.transformer.module import MegatronModule
+from megatron.training import get_args
 from megatron.core.optimizer import (
     _get_param_groups_and_buffers,
     MegatronOptimizer,
@@ -247,6 +248,10 @@ def get_megatron_optimizer(
     """
 
     log_single_rank(logger, logging.INFO, f'Setting up optimizer with config {config}')
+    if get_args().moe_router_enable_expert_bias:
+        from mindspeed_llm.core.high_availability.tft_optimizer_data_repair import maintain_router_bias_fp32
+
+        maintain_router_bias_fp32(model_chunks)
 
     # Separate out first model chunk if overlapping param AG with optimizer step.
     if config.overlap_param_gather_with_optimizer_step:

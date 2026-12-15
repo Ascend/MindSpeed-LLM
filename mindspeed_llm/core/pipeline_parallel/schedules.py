@@ -25,10 +25,9 @@ from megatron.core.utils import (
     get_attr_wrapped_model,
     get_model_type,
 )
-from mindspeed.core.pipeline_parallel.ripipe_schedules import forward_backward_ripipe_pipelining
 from megatron.core.pipeline_parallel.schedules import set_current_microbatch
+from mindspeed.core.pipeline_parallel.ripipe_schedules import forward_backward_ripipe_pipelining
 from mindspeed_llm.core.transformer.moe.router import global_load_balancing_loss_func
-
 
 
 def high_availability_get_forward_backward_func_wrapper(get_forward_backward_func):
@@ -37,6 +36,7 @@ def high_availability_get_forward_backward_func_wrapper(get_forward_backward_fun
         forward_backward_func = get_forward_backward_func(*args, **kwargs)
         forward_backward_func = forward_backward_func_wrapper(forward_backward_func)
         return forward_backward_func
+
     return wrapper
 
 
@@ -49,16 +49,24 @@ def get_forward_backward_func_wrapper(get_forward_backward_func):
             forward_backward_func = forward_backward_ripipe_pipelining
 
         return forward_backward_func
+
     return wrapper
 
 
 def forward_backward_func_wrapper(fn):
     @wraps(fn)
     def wrapper(*args, **kwargs):
+        if get_args().moe_router_enable_expert_bias:
+            from mindspeed_llm.core.high_availability.tft_optimizer_data_repair import clear_router_statistics
+
+            model = kwargs['model'] if 'model' in kwargs else args[2]
+            clear_router_statistics(model)
         losses_reduced = fn(*args, **kwargs)
         from mindspeed_llm.core.high_availability import tft_set_losses_reduced
+
         tft_set_losses_reduced(losses_reduced)
         return losses_reduced
+
     return wrapper
 
 
@@ -69,6 +77,7 @@ def forward_backward_pipelining_with_interleaving_wrapper(fn):
         if args_.virtual_pipeline_model_parallel_size is not None and args_.stage == "dpo":
             kwargs['micro_batch_size'] = args_.micro_batch_size * 4
         return fn(*args, **kwargs)
+
     return wrapper
 
 
@@ -82,6 +91,7 @@ def forward_step_wrapper(fn):
         applied across the data_parallel_size*num_microbatches dimensions at the final stage.
         """
         from mindspeed_llm.core.high_availability import elastic_training_common
+
         if not elastic_training_common.zit_scale_in_running_state():
             return fn(*args, **kwargs)
         new_args = args
@@ -93,6 +103,7 @@ def forward_step_wrapper(fn):
         else:
             kwargs['num_microbatches'] = 1
         return fn(*new_args, **kwargs)
+
     return wrapper
 
 
@@ -102,9 +113,11 @@ def elastic_training_get_forward_backward_func_wrapper(fn):
     of the 'lm loss' values for all micro batches within the data parallel and context parallel
     replica group. Because it wasn't done in the 'loss_func' function.
     """
+
     @wraps(fn)
     def wrapper():
         from mindspeed_llm.core.high_availability import elastic_training_common
+
         if not elastic_training_common.zit_scale_in_running_state():
             return fn()
         forward_backward_func = fn()
@@ -112,6 +125,7 @@ def elastic_training_get_forward_backward_func_wrapper(fn):
         def scale_in_forward_backward_func(*args, **kwargs):
             losses_reduced = forward_backward_func(*args, **kwargs)
             from megatron.core import mpu
+
             if not mpu.is_pipeline_last_stage(ignore_virtual=True):
                 return losses_reduced
             new_losses_reduced = []
@@ -121,7 +135,7 @@ def elastic_training_get_forward_backward_func_wrapper(fn):
                 denominator = 0
                 for x in losses_reduced:
                     val = x[key]
-                    if isinstance(val, tuple) or isinstance(val, list):
+                    if isinstance(val, (tuple, list)):
                         numerator += val[0]
                         denominator += val[1]
                     else:
@@ -136,6 +150,7 @@ def elastic_training_get_forward_backward_func_wrapper(fn):
         return scale_in_forward_backward_func
 
     return wrapper
+
 
 def global_aux_loss_forward_step(
     forward_step_func,
@@ -175,9 +190,7 @@ def global_aux_loss_forward_step(
         if checkpoint_activations_microbatch is None:
             output_tensor, loss_func = forward_step_func(data_iterator, model)
         else:
-            output_tensor, loss_func = forward_step_func(
-                data_iterator, model, checkpoint_activations_microbatch
-            )
+            output_tensor, loss_func = forward_step_func(data_iterator, model, checkpoint_activations_microbatch)
 
     num_tokens = torch.tensor(0, dtype=torch.int)
 
@@ -200,13 +213,13 @@ def global_aux_loss_forward_step(
                 else:
                     raise AssertionError(f"Expected 2 outputs, got {len(outputs)}")
             forward_data_store.append(loss_reduced)
-            
+
             args = get_args()
-            # get router logits for gloabl aux loss calculation and then add to main loss of model
+            # get router logits for global aux loss calculation and then add to main loss of model
             if args.use_global_aux_loss:
                 router_logits = globals().get('router_logits', None)
                 aux_loss = global_load_balancing_loss_func(router_logits, attention_mask=None, config=args)
-                output_tensor += args.moe_aux_loss_coeff*aux_loss
+                output_tensor += args.moe_aux_loss_coeff * aux_loss
 
         else:
             data = loss_func(output_tensor, non_loss_data=True)
@@ -248,11 +261,7 @@ def global_aux_loss_forward_step(
     # If T5 model and in decoder stack, then send encoder_hidden_state
     # downstream as well.
     model_type = get_model_type(model)
-    if (
-        model_type == ModelType.encoder_and_decoder
-        and encoder_decoder_xattn
-        and parallel_state.is_inside_decoder()
-    ):
+    if model_type == ModelType.encoder_and_decoder and encoder_decoder_xattn and parallel_state.is_inside_decoder():
         return [output_tensor, input_tensor[-1]], num_tokens
 
     if unwrap_output_tensor:

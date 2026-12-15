@@ -335,6 +335,11 @@ class TestOptimizerInit:
             ),
         )
         monkeypatch.setattr(optimizer_module, 'log_single_rank', mock.Mock())
+        monkeypatch.setattr(
+            optimizer_module,
+            'get_args',
+            mock.Mock(return_value=SimpleNamespace(moe_router_enable_expert_bias=False)),
+        )
         dense = {'is_expert_parallel': False}
         expert = {'is_expert_parallel': True}
         selections = []

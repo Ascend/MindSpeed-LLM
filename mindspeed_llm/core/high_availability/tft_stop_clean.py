@@ -17,6 +17,7 @@ from logging import getLogger
 
 import torch
 import torch_npu
+from megatron.training import get_args
 from mindio_ttp.framework_ttp.ttp_decorator import tft_get_repair_type
 
 from .utils import ha_constant
@@ -68,9 +69,24 @@ def clean_callback(is_uce_error: bool, train_args, ctx):
     return ret
 
 
+def _mark_router_buffers_safe(model):
+    """Mark router bias and token statistics safe for UCE recovery."""
+    from torch_npu.npu._recovery import update_npu_tensor_to_safe as update_tensor_to_safe
+
+    for module in model.modules():
+        if getattr(module, 'expert_bias', None) is not None:
+            update_tensor_to_safe(module.expert_bias)
+        # Hash routers can keep token counts even when expert_bias is None.
+        if getattr(module, 'local_tokens_per_expert', None) is not None:
+            update_tensor_to_safe(module.local_tokens_per_expert)
+
+
 def model_update_npu_tensor_to_safe(models):
     from torch_npu.npu._recovery import update_npu_tensor_to_safe as update_tensor_to_safe
+
     for model in models:
+        if get_args().moe_router_enable_expert_bias:
+            _mark_router_buffers_safe(model)
         for buffer in model.buffers:
             for bucket in buffer.buckets:
                 if bucket.param_data is not None:
@@ -83,6 +99,7 @@ def model_update_npu_tensor_to_safe(models):
                     update_tensor_to_safe(bucket.param_data)
                 if bucket.grad_data is not None:
                     update_tensor_to_safe(bucket.grad_data)
+
 
 def unset_gather_handle(train_args):
     for model in train_args[ha_constant.MODEL_INDEX]:

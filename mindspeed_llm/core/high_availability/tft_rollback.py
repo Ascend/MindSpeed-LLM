@@ -30,6 +30,7 @@ from megatron.training.training import training_log
 from megatron.training.utils import calc_params_l2_norm
 
 from .tft_optimizer_data_repair import (
+    clear_router_statistics,
     LogArgs,
     unset_memory_ckpt,
     set_load_ckpt,
@@ -53,6 +54,9 @@ def rollback_callback(step: int, train_args, ctx):
         if args.train_samples is None:
             train_args[ha_constant.SCHEDULER_INDEX].num_steps = step * args.global_batch_size
         set_load_ckpt(False)
+
+    if args.moe_router_enable_expert_bias:
+        clear_router_statistics(train_args[ha_constant.MODEL_INDEX])
 
     # Update learning rate.
     if args.train_samples is None:

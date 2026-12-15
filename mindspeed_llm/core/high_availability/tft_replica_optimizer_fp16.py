@@ -27,7 +27,7 @@ from megatron.training import get_args
 from mindio_ttp.framework_ttp import tft_start_updating_os, tft_end_updating_os
 from mindio_ttp.utils import tft_set_update_start_time, tft_set_update_end_time
 
-from .tft_optimizer_data_repair import set_log_args
+from .tft_optimizer_data_repair import apply_router_bias_update, prepare_router_bias_update, set_log_args
 from .tft_tensor_recovery import update_optimizer_tensors_to_safe
 
 logger = getLogger(__name__)
@@ -77,9 +77,11 @@ class TTPFP16ReplicaOptimizer(Float16OptimizerWithFloat16Params):
         tft_end_updating_os(self.current_step)
 
     def begin_to_update(self, iteration):
+        router_bias_updates = prepare_router_bias_update() if self.args.moe_router_enable_expert_bias else ()
         tft_start_updating_os()
         self.current_step = iteration
         tft_set_update_start_time()
+        apply_router_bias_update(router_bias_updates)
 
     @torch.no_grad()
     def prepare_grads(self):

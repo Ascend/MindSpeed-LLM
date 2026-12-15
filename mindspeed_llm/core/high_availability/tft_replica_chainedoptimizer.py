@@ -25,7 +25,7 @@ from mindio_ttp.framework_ttp import tft_start_updating_os, tft_end_updating_os
 from mindio_ttp.utils import tft_set_update_start_time, tft_set_update_end_time
 from mindspeed_llm.tasks.high_availability.high_availability_helper import check_mindio_acp_available
 
-from .tft_optimizer_data_repair import set_log_args
+from .tft_optimizer_data_repair import apply_router_bias_update, prepare_router_bias_update, set_log_args
 
 
 class TTPReplicaChainedOptimizer(ChainedOptimizer):
@@ -62,10 +62,14 @@ class TTPReplicaChainedOptimizer(ChainedOptimizer):
 
     def begin_to_update(self):
         iteration = self.chained_optimizers[0].args.iteration
+        router_bias_updates = (
+            prepare_router_bias_update() if self.chained_optimizers[0].args.moe_router_enable_expert_bias else ()
+        )
         tft_start_updating_os()
         for optimizer in self.chained_optimizers:
             optimizer.current_step = iteration
         tft_set_update_start_time()
+        apply_router_bias_update(router_bias_updates)
 
     def end_to_update(self):
         tft_set_update_end_time()
