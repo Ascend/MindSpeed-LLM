@@ -4,6 +4,8 @@
 
 本文档仅提供特性介绍，若需使用完整的高可用特性请参见[MindCluster指导文档](https://www.hiascend.com/software/mindcluster)。
 
+开启 `--moe-router-enable-expert-bias` 时的更新、回滚和修复方案见 [Expert Bias 高可用适配](high_availability_expert_bias.md)。
+
 ## 使用场景
 
 分布式优化器的思想是通过将优化器状态均匀地分布在数据并行组中来节省内存。基于该思想，MindIO 设计了将数据并行组切分成两个副本数据并行组的方案，副本优化器将优化器状态均匀分布在副本数据并行组，实现优化器状态均有备份。由于本特性对片上内存占用会有一定增加，推荐千卡及以上的大规模集群使用本特性，减少故障引起的机时损失。结合华为自研的高可用框架，可实现以下功能：

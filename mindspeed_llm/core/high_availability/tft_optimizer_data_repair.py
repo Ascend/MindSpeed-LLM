@@ -18,6 +18,7 @@ from logging import getLogger
 
 import torch
 from megatron.core.num_microbatches_calculator import update_num_microbatches
+from megatron.core.transformer.moe.moe_utils import get_updated_expert_bias
 from megatron.training import get_args, get_timers
 from megatron.training.checkpointing import (
     set_checkpoint_version,
@@ -28,7 +29,7 @@ from megatron.training.checkpointing import (
 )
 from megatron.training.utils import print_rank_0, unwrap_model
 from mindio_ttp.framework_ttp import OptimizerType, RepairType
-from mindio_ttp.framework_ttp.ttp_decorator import tft_report_load_ckpt_step
+from mindio_ttp.framework_ttp.ttp_decorator import save_handler, tft_report_load_ckpt_step
 
 from .tft_replica_group import get_repair_group, build_repair_group
 from .utils import ha_constant
@@ -38,6 +39,55 @@ ttp_logger = getLogger(__name__)
 
 temp_memory_ckpt = None
 load_ckpt = False
+
+
+def maintain_router_bias_fp32(model):
+    """Keep expert bias buffers in FP32 before checkpoint loading and training."""
+    for chunk in unwrap_model(model):
+        for module in chunk.modules():
+            if getattr(module, 'expert_bias', None) is not None:
+                module._maintain_float32_expert_bias()
+
+
+@torch.no_grad()
+def clear_router_statistics(model):
+    """Discard token statistics before a new attempt or after rollback."""
+    for chunk in unwrap_model(model):
+        for module in chunk.modules():
+            tokens = getattr(module, 'local_tokens_per_expert', None)
+            if tokens is not None:
+                tokens.zero_()
+
+
+@torch.no_grad()
+def prepare_router_bias_update():
+    """Compute bias before Updating; keep the result local to begin_to_update."""
+    train_args = save_handler._args
+    config = train_args[ha_constant.CONFIG_INDEX]
+    tokens_per_expert_list = []
+    expert_bias_list = []
+    for chunk in unwrap_model(train_args[ha_constant.MODEL_INDEX]):
+        for module in chunk.modules():
+            if getattr(module, 'expert_bias', None) is not None:
+                tokens_per_expert_list.append(module.local_tokens_per_expert)
+                expert_bias_list.append(module.expert_bias)
+    if not expert_bias_list:
+        return ()
+    updated_bias = get_updated_expert_bias(
+        torch.stack(tokens_per_expert_list),
+        torch.stack(expert_bias_list),
+        config.moe_router_bias_update_rate,
+    )
+    torch.npu.current_stream().synchronize()
+    return zip(tokens_per_expert_list, expert_bias_list, updated_bias)
+
+
+@torch.no_grad()
+def apply_router_bias_update(updates):
+    """Write prepared bias and consume statistics after entering Updating."""
+    for tokens, bias, updated_bias in updates:
+        tokens.zero_()
+        bias.copy_(updated_bias)
 
 
 def set_load_ckpt(status):
@@ -281,7 +331,10 @@ def save_and_send_ckpt(dest_rank, optim_idx, train_args):
     t1 = time.time()
     rank = torch.distributed.get_rank()
     state_dict = save_memory_ckpt(
-        train_args[ha_constant.OPTIM_INDEX], train_args[ha_constant.SCHEDULER_INDEX], optim_idx
+        train_args[ha_constant.OPTIM_INDEX],
+        train_args[ha_constant.SCHEDULER_INDEX],
+        optim_idx,
+        train_args[ha_constant.MODEL_INDEX],
     )
     buffer = io.BytesIO()
     torch.save(state_dict, buffer)
@@ -328,7 +381,10 @@ def recv_rank_repair(src_ranks: list, dest_ranks: list, optim_idxs: list, rank_l
         train_args[ha_constant.OPTIM_INDEX].recv_and_load_optim_param_state(src_rank, group, optim_idx)
 
     t6 = time.time()
-    convert_log_args_to_tensors()
+    # The failed rank's cached losses may be unsafe. Receive fresh values from the donor.
+    LogArgs.loss_size = torch.empty(1, dtype=torch.long, device='cpu')
+    LogArgs.grad_norm_ = torch.empty(1, dtype=torch.float32, device='cpu')
+    LogArgs.num_zeros_in_grad_ = torch.empty(1, dtype=torch.float32, device='cpu')
     for src_rank in src_ranks:
         recv_log_args(src_rank)
     convert_log_tensors_to_args()
@@ -463,6 +519,8 @@ def recv_log_args(src_rank):
         ]
         for losses in LogArgs.losses_reduced_:  # pylint: disable=not-an-iterable
             torch.distributed.recv(losses["lm loss"], src=src_rank, group=get_repair_group())
+    else:
+        LogArgs.losses_reduced_ = None
     torch.distributed.recv(LogArgs.grad_norm_, src=src_rank, group=get_repair_group(True))
     torch.distributed.recv(LogArgs.num_zeros_in_grad_, src=src_rank, group=get_repair_group(True))
     args = get_args()
@@ -503,6 +561,34 @@ def load_ckpt_repair(train_args):
     args.no_load_rng = no_load_rng
 
 
+def _save_router_bias(model):
+    """Collect the donor's current expert bias buffers for the memory checkpoint."""
+    return [
+        {name: buffer.detach() for name, buffer in chunk.named_buffers() if name.rsplit('.', 1)[-1] == 'expert_bias'}
+        for chunk in unwrap_model(model)
+    ]
+
+
+def _load_router_bias(model, saved_buffers):
+    """Validate and restore expert bias buffers from the memory checkpoint."""
+    model = unwrap_model(model)
+    if len(saved_buffers) != len(model):
+        raise RuntimeError('HA expert bias checkpoint model chunk count mismatch')
+    with torch.no_grad():
+        for chunk, buffers in zip(model, saved_buffers):
+            local_buffers = {
+                name: buffer for name, buffer in chunk.named_buffers() if name.rsplit('.', 1)[-1] == 'expert_bias'
+            }
+            if local_buffers.keys() != buffers.keys():
+                raise RuntimeError('HA expert bias checkpoint buffer names mismatch')
+            for name, buffer in local_buffers.items():
+                value = buffers[name]
+                if value.shape != buffer.shape or value.dtype != torch.float32:
+                    raise RuntimeError(f'Invalid HA expert bias buffer: {name}')
+                buffer.copy_(value)
+    torch.npu.synchronize()
+
+
 def load_memory_ckpt(model, optimizer, opt_param_scheduler, state_dict):
     args = get_args()
     model = unwrap_model(model)
@@ -538,11 +624,13 @@ def load_memory_ckpt(model, optimizer, opt_param_scheduler, state_dict):
     optimizer.load_state_dict_memory(state_dict['optimizer'])
     opt_param_scheduler.num_steps = 0
     opt_param_scheduler.load_state_dict(state_dict['opt_param_scheduler'])
+    if args.moe_router_enable_expert_bias:
+        _load_router_bias(model, state_dict['model_buffers'])
 
     ttp_logger.info(f'rank:{args.rank} successfully load checkpoint to memory')
 
 
-def save_memory_ckpt(optimizer, opt_param_scheduler, optim_idx):
+def save_memory_ckpt(optimizer, opt_param_scheduler, optim_idx, model):
     args = get_args()
     state_dict = {}
 
@@ -557,6 +645,8 @@ def save_memory_ckpt(optimizer, opt_param_scheduler, optim_idx):
 
     state_dict['opt_param_scheduler'] = opt_param_scheduler.state_dict()
     state_dict['num_floating_point_operations_so_far'] = args.num_floating_point_operations_so_far
+    if args.moe_router_enable_expert_bias:
+        state_dict['model_buffers'] = _save_router_bias(model)
 
     ttp_logger.info(f'rank:{torch.distributed.get_rank()} successfully saved checkpoint to memory')
     return state_dict
