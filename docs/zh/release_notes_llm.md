@@ -218,12 +218,9 @@ MindSpeed LLM新增支持GLM5.2模型训练和DeepSeek-V4长序列，且权重/�
 
 |文档名称|内容简介|更新说明|
 |--|--|--|
-|《[MindSpeed LLM软件安装](./pytorch/training/install_guide.md)》|指导用户如何在NPU上完成MindSpeed LLM的安装，内容涵盖硬件与操作系统兼容性说明、驱动固件及CANN基础软件安装，以及基于PyTorch框架的完整安装流程，帮助用户快速搭建大语言模型分布式训练环境。|安装操作适配版本配套分支，新增安装FSDPTurbo加速库；新增源码安装（Submodule统一安装）。|
+|《[MindSpeed LLM软件安装](./pytorch/training/install_guide.md)》|指导用户如何在NPU上完成MindSpeed LLM的安装，内容涵盖硬件与操作系统兼容性说明、驱动固件及CANN基础软件安装，以及基于PyTorch框架的完整安装流程，帮助用户快速搭建大语言模型分布式训练环境。|安装操作适配版本配套分支，新增安装Ascend for TorchAO插件。|
 |《[MindSpeed LLM快速入门（基于Megatron训练后端）](./pytorch/training/quick_start.md)》|以Qwen3-8B为例，指导初次接触MindSpeed LLM的开发者完成NPU上基于Megatron训练后端的预训练和微调任务，帮助用户快速上手大模型分布式训练。|无|
 |《[MindSpeed LLM快速入门（基于FSDP2训练后端）](./pytorch/training/fsdp2_quick_start.md)》|以Qwen3-8B为例，指导初次接触MindSpeed LLM的开发者完成NPU上基于FSDP2训练后端的预训练和微调任务，帮助用户快速上手大模型分布式训练。|无|
-|《[FSDP2 后端微调使用指南](./pytorch/training/finetune/fsdp2/finetune_fsdp2.md)》|介绍如何基于HuggingFace格式的预训练模型，使用MindSpeed LLM FSDP2训练后端完成全参数微调。|新增模型使用文档。|
-|《[精度数据采集](./pytorch/tools/msprobe.md)》|基于MindSpeed LLM FSDP2与Megatron训练后端，指导用户如何在训练过程中调用msProbe进行数据采集。|新增开发工具文档。|
-|《[模型输入输出采集](./pytorch/tools/model_io_trace.md)》|适用于快速查看指定训练step的Module前反向输入输出和batch字段等简单定位场景。|新增开发工具文档。|
 
 ## 病毒扫描结果
 
@@ -241,4 +238,4 @@ MindSpeed LLM新增支持GLM5.2模型训练和DeepSeek-V4长序列，且权重/�
 
 | 文档版本 | 发布日期 | 修改说明 |
 | --- | --- | --- |
-| 01 | 2026-10-15 | 第一次正式发布。 |
+| 01 | 2027-01-15 | 第一次正式发布。 |

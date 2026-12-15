@@ -216,7 +216,7 @@ MindSpeed-LLM/
 ``` shell
 examples/
 ├── fsdp2/                # FSDP2 训练后端
-│   ├── gpt_oss/          # GPT-OSS 模型示例
+│   ├── qwen3/            # Qwen3 模型示例
 ├── mcore/                # mcore 训练后端
 │   ├── qwen3/            # Qwen3 模型示例，包含预训练、微调、评估等脚本
 └── rlhf/                 # RLHF 相关示例，包含数据预处理和训练脚本
@@ -226,7 +226,7 @@ examples/
 
 1. FSDP2 训练后端Qwen3 8B模型示例
 
-    - 微调：运行 `examples/fsdp2/qwen3/pretrain_qwen3_8b_4k_fsdp2_A2.sh` 脚本进行模型微调
+    - 微调：运行 `examples/fsdp2/qwen3/pretrain_qwen3_8b_4k_fsdp2_A2.sh` 脚本进行模型预训练
     - 详细指南：参考 [finetune_fsdp2.md](pytorch/training/finetune/fsdp2/finetune_fsdp2.md) 获取完整使用说明
 
 2. mcore训练后端Qwen3 8B模型预训练示例

@@ -53,13 +53,13 @@ MindSpeed LLM支持镜像安装和源码安装。
 > [!NOTE] 说明
 >
 > - 使用镜像前，请先确认机器型号。最新镜像支持AArch64及X86_64架构，可通过`uname -a`命令确认当前环境是否符合要求。
-> - 镜像已预装配套的CANN 9.2.0、TorchNPU 26.2.0及Triton-Ascend 3.6.0软件，可根据需要选用。
+> - 镜像将预装配套的CANN 9.3.0、TorchNPU 26.3.0及Triton-Ascend 3.6.0软件，可根据需要选用。
 > - 若当前环境与提供的镜像不兼容，请选择[方式二：源码安装](#方式二源码安装)。
-> - master分支后续会更新新的镜像，如果需要自定义构建镜像请参见[镜像概述](../../../../docker/OVERVIEW.zh.md)。
+> - 如果需要自定义构建镜像请参见[镜像概述](../../../../docker/OVERVIEW.zh.md)。
 
 1. 获取镜像
 
-   最新镜像均配套[MindSpeed LLM的26.2.0分支](https://gitcode.com/Ascend/MindSpeed-LLM/tree/26.2.0)，请按需[获取镜像](https://www.hiascend.com/developer/ascendhub/detail/e26da9266559438b93354792f25b2f4a)。
+   最新镜像将配套[MindSpeed LLM的26.3.0分支](https://gitcode.com/Ascend/MindSpeed-LLM/tree/26.3.0)，请按需[获取镜像](https://www.hiascend.com/developer/ascendhub/detail/e26da9266559438b93354792f25b2f4a)。
 
    <!-- npu="950" id1 -->
    - <term>Ascend 950PR&950DT系列产品</term>：v26.2.0-cann9.2.0-torch_npu2.10.0.post7-950-openeuler24.03-py3.12

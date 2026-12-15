@@ -44,7 +44,7 @@ Megatron原生的分布式优化器数据流及工作原理如下图：
 
 MindIO的功能以whl包的形式提供。
 
-mindio_ttp下载地址：[MindIO TTP 下载软件包-昇腾社区](https://gitcode.com/Ascend/mind-cluster/blob/branch_v26.1.0/docs/zh/scheduling/07_references/00_fault_recovery_acceleration/02_installation_and_deployment.md#%E5%87%86%E5%A4%87%E8%BD%AF%E4%BB%B6%E5%8C%85)
+mindio_ttp下载地址：[MindIO TTP下载软件包](https://gitcode.com/Ascend/mind-cluster/blob/release_v26.3.0/docs/zh/scheduling/07_references/00_fault_recovery_acceleration/02_installation_and_deployment.md#%E5%87%86%E5%A4%87%E8%BD%AF%E4%BB%B6%E5%8C%85)
 
 ### 启动脚本中添加启动参数
 
@@ -97,10 +97,10 @@ mindio_ttp下载地址：[MindIO TTP 下载软件包-昇腾社区](https://gitco
 
 4、当前缩容后不可再次缩容，扩容仅支持直接扩容回原有规模
 
-详见：[MindIO TTP 约束限制](https://gitcode.com/Ascend/mind-cluster/blob/branch_v26.1.0/docs/zh/scheduling/07_references/00_fault_recovery_acceleration/02_installation_and_deployment.md#%E7%BA%A6%E6%9D%9F%E9%99%90%E5%88%B6)
+详见：[MindIO TTP约束限制](https://gitcode.com/Ascend/mind-cluster/blob/release_v26.3.0/docs/zh/scheduling/07_references/00_fault_recovery_acceleration/02_installation_and_deployment.md#%E7%BA%A6%E6%9D%9F%E9%99%90%E5%88%B6)
 
 ### Checkpoint 保存与加载优化
 
 开启 `--enable-high-availability` 时，若环境上安装了 MindIO ACP SDK，则会使用mindio_acp的一级异步 checkpoint 保存与加载优化。
 
-详见：[MindIO TTP 约束限制](https://gitcode.com/Ascend/mind-cluster/blob/branch_v26.1.0/docs/zh/scheduling/07_references/00_fault_recovery_acceleration/02_installation_and_deployment.md#%E7%BA%A6%E6%9D%9F%E9%99%90%E5%88%B6)
+详见：[MindIO TTP约束限制](https://gitcode.com/Ascend/mind-cluster/blob/release_v26.3.0/docs/zh/scheduling/07_references/00_fault_recovery_acceleration/02_installation_and_deployment.md#%E7%BA%A6%E6%9D%9F%E9%99%90%E5%88%B6)
