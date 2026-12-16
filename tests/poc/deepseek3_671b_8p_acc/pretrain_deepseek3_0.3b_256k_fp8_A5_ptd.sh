@@ -54,6 +54,7 @@ MLA_ARGS="
     --qk-layernorm \
     --mla-fa-without-pad \
     --mla-mm-split \
+    --mla-mm-split-no-fp8 \
 "
 
 MOE_ARGS="
