@@ -1,0 +1,16 @@
+{
+    "test_rank_offset_reuses_gathered_lengths": [
+        {
+            "rank": 0,
+            "expected": 0
+        },
+        {
+            "rank": 1,
+            "expected": 7
+        },
+        {
+            "rank": 2,
+            "expected": 12
+        }
+    ]
+}

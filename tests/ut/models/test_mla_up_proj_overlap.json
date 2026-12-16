@@ -1,0 +1,36 @@
+{
+    "test_up_projection_divide_qk": [
+        {
+            "divide_qk": false
+        },
+        {
+            "divide_qk": true
+        }
+    ],
+    "test_up_projection_recompute_policy": [
+        {
+            "schedule": "standard",
+            "post_process": false,
+            "recompute": true,
+            "expected": true
+        },
+        {
+            "schedule": "dualpipev",
+            "post_process": true,
+            "recompute": true,
+            "expected": false
+        },
+        {
+            "schedule": "dualpipev",
+            "post_process": false,
+            "recompute": true,
+            "expected": true
+        },
+        {
+            "schedule": "dualpipev",
+            "post_process": false,
+            "recompute": false,
+            "expected": false
+        }
+    ]
+}

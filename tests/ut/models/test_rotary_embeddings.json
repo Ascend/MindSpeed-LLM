@@ -1,0 +1,24 @@
+{
+    "test_hunyuan_scaling_kind": [
+        {
+            "kind": "base"
+        },
+        {
+            "kind": "linear"
+        },
+        {
+            "kind": "ntk"
+        },
+        {
+            "kind": "alpha"
+        }
+    ],
+    "test_hunyuan_scaling_length": [
+        {
+            "length": 2
+        },
+        {
+            "length": 8
+        }
+    ]
+}

@@ -1,0 +1,18 @@
+{
+    "test_sequence_parallel_conv_with_bias": [
+        {
+            "with_bias": false
+        },
+        {
+            "with_bias": true
+        }
+    ],
+    "test_ssd_overlap_cp_size": [
+        {
+            "cp_size": 1
+        },
+        {
+            "cp_size": 2
+        }
+    ]
+}

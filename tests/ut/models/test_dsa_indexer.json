@@ -1,0 +1,20 @@
+{
+    "test_bf16_index_matches_explicit_head_sum": [
+        {
+            "batch": 1,
+            "heads": 1
+        },
+        {
+            "batch": 2,
+            "heads": 3
+        }
+    ],
+    "test_sparse_loss_version": [
+        {
+            "version": "v3"
+        },
+        {
+            "version": "v4"
+        }
+    ]
+}

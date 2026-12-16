@@ -1,0 +1,34 @@
+{
+    "test_constructor_communication": [
+        {
+            "communication": null
+        },
+        {
+            "communication": "p2p"
+        },
+        {
+            "communication": [
+                "unused",
+                "all_gather"
+            ]
+        }
+    ],
+    "test_dual_block_recompute": [
+        {
+            "recompute_norm": false,
+            "recompute_mlp": false
+        },
+        {
+            "recompute_norm": true,
+            "recompute_mlp": false
+        },
+        {
+            "recompute_norm": false,
+            "recompute_mlp": true
+        },
+        {
+            "recompute_norm": true,
+            "recompute_mlp": true
+        }
+    ]
+}

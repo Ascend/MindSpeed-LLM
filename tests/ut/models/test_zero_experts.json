@@ -1,0 +1,27 @@
+{
+    "test_zero_expert_dispatcher": [
+        {
+            "dispatcher": "allgather"
+        },
+        {
+            "dispatcher": "alltoall"
+        },
+        {
+            "dispatcher": "alltoall_seq"
+        },
+        {
+            "dispatcher": "flex"
+        },
+        {
+            "dispatcher": "unsupported"
+        }
+    ],
+    "test_zero_expert_rank": [
+        {
+            "rank": 0
+        },
+        {
+            "rank": 1
+        }
+    ]
+}

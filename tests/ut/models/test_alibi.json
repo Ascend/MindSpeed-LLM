@@ -1,0 +1,41 @@
+{
+    "test_bias_matches_relative_positions_heads": [
+        {
+            "heads": 1,
+            "slopes": [
+                0.00390625
+            ]
+        },
+        {
+            "heads": 2,
+            "slopes": [
+                0.0625,
+                0.00390625
+            ]
+        },
+        {
+            "heads": 3,
+            "slopes": [
+                0.0625,
+                0.00390625,
+                0.25
+            ]
+        }
+    ],
+    "test_bias_matches_relative_positions_square": [
+        {
+            "square": false
+        },
+        {
+            "square": true
+        }
+    ],
+    "test_bias_matches_relative_positions_causal": [
+        {
+            "causal": false
+        },
+        {
+            "causal": true
+        }
+    ]
+}

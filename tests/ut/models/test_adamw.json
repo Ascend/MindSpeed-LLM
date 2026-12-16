@@ -1,0 +1,58 @@
+{
+    "test_invalid_hyperparameters": [
+        {
+            "kwargs": {
+                "lr": -1
+            },
+            "message": "learning rate"
+        },
+        {
+            "kwargs": {
+                "eps": -1
+            },
+            "message": "epsilon"
+        },
+        {
+            "kwargs": {
+                "betas": [
+                    -0.1,
+                    0.9
+                ]
+            },
+            "message": "index 0"
+        },
+        {
+            "kwargs": {
+                "betas": [
+                    1,
+                    0.9
+                ]
+            },
+            "message": "index 0"
+        },
+        {
+            "kwargs": {
+                "betas": [
+                    0.9,
+                    -0.1
+                ]
+            },
+            "message": "index 1"
+        },
+        {
+            "kwargs": {
+                "betas": [
+                    0.9,
+                    1
+                ]
+            },
+            "message": "index 1"
+        },
+        {
+            "kwargs": {
+                "weight_decay": -1
+            },
+            "message": "weight_decay"
+        }
+    ]
+}

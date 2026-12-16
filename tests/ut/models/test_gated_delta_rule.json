@@ -1,0 +1,37 @@
+{
+    "test_chunked_delta_length": [
+        {
+            "length": 1
+        },
+        {
+            "length": 4
+        },
+        {
+            "length": 7
+        }
+    ],
+    "test_chunked_delta_normalize": [
+        {
+            "normalize": false
+        },
+        {
+            "normalize": true
+        }
+    ],
+    "test_chunked_delta_has_initial": [
+        {
+            "has_initial": false
+        },
+        {
+            "has_initial": true
+        }
+    ],
+    "test_chunked_delta_return_state": [
+        {
+            "return_state": false
+        },
+        {
+            "return_state": true
+        }
+    ]
+}

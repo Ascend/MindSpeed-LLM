@@ -1,0 +1,16 @@
+{
+    "test_fused_mlp_forward_and_backward_match_unfused": [
+        {
+            "reshape": false,
+            "use_bias": false
+        },
+        {
+            "reshape": false,
+            "use_bias": true
+        },
+        {
+            "reshape": true,
+            "use_bias": false
+        }
+    ]
+}

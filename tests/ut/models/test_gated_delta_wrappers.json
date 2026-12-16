@@ -1,0 +1,10 @@
+{
+    "test_variable_length_entry": [
+        {
+            "entry": "chunk"
+        },
+        {
+            "entry": "flash"
+        }
+    ]
+}

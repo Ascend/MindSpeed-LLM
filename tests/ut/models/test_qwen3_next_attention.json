@@ -1,0 +1,26 @@
+{
+    "test_full_attention_repeat_kv": [
+        {
+            "repeat_kv": false
+        },
+        {
+            "repeat_kv": true
+        }
+    ],
+    "test_full_attention_checkpoint": [
+        {
+            "checkpoint": false
+        },
+        {
+            "checkpoint": true
+        }
+    ],
+    "test_full_attention_rotary": [
+        {
+            "rotary": false
+        },
+        {
+            "rotary": true
+        }
+    ]
+}

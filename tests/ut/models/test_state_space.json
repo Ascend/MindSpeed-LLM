@@ -1,0 +1,24 @@
+{
+    "test_single_rank_ssd_length": [
+        {
+            "length": 4
+        },
+        {
+            "length": 7
+        }
+    ],
+    "test_single_rank_ssd_state_modes": [
+        {
+            "return_state": false,
+            "cached_start": false
+        },
+        {
+            "return_state": true,
+            "cached_start": false
+        },
+        {
+            "return_state": false,
+            "cached_start": true
+        }
+    ]
+}

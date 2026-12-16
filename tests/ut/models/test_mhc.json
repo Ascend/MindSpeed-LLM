@@ -1,0 +1,24 @@
+{
+    "test_sinkhorn_gates_width": [
+        {
+            "width": 2
+        },
+        {
+            "width": 4
+        }
+    ],
+    "test_sinkhorn_validation_field": [
+        {
+            "field": "mixes"
+        },
+        {
+            "field": "scale"
+        },
+        {
+            "field": "base"
+        },
+        {
+            "field": "eps"
+        }
+    ]
+}

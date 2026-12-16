@@ -1,0 +1,30 @@
+{
+    "test_custom_pipeline_split": [
+        {
+            "distribution": "7,5"
+        },
+        {
+            "distribution": "7;5"
+        },
+        {
+            "distribution": [
+                7,
+                5
+            ]
+        }
+    ],
+    "test_pattern_normalization": [
+        {
+            "pattern": null,
+            "expected": null
+        },
+        {
+            "pattern": "f,s,c,s",
+            "expected": "CSCS"
+        },
+        {
+            "pattern": "cSS c",
+            "expected": "CSSC"
+        }
+    ]
+}

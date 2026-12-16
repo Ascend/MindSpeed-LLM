@@ -1,0 +1,42 @@
+{
+    "test_auxiliary_loss_only_runs_with_training_gradients": [
+        {
+            "training": false,
+            "grad_enabled": true
+        },
+        {
+            "training": true,
+            "grad_enabled": false
+        },
+        {
+            "training": true,
+            "grad_enabled": true
+        }
+    ],
+    "test_allgather_async_routing_conditions": [
+        {
+            "async_comm": false,
+            "sequence_parallel": true,
+            "ep": 1,
+            "gathered": false
+        },
+        {
+            "async_comm": true,
+            "sequence_parallel": false,
+            "ep": 1,
+            "gathered": false
+        },
+        {
+            "async_comm": true,
+            "sequence_parallel": true,
+            "ep": 1,
+            "gathered": true
+        },
+        {
+            "async_comm": true,
+            "sequence_parallel": false,
+            "ep": 2,
+            "gathered": true
+        }
+    ]
+}

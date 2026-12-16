@@ -1,0 +1,21 @@
+{
+    "test_minimax_forward_layout": [
+        {
+            "layout": "plain"
+        },
+        {
+            "layout": "packed"
+        },
+        {
+            "layout": "ulysses"
+        }
+    ],
+    "test_minimax_forward_checkpoint": [
+        {
+            "checkpoint": false
+        },
+        {
+            "checkpoint": true
+        }
+    ]
+}

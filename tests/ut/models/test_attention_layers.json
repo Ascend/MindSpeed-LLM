@@ -1,0 +1,32 @@
+{
+    "test_dense_bias_projection_arguments": [
+        {
+            "dense_bias": false
+        },
+        {
+            "dense_bias": true
+        }
+    ],
+    "test_mla_softmax_scale_and_partition_engine": [
+        {
+            "engine": false
+        },
+        {
+            "engine": true
+        }
+    ],
+    "test_mla_softmax_scale_and_partition_scaling": [
+        {
+            "scaling": null,
+            "mscale": 0
+        },
+        {
+            "scaling": "yarn",
+            "mscale": 0
+        },
+        {
+            "scaling": "yarn",
+            "mscale": 1.0
+        }
+    ]
+}

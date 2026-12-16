@@ -1,0 +1,60 @@
+{
+    "test_model_spec_name": [
+        {
+            "name": "bailing"
+        },
+        {
+            "name": "gemma2"
+        },
+        {
+            "name": "grok"
+        },
+        {
+            "name": "hunyuan"
+        },
+        {
+            "name": "phi35_moe"
+        },
+        {
+            "name": "qwen3"
+        },
+        {
+            "name": "deepseek"
+        },
+        {
+            "name": "minicpm"
+        },
+        {
+            "name": "minimax"
+        },
+        {
+            "name": "plm"
+        },
+        {
+            "name": "qwen2_moe"
+        },
+        {
+            "name": "longcat"
+        }
+    ],
+    "test_model_spec_options": [
+        {
+            "qk_norm": false,
+            "experts": null,
+            "grouped": false,
+            "implementation": "local"
+        },
+        {
+            "qk_norm": true,
+            "experts": 4,
+            "grouped": false,
+            "implementation": "local"
+        },
+        {
+            "qk_norm": true,
+            "experts": 4,
+            "grouped": true,
+            "implementation": "transformer_engine"
+        }
+    ]
+}
