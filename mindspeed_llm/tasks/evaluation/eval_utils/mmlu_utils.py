@@ -14,9 +14,7 @@
 import re
 
 
-def _format_example(
-    target_data, support_set, subject_name
-):
+def _format_example(target_data, support_set, subject_name):
     """
     Converts dataset examples to messages.
     """
@@ -46,60 +44,59 @@ def postprocess(text: str, options: str, gold: str, origin_postprocess: bool, cu
         answer = re.search(r'([A-D])', text.strip().splitlines()[0])
         if answer and answer.group() == gold:
             return answer.group()
-        
+
     text = text.replace('Answer the question by replying A, B, C or D.', '')
 
     patterns = [
-        f'答案是?\s*([{options}])',
-        f'答案是?\s*：\s*([{options}])',
-        f'答案是?\s*:\s*([{options}])',
-        f'答案选项应?该?是\s*([{options}])',
-        f'答案选项应?该?为\s*([{options}])',
-        f'答案应该?是\s*([{options}])',
-        f'答案应该?选\s*([{options}])',
-        f'答案选项为?\s*：\s*([{options}])',
-        f'答案选项是?\s*:\s*([{options}])',
-        f'答案为\s*([{options}])',
-        f'答案选\s*([{options}])',
-        f'选择?\s*([{options}])',
-        f'故选?\s*([{options}])'
-        f'只有选?项?\s?([{options}])\s?是?对',
-        f'只有选?项?\s?([{options}])\s?是?错',
-        f'只有选?项?\s?([{options}])\s?不?正确',
-        f'只有选?项?\s?([{options}])\s?错误',
-        f'说法不?对选?项?的?是\s?([{options}])',
-        f'说法不?正确选?项?的?是\s?([{options}])',
-        f'说法错误选?项?的?是\s?([{options}])',
-        f'([{options}])\s?是正确的',
-        f'([{options}])\s?是正确答案',
-        f'选项\s?([{options}])\s?正确',
-        f'所以答\s?([{options}])',
-        f'所以\s?([{options}][.。$]?$)',
-        f'所有\s?([{options}][.。$]?$)',
-        f'Answer:\s*\n\s*([A-D])',
-        f'(?i)ANSWER\s*:\s*([{options}])',
-        f'[\s，：:,]([{options}])[。，,\.]?$',
-        f'[\s，,：:][故即]([{options}])[。\.]?$',
-        f'[\s，,：:]因此([{options}])[。\.]?$',
-        f'[是为。]\s?([{options}])[。\.]?$',
-        f'因此\s?([{options}])[。\.]?$',
-        f'显然\s?([{options}])[。\.]?$',
-        f'答案是\s?(\S+)(?:。|$)',
-        f'答案应该是\s?(\S+)(?:。|$)',
-        f'答案为\s?(\S+)(?:。|$)',
-        f'[Tt]he answer is:?\s+\(?([{options}])\)?',
-        f'[Tt]he answer is option:?\s+\(?([{options}])\)?',
-        f'[Tt]he correct answer is:?\s+\(?([{options}])\)?',
-        f'[Tt]he correct answer is option:?\s+\(?([{options}])\)?',
+        f'答案是?\\s*([{options}])',
+        f'答案是?\\s*：\\s*([{options}])',
+        f'答案是?\\s*:\\s*([{options}])',
+        f'答案选项应?该?是\\s*([{options}])',
+        f'答案选项应?该?为\\s*([{options}])',
+        f'答案应该?是\\s*([{options}])',
+        f'答案应该?选\\s*([{options}])',
+        f'答案选项为?\\s*：\\s*([{options}])',
+        f'答案选项是?\\s*:\\s*([{options}])',
+        f'答案为\\s*([{options}])',
+        f'答案选\\s*([{options}])',
+        f'选择?\\s*([{options}])',
+        f'故选?\\s*([{options}])只有选?项?\\s?([{options}])\\s?是?对',
+        f'只有选?项?\\s?([{options}])\\s?是?错',
+        f'只有选?项?\\s?([{options}])\\s?不?正确',
+        f'只有选?项?\\s?([{options}])\\s?错误',
+        f'说法不?对选?项?的?是\\s?([{options}])',
+        f'说法不?正确选?项?的?是\\s?([{options}])',
+        f'说法错误选?项?的?是\\s?([{options}])',
+        f'([{options}])\\s?是正确的',
+        f'([{options}])\\s?是正确答案',
+        f'选项\\s?([{options}])\\s?正确',
+        f'所以答\\s?([{options}])',
+        f'所以\\s?([{options}][.。$]?$)',
+        f'所有\\s?([{options}][.。$]?$)',
+        'Answer:\\s*\n\\s*([A-D])',
+        f'(?i)ANSWER\\s*:\\s*([{options}])',
+        f'[\\s，：:,]([{options}])[。，,\\.]?$',
+        f'[\\s，,：:][故即]([{options}])[。\\.]?$',
+        f'[\\s，,：:]因此([{options}])[。\\.]?$',
+        f'[是为。]\\s?([{options}])[。\\.]?$',
+        f'因此\\s?([{options}])[。\\.]?$',
+        f'显然\\s?([{options}])[。\\.]?$',
+        '答案是\\s?(\\S+)(?:。|$)',
+        '答案应该是\\s?(\\S+)(?:。|$)',
+        '答案为\\s?(\\S+)(?:。|$)',
+        f'[Tt]he answer is:?\\s+\\(?([{options}])\\)?',
+        f'[Tt]he answer is option:?\\s+\\(?([{options}])\\)?',
+        f'[Tt]he correct answer is:?\\s+\\(?([{options}])\\)?',
+        f'[Tt]he correct answer is option:?\\s+\\(?([{options}])\\)?',
         f'[Tt]he correct answer is:?.*?boxed{{([{options}])}}',
         f'[Tt]he correct option is:?.*?boxed{{([{options}])}}',
         f'[Tt]he correct answer option is:?.*?boxed{{([{options}])}}',
-        f'[Tt]he answer to the question is:?\s+\(?([{options}])\)?',
-        f'^选项\s?([{options}])',
-        f'^([{options}])\s?选?项',
-        f'(\s|^)[{options}][\s。，,：:\.$]',
-        f'1.\s?(.*?)$',
-        f'1.\s?([{options}])[.。$]?$',
+        f'[Tt]he answer to the question is:?\\s+\\(?([{options}])\\)?',
+        f'^选项\\s?([{options}])',
+        f'^([{options}])\\s?选?项',
+        f'(\\s|^)[{options}][\\s。，,：:\\.$]',
+        '1.\\s?(.*?)$',
+        f'1.\\s?([{options}])[.。$]?$',
     ]
     cushion_patterns = [
         f'([{options}]):',
@@ -116,18 +113,18 @@ def postprocess(text: str, options: str, gold: str, origin_postprocess: bool, cu
             for option in options:
                 if option in outputs:
                     return option
-    
+
     # If there is no match result, return nothing
     return ''
 
 
-def format_ppl_prompt(
-    target_data, support_set, subject_name
-):
+def format_ppl_prompt(target_data, support_set, subject_name):
     """
     Converts dataset examples to messages.
     """
-    messages = f'The following are multiple choice questions (with answers) about  {subject_name.replace("_", " ")}.\n\n'
+    messages = (
+        f'The following are multiple choice questions (with answers) about  {subject_name.replace("_", " ")}.\n\n'
+    )
     for _, row in support_set.iterrows():
         prompt, response = parse_ppl_example(row)
         messages += prompt + response + "\n\n"

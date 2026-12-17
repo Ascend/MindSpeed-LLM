@@ -1,8 +1,6 @@
 import re
 from functools import partial
-from typing import List, Tuple
 
-from torch import distributed as dist
 
 agieval_single_choice_sets = [
     'gaokao-chinese',
@@ -71,49 +69,28 @@ agieval_gaokao_sets = [
 
 
 template_mapping = {
-        'gaokao-chinese':
-        '以下是一道中国高考语文选择题，请选择正确的答案。',
-        'gaokao-english':
-        '以下是一道中国高考英语选择题，请选择正确的答案。',
-        'gaokao-geography':
-        '以下是一道中国高考地理选择题，请选择正确的答案。',
-        'gaokao-history':
-        '以下是一道中国高考历史选择题，请选择正确的答案。',
-        'gaokao-biology':
-        '以下是一道中国高考生物选择题，请选择正确的答案。',
-        'gaokao-chemistry':
-        '以下是一道中国高考化学选择题，请选择正确的答案。',
-        'gaokao-physics':
-        '以下是一道中国高考物理选择题，请选择正确的答案。',
-        'gaokao-mathqa':
-        '以下是一道中国高考数学选择题，请选择正确的答案。',
-        'logiqa-zh':
-        '以下是一道中国公务员考试题，请选择正确的答案。',
-        'lsat-ar':
-        'The following is a LSAT Analytical Reasoning question. Please select the correct answer.',
-        'lsat-lr':
-        'The following is a LSAT Logical Reasoning question. Please select the correct answer.',
-        'lsat-rc':
-        'The following is a LSAT Reading Comprehension question. Please select the correct answer.',
-        'logiqa-en':
-        'The following is a Logic Reasoning question. Please select the correct answer.',
-        'sat-math':
-        'The following is a SAT Math question. Please select the correct answer.',
-        'sat-en':
-        'The following is a SAT English question. Please select the correct answer.',
-        'sat-en-without-passage':
-        'The following is a SAT English question. Please select the correct answer.',
-        'aqua-rat':
-        'The following is a AQUA-RAT question. Please select the correct answer.',
-        'jec-qa-kd':
-        '以下是一道中国司法考试基础知识题，请选择正确的答案。',
-        'jec-qa-ca':
-        '以下是一道中国司法考试案例分析题，请选择正确的答案。',
-        'gaokao-mathcloze':
-        '以下是一道中国高考数学填空题，请填入正确的答案。',
-        'math':
-        'The following is a Math question. Please select the correct answer.',
-    }
+    'gaokao-chinese': '以下是一道中国高考语文选择题，请选择正确的答案。',
+    'gaokao-english': '以下是一道中国高考英语选择题，请选择正确的答案。',
+    'gaokao-geography': '以下是一道中国高考地理选择题，请选择正确的答案。',
+    'gaokao-history': '以下是一道中国高考历史选择题，请选择正确的答案。',
+    'gaokao-biology': '以下是一道中国高考生物选择题，请选择正确的答案。',
+    'gaokao-chemistry': '以下是一道中国高考化学选择题，请选择正确的答案。',
+    'gaokao-physics': '以下是一道中国高考物理选择题，请选择正确的答案。',
+    'gaokao-mathqa': '以下是一道中国高考数学选择题，请选择正确的答案。',
+    'logiqa-zh': '以下是一道中国公务员考试题，请选择正确的答案。',
+    'lsat-ar': 'The following is a LSAT Analytical Reasoning question. Please select the correct answer.',
+    'lsat-lr': 'The following is a LSAT Logical Reasoning question. Please select the correct answer.',
+    'lsat-rc': 'The following is a LSAT Reading Comprehension question. Please select the correct answer.',
+    'logiqa-en': 'The following is a Logic Reasoning question. Please select the correct answer.',
+    'sat-math': 'The following is a SAT Math question. Please select the correct answer.',
+    'sat-en': 'The following is a SAT English question. Please select the correct answer.',
+    'sat-en-without-passage': 'The following is a SAT English question. Please select the correct answer.',
+    'aqua-rat': 'The following is a AQUA-RAT question. Please select the correct answer.',
+    'jec-qa-kd': '以下是一道中国司法考试基础知识题，请选择正确的答案。',
+    'jec-qa-ca': '以下是一道中国司法考试案例分析题，请选择正确的答案。',
+    'gaokao-mathcloze': '以下是一道中国高考数学填空题，请填入正确的答案。',
+    'math': 'The following is a Math question. Please select the correct answer.',
+}
 
 
 def get_default_instruction(item):
@@ -163,15 +140,10 @@ def alternativate_prompt_instruction(item, subject_name):
         else:
             correct = None
     if options:
-        prompt = prompt.format(question=question,
-                            options=options.strip(),
-                            _hint=_hint
-        )
+        prompt = prompt.format(question=question, options=options.strip(), _hint=_hint)
     else:
         prompt = f'{{question}}\n{_hint}'
-        prompt = prompt.format(question=question,
-                            _hint=_hint
-        )
+        prompt = prompt.format(question=question, _hint=_hint)
     if item['options']:
         num_choice = len(item['options'])
         choices = generate_alphabet_string(num_choice)
@@ -193,13 +165,13 @@ def generate_alphabet_string(length):
 def get_pred_postprocess_func(subject_name, choices):
     if subject_name in agieval_multiple_choices_sets:
         return first_capital_postprocess_multi
-    
+
     if subject_name in agieval_single_choice_sets:
         return partial(first_option_postprocess, options=choices)
 
     if subject_name in agieval_cloze_sets:
         return parse_math_answer
-    
+
     raise ValueError(f"Unknown subject_name: {subject_name}")
 
 
@@ -207,57 +179,56 @@ def first_option_postprocess(text: str, options: str, cushion=True) -> str:
     """Find first valid option for text."""
 
     patterns = [
-        f'答案是?\s*([{options}])',
-        f'答案是?\s*：\s*([{options}])',
-        f'答案是?\s*:\s*([{options}])',
-        f'答案选项应?该?是\s*([{options}])',
-        f'答案选项应?该?为\s*([{options}])',
-        f'答案应该?是\s*([{options}])',
-        f'答案应该?选\s*([{options}])',
-        f'答案选项为?\s*：\s*([{options}])',
-        f'答案选项为?\s+\(?\*?\*?([{options}])\*?\*?\)?',
-        f'答案选项是?\s*:\s*([{options}])',
-        f'答案为\s*([{options}])',
-        f'答案选\s*([{options}])',
-        f'选择?\s*([{options}])',
-        f'故选?\s*([{options}])'
-        f'只有选?项?\s?([{options}])\s?是?对',
-        f'只有选?项?\s?([{options}])\s?是?错',
-        f'只有选?项?\s?([{options}])\s?不?正确',
-        f'只有选?项?\s?([{options}])\s?错误',
-        f'说法不?对选?项?的?是\s?([{options}])',
-        f'说法不?正确选?项?的?是\s?([{options}])',
-        f'说法错误选?项?的?是\s?([{options}])',
-        f'([{options}])\s?是正确的',
-        f'([{options}])\s?是正确答案',
-        f'选项\s?([{options}])\s?正确',
-        f'所以答\s?([{options}])',
-        f'所以\s?([{options}][.。$]?$)',
-        f'所有\s?([{options}][.。$]?$)',
-        f'[\s，：:,]([{options}])[。，,\.]?$',
-        f'[\s，,：:][故即]([{options}])[。\.]?$',
-        f'[\s，,：:]因此([{options}])[。\.]?$',
-        f'[是为。]\s?([{options}])[。\.]?$',
-        f'因此\s?([{options}])[。\.]?$',
-        f'显然\s?([{options}])[。\.]?$',
-        f'答案是\s?(\S+)(?:。|$)',
-        f'答案应该是\s?(\S+)(?:。|$)',
-        f'答案为\s?(\S+)(?:。|$)',
-        f'(?i)ANSWER\s*:\s*([{options}])',
-        f'[Tt]he answer is:?\s+\(?([{options}])\)?',
-        f'[Tt]he answer is:?\s+\(?\*?\*?([{options}])\*?\*?\)?',
-        f'[Tt]he answer is option:?\s+\(?([{options}])\)?',
-        f'[Tt]he correct answer is:?\s+\(?([{options}])\)?',
-        f'[Tt]he correct answer is option:?\s+\(?([{options}])\)?',
+        f'答案是?\\s*([{options}])',
+        f'答案是?\\s*：\\s*([{options}])',
+        f'答案是?\\s*:\\s*([{options}])',
+        f'答案选项应?该?是\\s*([{options}])',
+        f'答案选项应?该?为\\s*([{options}])',
+        f'答案应该?是\\s*([{options}])',
+        f'答案应该?选\\s*([{options}])',
+        f'答案选项为?\\s*：\\s*([{options}])',
+        f'答案选项为?\\s+\\(?\\*?\\*?([{options}])\\*?\\*?\\)?',
+        f'答案选项是?\\s*:\\s*([{options}])',
+        f'答案为\\s*([{options}])',
+        f'答案选\\s*([{options}])',
+        f'选择?\\s*([{options}])',
+        f'故选?\\s*([{options}])只有选?项?\\s?([{options}])\\s?是?对',
+        f'只有选?项?\\s?([{options}])\\s?是?错',
+        f'只有选?项?\\s?([{options}])\\s?不?正确',
+        f'只有选?项?\\s?([{options}])\\s?错误',
+        f'说法不?对选?项?的?是\\s?([{options}])',
+        f'说法不?正确选?项?的?是\\s?([{options}])',
+        f'说法错误选?项?的?是\\s?([{options}])',
+        f'([{options}])\\s?是正确的',
+        f'([{options}])\\s?是正确答案',
+        f'选项\\s?([{options}])\\s?正确',
+        f'所以答\\s?([{options}])',
+        f'所以\\s?([{options}][.。$]?$)',
+        f'所有\\s?([{options}][.。$]?$)',
+        f'[\\s，：:,]([{options}])[。，,\\.]?$',
+        f'[\\s，,：:][故即]([{options}])[。\\.]?$',
+        f'[\\s，,：:]因此([{options}])[。\\.]?$',
+        f'[是为。]\\s?([{options}])[。\\.]?$',
+        f'因此\\s?([{options}])[。\\.]?$',
+        f'显然\\s?([{options}])[。\\.]?$',
+        '答案是\\s?(\\S+)(?:。|$)',
+        '答案应该是\\s?(\\S+)(?:。|$)',
+        '答案为\\s?(\\S+)(?:。|$)',
+        f'(?i)ANSWER\\s*:\\s*([{options}])',
+        f'[Tt]he answer is:?\\s+\\(?([{options}])\\)?',
+        f'[Tt]he answer is:?\\s+\\(?\\*?\\*?([{options}])\\*?\\*?\\)?',
+        f'[Tt]he answer is option:?\\s+\\(?([{options}])\\)?',
+        f'[Tt]he correct answer is:?\\s+\\(?([{options}])\\)?',
+        f'[Tt]he correct answer is option:?\\s+\\(?([{options}])\\)?',
         f'[Tt]he correct answer is:?.*?boxed{{([{options}])}}',
         f'[Tt]he correct option is:?.*?boxed{{([{options}])}}',
         f'[Tt]he correct answer option is:?.*?boxed{{([{options}])}}',
-        f'[Tt]he answer to the question is:?\s+\(?([{options}])\)?',
-        f'^选项\s?([{options}])',
-        f'^([{options}])\s?选?项',
-        f'(\s|^)[{options}][\s。，,：:\.$]',
-        f'1.\s?(.*?)$',
-        f'1.\s?([{options}])[.。$]?$',
+        f'[Tt]he answer to the question is:?\\s+\\(?([{options}])\\)?',
+        f'^选项\\s?([{options}])',
+        f'^([{options}])\\s?选?项',
+        f'(\\s|^)[{options}][\\s。，,：:\\.$]',
+        '1.\\s?(.*?)$',
+        f'1.\\s?([{options}])[.。$]?$',
     ]
     cushion_patterns = [
         f'([{options}]):',
@@ -288,15 +259,14 @@ def first_capital_postprocess_multi(text: str) -> str:
 
 
 def parse_math_answer(raw_string):
-
     def remove_boxed(s):
         left = '\\boxed{'
         try:
-            if s[:len(left)] != left:
-                raise ValueError(f"s[:len(left)] should equal to left.")
+            if s[: len(left)] != left:
+                raise ValueError("s[:len(left)] should equal to left.")
             if s[-1] != '}':
-                raise ValueError(f"s[-1] is not correct.")
-            answer = s[len(left):-1]
+                raise ValueError("s[-1] is not correct.")
+            answer = s[len(left) : -1]
             if '=' in answer:
                 answer = answer.split('=')[-1].lstrip(' ')
             return answer
@@ -325,12 +295,12 @@ def parse_math_answer(raw_string):
         if right_brace_idx is None:
             retval = None
         else:
-            retval = string[idx:right_brace_idx + 1]
+            retval = string[idx : right_brace_idx + 1]
 
         return retval
 
     def get_answer_with_dollar_sign(s):
-        first_pattern = '\$(.*)\$'
+        first_pattern = '\\$(.*)\\$'
         last_match = None
         matches = re.findall(first_pattern, s)
         if matches:
@@ -346,7 +316,7 @@ def parse_math_answer(raw_string):
             if '\\n' in last_match:
                 last_match = last_match.split('\\n')[0]
         else:
-            pattern = '(?:\\$)?\d+(?:\.\d+)?(?![\w\d])'
+            pattern = '(?:\\$)?\\d+(?:\\.\\d+)?(?![\\w\\d])'
             matches = re.findall(pattern, s)
             if matches:
                 last_match = matches[-1]
@@ -366,9 +336,9 @@ def remove_few_shot_prefix(string: str):
     prefix_list = ['The answer is therefore', '答案是']
     for prefix in prefix_list:
         if string.startswith(prefix):
-            string = string[len(prefix):].strip()
+            string = string[len(prefix) :].strip()
         elif prefix in string:
             index = string.rfind(prefix)
             if index >= 0:
-                string = string[index + len(prefix):].strip()
+                string = string[index + len(prefix) :].strip()
     return string
