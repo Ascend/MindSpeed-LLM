@@ -2,6 +2,7 @@
 
 import json
 import os
+import torch
 from enum import Enum, unique
 from abc import abstractmethod
 from dataclasses import dataclass
@@ -351,6 +352,7 @@ def get_local_rank():
         local_rank = int(os.environ["LOCAL_RANK"])
     else:
         local_rank = rank % max(1, (torch.cuda.device_count() if torch.cuda.is_available() else 1))
+    return local_rank
 
 
 def align_dataset(
