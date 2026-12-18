@@ -214,7 +214,7 @@ MindSpeed LLM支持镜像安装和源码安装。
     cd ..
     ```
 
-6. 安装Ascend for TorchAO
+6. 安装TorchAO-Ascend
 
     ```shell
     pip3 install --no-deps https://ascend.devcloud.huaweicloud.com/pypi/nightly/torchao-ascend/torchao_ascend-0.18.0.dev20261129160855-py3-none-any.whl
@@ -222,8 +222,8 @@ MindSpeed LLM支持镜像安装和源码安装。
 
     > [!NOTE] 说明
     >
-    > - 上述命令固定为已验证的日包版本；如需升级，可在[nightly索引](https://ascend.devcloud.huaweicloud.com/pypi/nightly/torchao-ascend/)查询最新版本号替换，升级后需自行验证与基础环境torch/torch_npu版本的兼容性。
-    > - `--no-deps`适用于上述已验证版本：该日包声明的`torch>=2.11.0`仅是包元数据约束，实际依赖的torch/torch_npu接口在torch 2.10均已提供，`--no-deps`避免pip按元数据强升torch、破坏基础环境版本锁定。
+    > - 上述命令固定为已验证的日包版本；如需升级，可在[nightly索引](https://ascend.devcloud.huaweicloud.com/pypi/nightly/torchao-ascend/)查询最新版本号替换，升级后需自行验证与基础环境PyTorch/TorchNPU版本的兼容性。
+    > - `--no-deps`适用于上述已验证版本：该日包声明的`torch>=2.11.0`仅是包元数据约束，实际依赖的PyTorch/TorchNPU接口在PyTorch 2.10.0均已提供，`--no-deps`避免pip按元数据强升PyTorch、破坏基础环境版本锁定。
 
 7. 安装FSDPTurbo加速库
 
@@ -304,7 +304,7 @@ MindSpeed LLM支持通过Git Submodule统一管理三方依赖仓库，便于版
    # 安装MindSpeed依赖
    pip3 install -r 3rdparty/MindSpeed/requirements.txt
 
-   # 安装torchao-ascend
+   # 安装TorchAO-Ascend
    pip3 install --no-deps https://ascend.devcloud.huaweicloud.com/pypi/nightly/torchao-ascend/torchao_ascend-0.18.0.dev20261129160855-py3-none-any.whl
 
    # 将依赖仓库源码软链接到MindSpeed LLM根目录

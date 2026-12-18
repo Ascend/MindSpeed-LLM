@@ -2,7 +2,7 @@
 
 ## 关键特性
 
-MindSpeed LLM新增DeepSeekV3 或 DeepSeekV3.1 的低精度训练性能优化，提升低精度训练相关能力。
+MindSpeed LLM新增对DeepSeek-V3及DeepSeek-V3.1低精度训练的性能优化支持，提升低精度训练相关能力。
 
 ## 版本配套说明
 
@@ -229,7 +229,7 @@ MindSpeed LLM新增DeepSeekV3 或 DeepSeekV3.1 的低精度训练性能优化，
 
 |文档名称|内容简介|更新说明|
 |--|--|--|
-|《[MindSpeed LLM软件安装](./pytorch/training/install_guide.md)》|指导用户如何在NPU上完成MindSpeed LLM的安装，内容涵盖硬件与操作系统兼容性说明、驱动固件及CANN基础软件安装，以及基于PyTorch框架的完整安装流程，帮助用户快速搭建大语言模型分布式训练环境。|安装操作适配版本配套分支，新增安装Ascend for TorchAO插件。|
+|《[MindSpeed LLM软件安装](./pytorch/training/install_guide.md)》|指导用户如何在NPU上完成MindSpeed LLM的安装，内容涵盖硬件与操作系统兼容性说明、驱动固件及CANN基础软件安装，以及基于PyTorch框架的完整安装流程，帮助用户快速搭建大语言模型分布式训练环境。|安装操作适配版本配套分支，新增安装TorchAO-Ascend插件。|
 |《[MindSpeed LLM快速入门（基于Megatron训练后端）](./pytorch/training/quick_start.md)》|以Qwen3-8B为例，指导初次接触MindSpeed LLM的开发者完成NPU上基于Megatron训练后端的预训练和微调任务，帮助用户快速上手大模型分布式训练。|无|
 |《[MindSpeed LLM快速入门（基于FSDP2训练后端）](./pytorch/training/fsdp2_quick_start.md)》|以Qwen3-8B为例，指导初次接触MindSpeed LLM的开发者完成NPU上基于FSDP2训练后端的预训练和微调任务，帮助用户快速上手大模型分布式训练。|无|
 
@@ -237,9 +237,9 @@ MindSpeed LLM新增DeepSeekV3 或 DeepSeekV3.1 的低精度训练性能优化，
 
 |防病毒软件名称|防病毒软件版本|病毒库版本|扫描时间|扫描结果|
 |---|---|---|---|---|
-|QiAnXin|8.0.5.5260|2026-09-27 08:00:00.0|2026-09-28|无病毒，无恶意|
-|Kaspersky|12.0.0.6672|2026-09-28 10:09:00|2026-09-28|无病毒，无恶意|
-|Bitdefender|7.5.1.200224|7.101487|2026-09-28|无病毒，无恶意|
+|QiAnXin|8.0.5.5260|2026-12-17 08:00:00.0|2026-12-18|无病毒，无恶意|
+|Kaspersky|12.0.0.6672|2026-12-18 10:05:00|2026-12-18|无病毒，无恶意|
+|Bitdefender|7.5.1.200224|7.101721|2026-12-18|无病毒，无恶意|
 
 ## 漏洞修补列表
 
