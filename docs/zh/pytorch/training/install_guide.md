@@ -208,7 +208,7 @@ MindSpeed LLM支持镜像安装和源码安装。
     ```shell
     git clone https://gitcode.com/ascend/MindSpeed.git
     cd MindSpeed
-    git checkout master  # 切换至MindSpeed Core的master分支
+    git checkout 26.3.0_core_r0.12.1  # 切换至MindSpeed Core的26.3.0_core_r0.12.1分支
     pip3 install -r requirements.txt
     pip3 install -e .
     cd ..
@@ -217,18 +217,20 @@ MindSpeed LLM支持镜像安装和源码安装。
 6. 安装Ascend for TorchAO
 
     ```shell
-    git clone https://gitcode.com/Ascend/torchao-ascend.git
-    cd torchao-ascend
-    git checkout TorchAO-Ascend-CI-1120
-    pip3 install -e . --no-build-isolation --no-deps
-    cd ..
+    pip3 install --no-deps https://ascend.devcloud.huaweicloud.com/pypi/nightly/torchao-ascend/torchao_ascend-0.18.0.dev20261129160855-py3-none-any.whl
     ```
+
+    > [!NOTE] 说明
+    >
+    > - 上述命令固定为已验证的日包版本；如需升级，可在[nightly索引](https://ascend.devcloud.huaweicloud.com/pypi/nightly/torchao-ascend/)查询最新版本号替换，升级后需自行验证与基础环境torch/torch_npu版本的兼容性。
+    > - `--no-deps`适用于上述已验证版本：该日包声明的`torch>=2.11.0`仅是包元数据约束，实际依赖的torch/torch_npu接口在torch 2.10均已提供，`--no-deps`避免pip按元数据强升torch、破坏基础环境版本锁定。
 
 7. 安装FSDPTurbo加速库
 
     ```shell
     git clone https://gitcode.com/Ascend/FSDPTurbo.git
     cd FSDPTurbo
+    git checkout 26.3.0
     pip3 install -e . --no-build-isolation --no-deps
     cd ..
     ```
@@ -242,7 +244,7 @@ MindSpeed LLM支持镜像安装和源码安装。
     git checkout core_v0.12.1
     cp -r megatron ../MindSpeed-LLM/
     cd ../MindSpeed-LLM
-    git checkout master
+    git checkout 26.3.0
     mkdir logs
 
     pip3 install -r requirements.txt  # 安装其余依赖库
@@ -257,9 +259,9 @@ MindSpeed LLM支持镜像安装和源码安装。
 
 MindSpeed LLM支持通过Git Submodule统一管理三方依赖仓库，便于版本追踪与协同开发。子模块统一放置在`3rdparty/`目录下，其中：
 
-- **MindSpeed**：默认拉取远端master分支最新代码。
-- **torchao-ascend**：固定在tag `TorchAO-Ascend-CI-1120`。
-- **FSDPTurbo**：默认拉取远端main分支最新代码。
+- **MindSpeed**：默认拉取远端26.3.0_core_r0.12.1分支最新代码。
+- **torchao-ascend**：固定到日包 `torchao_ascend-0.18.0.dev20261129160855`。
+- **FSDPTurbo**：默认拉取远端26.3.0分支最新代码。
 - **Megatron-LM**：固定在tag `core_v0.12.1`。
 
 1. 准备基础环境
@@ -289,7 +291,6 @@ MindSpeed LLM支持通过Git Submodule统一管理三方依赖仓库，便于版
    MindSpeed-LLM/
    ├── 3rdparty/
    │   ├── MindSpeed/          # 加速库（对应方式二步骤5）
-   │   ├── torchao-ascend/     # Ascend for TorchAO（对应方式二步骤6）
    │   ├── FSDPTurbo/          # FSDP加速库（对应方式二步骤7）
    │   └── Megatron-LM/        # Megatron-LM核心代码（对应方式二步骤8）
    └── ...
@@ -304,7 +305,7 @@ MindSpeed LLM支持通过Git Submodule统一管理三方依赖仓库，便于版
    pip3 install -r 3rdparty/MindSpeed/requirements.txt
 
    # 安装torchao-ascend
-   pip3 install -e 3rdparty/torchao-ascend --no-build-isolation --no-deps
+   pip3 install --no-deps https://ascend.devcloud.huaweicloud.com/pypi/nightly/torchao-ascend/torchao_ascend-0.18.0.dev20261129160855-py3-none-any.whl
 
    # 将依赖仓库源码软链接到MindSpeed LLM根目录
    ln -s 3rdparty/MindSpeed/mindspeed mindspeed
