@@ -34,7 +34,6 @@ MindSpeed-LLM/
  │   └── fsdp2/                 # FSDP2-related implementations
  ├── pre-commit/                # Pre-commit hook configuration
  ├── tests/                     # Test case directory
- ├── convert_ckpt.py            # Weight conversion tool
  ├── convert_ckpt_v2.py         # Weight conversion tool v2
  ├── evaluation.py              # Model evaluation tool
  ├── inference.py               # Model inference tool
@@ -174,7 +173,6 @@ MindSpeed-LLM/
  ├── .gitignore                # Git ignore configuration
  ├── .pre-commit-config.yaml   # Pre-commit configuration
  ├── CONTRIBUTING.md            # Contribution guide
- ├── convert_ckpt.py           # Weight conversion tool
  ├── convert_ckpt_v2.py        # Weight conversion tool v2
  ├── evaluation.py             # Model evaluation tool
  ├── inference.py              # Model inference tool

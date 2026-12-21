@@ -34,7 +34,6 @@ MindSpeed-LLM/
  │   └── fsdp2/                 # FSDP2相关实现
  ├── pre-commit/                # pre-commit钩子配置
  ├── tests/                     # 测试用例目录
- ├── convert_ckpt.py            # 权重转换工具
  ├── convert_ckpt_v2.py         # 权重转换工具 v2
  ├── evaluation.py              # 模型评估工具
  ├── inference.py               # 模型推理工具
@@ -174,7 +173,6 @@ MindSpeed-LLM/
  ├── .gitignore                # Git忽略配置
  ├── .pre-commit-config.yaml   # pre-commit配置
  ├── CONTRIBUTING.md            # 贡献指南
- ├── convert_ckpt.py           # 权重转换工具
  ├── convert_ckpt_v2.py        # 权重转换工具 v2
  ├── evaluation.py             # 模型评估工具
  ├── inference.py              # 模型推理工具

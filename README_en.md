@@ -83,7 +83,6 @@ MindSpeed-LLM/
  ├── mindspeed_llm             # Core code
  ├── pre-commit                # Pre-commit hook configuration
  ├── tests                     # Test cases
- ├── convert_ckpt.py           # Weight conversion tool
  ├── convert_ckpt_v2.py        # Weight conversion tool v2
  ├── evaluation.py             # Model evaluation tool
  ├── inference.py              # Model inference tool
