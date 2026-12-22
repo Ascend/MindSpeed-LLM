@@ -49,7 +49,7 @@ Pipeline scheduling scheme: With U-shaped model partitioning, compared with conv
 Example: `PP = 3`, `mbn = 4`
 ![image](../../figures/ldt_sft/pipeline_chart.png 'pipeline_chart.png')
 
-In the preceding figure, figure 1  above shows the two logical pipeline stages generated in Step 1, and figure 2 shows the final pipeline scheme after Step 2 merges them. When Step 2 merges the two edge logical pipeline stages, a task conflict appears. During optimization, reorder the tasks in `FS-FE-BS-BE` execution order. The basis for this optimization is that this execution order can increase the tolerable edge-cloud communication latency. For example, the communication for the forward pass of sample 3 can be hidden by the forward computation time of sample 5. This increases the tolerable communication latency and therefore reduces the compute efficiency loss in scenarios with long edge-cloud communication distances.
+In the preceding figure, figure 1 shows the two logical pipeline stages generated in Step 1, and figure 2 shows the final pipeline scheme after Step 2 merges them. When Step 2 merges the two edge logical pipeline stages, a task conflict appears. During optimization, reorder the tasks in `FS-FE-BS-BE` execution order. The basis for this optimization is that this execution order can increase the tolerable edge-cloud communication latency. For example, the communication for the forward pass of sample 3 can be hidden by the forward computation time of sample 4. This increases the tolerable communication latency and therefore reduces the compute efficiency loss in scenarios with long edge-cloud communication distances.
 
 In summary, the edge pipeline scheduling rules are as follows. The cloud uses conventional PP scheduling for the middle layers.
 
@@ -79,18 +79,18 @@ Example: `PP = 2`, `TP = 4/TP = 8`, asymmetric TP.
 
 ![image](../../figures/ldt_sft/ldt_vtp.png 'ldt_vtp.png')
 
-Effect: Before P2P communication, the existing Megatron logic completes All-Reduce (AR) communication within the TP group in advance. Therefore, communicating through a single device can still pass the complete data to the next PP stage. The P2P communication mode above ensures the correctness of cross-pipeline-stage communication under asymmetric TP.
+Effect: Before P2P communication, the existing Megatron logic completes All-Reduce (AR) communication within the TP group in advance. Therefore, communicating through a single device can still pass the complete data to the next PP stage. The preceding P2P communication mode ensures the correctness of cross-pipeline-stage communication under asymmetric TP.
 
 ### Asymmetric DP
 
 Feature description: This feature supports the edge DP size being smaller than the cloud DP size when the edge does not have enough nodes.
 Implementation logic for asymmetric DP: In symmetric DP scenarios, devices in different DP domains process data from their respective DP domains through device multiplexing. Unlike symmetric DP, in asymmetric DP scenarios, the edge processes data from multiple DP domains through time-division multiplexing and communicates with the cloud separately for each domain.
 
-Example: PP=3, TP=8, DP=2, symmetric DP.
+Example: `PP = 3`, `TP = 8`, `DP = 2`, symmetric DP
 
 ![image](../../figures/ldt_sft/ldt_dp.png 'ldt_dp.png')
 
-Example: PP=3, TP=8, DP=1/DP=2, asymmetric DP.
+Example: `PP = 3`, `TP = 8`, `DP = 1`/`DP = 2`, asymmetric DP
 
 ![image](../../figures/ldt_sft/ldt_vdp.png 'ldt_vdp.png')
 
@@ -104,7 +104,7 @@ Effect: The edge processes data from multiple DP domains through time-division m
 
 ## How to Use
 
-For detailed instructions, see [Usage Guide](../../training/finetune/mcore/layerwise_disaggregated_training.md).
+For detailed instructions, see the [Usage Guide](../../training/finetune/mcore/layerwise_disaggregated_training.md).
 
 | Key Parameter | Description |
 |---------------------------------------|-----------------------------------------------------------------|
@@ -130,4 +130,4 @@ For detailed instructions, see [Usage Guide](../../training/finetune/mcore/layer
 - Conventional virtual pipeline parallelism (VPP) is not supported. You must set `--num-virtual-stages-per-pipeline-rank` to `2` to enable joint deployment of the first and last layers.
 - In asymmetric TP scenarios, only `DP = 1` is supported.
 - In asymmetric DP scenarios, only edge `DP = 1` is supported.
-- In scenarios where both asymmetric TP and asymmetric DP are enabled, TP must be an even number, and the edge TP must be divisible by the cloud TP.
+- In scenarios where both asymmetric TP and asymmetric DP are enabled, TP must be an even number, and the cloud TP must be divisible by the edge TP.

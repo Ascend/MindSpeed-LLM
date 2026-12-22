@@ -6,7 +6,6 @@ This feature is supported only in environments that use `CANN 8.0.RC2`, `Ascend 
 
 If you try to use this configuration in an unsupported version, the system may behave abnormally, including runtime errors.
 
-MindSpeed LLM disables MC2 by default. To enable MC2, comment out `args.use_ascend_mc2 = False` in the `validate_args_decorator` function in `mindspeed_llm/training/arguments.py`.
 **Note: Enabling MC2 may affect accuracy for some models.**
 
 ## Issue Analysis
@@ -15,7 +14,7 @@ In LLM training scenarios that enable tensor parallelism (TP) and sequence paral
 
 ## Solution
 
-Ascend developed the MC2 solution for Matmul computations and communication operations that have strong dependencies.
+Ascend developed the MC2 solution in-house for Matmul computations and communication operations that have strong dependencies.
 
 MC2 uses operator fusion to combine Matmul computation and collective communication operations. It splits large computation and communication tasks into smaller computation subtasks and communication subtasks. It then uses a pipeline so that communication subtasks and computation subtasks can overlap, which reduces waiting and idle time and improves utilization.
 
@@ -23,9 +22,9 @@ MC2 uses operator fusion to combine Matmul computation and collective communicat
 
 On the Python script side, MC2 fuses the original sequential Matmul and All-Gather/Reduce-Scatter operations through the MC2 operator interface.
 
-For details, see the [code implementation](https://gitcode.com/ascend/MindSpeed/blob/core_r0.8.0/mindspeed/core/tensor_parallel/ascend_turbo/mc2_linears_seq_parallel.py).
+For details, see the [code implementation](https://gitcode.com/Ascend/MindSpeed/blob/26.2.0_core_r0.12.1/mindspeed/core/tensor_parallel/ascend_turbo/mc2_linears_seq_parallel.py).
 
-For the MC2 operator interface, see the [`torch_npu.npu_mm_all_reduce_base` interface documentation](https://www.hiascend.com/document/detail/zh/Pytorch/60RC1/apiref/apilist/ptaoplist_000449.html).
+For the MC2 operator interface, see the [`torch_npu.npu_mm_all_reduce_base` interface documentation](https://gitcode.com/Ascend/op-plugin/blob/master/docs/zh/custom_APIs/torch_npu/torch_npu-npu_mm_all_reduce_base.md).
 
 ## Use Cases
 

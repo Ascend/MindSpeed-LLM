@@ -26,7 +26,7 @@
 
   Q: Why does training startup report "dataset xxx not exists" or "AssertionError: alpaca_text_document not exists"?
 
-  A: Complete the data preprocessing workflow first and confirm that `DATA_PATH` or `--data-path` in the training script is correctly configured. For pretraining scenarios, ensure that the `.bin`/`.idx` files are successfully generated.
+  A: Complete the data preprocessing process first and confirm that `DATA_PATH` or `--data-path` in the training script is correctly configured. For pretraining scenarios, ensure that the `.bin`/`.idx` files are successfully generated.
 
 - **Question 5**
 

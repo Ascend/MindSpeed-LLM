@@ -71,7 +71,7 @@ Display names may differ slightly across CANN, TorchNPU, and MindStudio Insight 
 
 ## Collecting Performance Data
 
-For detailed parameters, see [Profiling Data Collection](../tools/profiling.md). For the collection methods and applicable scenarios of the official tool, refer to the ["Using Performance Tools"](https://www.hiascend.com/document/detail/en/mindstudio/2610/practicalcases/GeneralPerformanceIssue/MindStudio/26.1.0/en/cases/general_performance_issue_troubleshooting_guide/performance_tool_usage.md) section in the *General Performance Issue Troubleshooting Guide*.
+For detailed parameters, see [Profiling Data Collection](../tools/profiling.md). For the collection methods and applicable scenarios of the official tool, refer to [msProf Quick Start](https://gitcode.com/Ascend/msprof/blob/26.3.0/docs/en/quick_start/msprof_quick_start.md).
 
 ### Selecting a Collection Method
 
@@ -129,7 +129,7 @@ torchrun ${DISTRIBUTED_ARGS} train_fsdp2.py ${CONFIG_YAML} \
   --training.profile_save_path ./profile_fsdp2_deep
 ```
 
-These switches increase collection overhead and result size. You can import the collection results into [MindStudio Insight](https://www.hiascend.com/document/detail/en/mindstudio/2610/GUI_baseddevelopmenttool/MindStudioInsight/docs/en/user_guide/overview.md) to view Timeline, Operator, Communication, and Memory.
+These switches increase collection overhead and result size. You can import the collection results into [MindStudio Insight](https://gitcode.com/Ascend/msinsight/blob/26.3.0/docs/en/user_guide/overview.md) to view Timeline, Operator, Communication, and Memory.
 
 ### Performance Data File Structure
 
@@ -178,7 +178,7 @@ PyTorch training data supports importing performance data directories that end w
 
 The Timeline lays out the runtime status of the host and device during training on a time axis, visually presenting the API time on the host side and the Task time on the device side.
 
-**Figure 1**  Common lanes and views of the timeline
+**Figure 1** Common lanes and views of the timeline
 
 <img alt="Common lanes and views of the timeline" src="../figures/performance_tuning/timeline_overview.png" width="80%"/>
 
@@ -194,7 +194,7 @@ The Timeline lays out the runtime status of the host and device during training 
 | 6 | Overlap Analysis | Vertically projects the computation and communication tasks of Ascend Hardware to obtain a breakdown of computation, communication, and idle time. |
 | 7 | Stats System View | Summary statistics at the single-device level. Use the device number drop-down list on the left to switch between devices. |
 
-The preceding table lists the Timeline lanes most commonly used during analysis. You can expand each lane to view details. For a complete introduction to the interface, see [MindStudio Insight Timeline](https://gitcode.com/Ascend/msinsight/blob/master/docs/en/user_guide/system_tuning/timeline.md).
+The preceding table lists the Timeline lanes most commonly used during analysis. You can expand each lane to view details. For a complete introduction to the interface, see [MindStudio Insight Timeline](https://gitcode.com/Ascend/msinsight/blob/26.3.0/docs/en/user_guide/system_tuning/timeline.md).
 
 **Figure 2**  Detailed information after expanding a lane
 
@@ -298,14 +298,14 @@ Handle only one main bottleneck at a time, and re-measure with the same criteria
 
 ### Operator Computation Bottlenecks
 
-1. Locate hotspot operators: In the Operator tab of [MindStudio Insight](https://gitcode.com/Ascend/msinsight/blob/master/docs/en/user_guide/overview.md), sort by total time. Combine the call count, average time per call, shape, and dtype to identify operators with high total time or excessively frequent calls, and analyze whether you can further optimize the computation logic.
+1. Locate hotspot operators: In the Operator tab of [MindStudio Insight](https://gitcode.com/Ascend/msinsight/blob/26.3.0/docs/en/user_guide/overview.md), sort by total time. Combine the call count, average time per call, shape, and dtype to identify operators with high total time or excessively frequent calls, and analyze whether you can further optimize the computation logic.
 2. Evaluate fusion opportunities: For hotspot operators whose model code has already been adapted, evaluate Flash Attention, Fused RMSNorm, Fused RoPE, MoE GroupedMatMul, the fused dispatcher, and model-specific fusion operators first. After enabling them, compare the end-to-end step time, kernel count, peak memory, and accuracy results to confirm the actual benefit.
 
 **Common computation optimization cases**
 
 For the latest details, see [Operator Performance Issue Optimization Solutions](https://www.hiascend.com/document/detail/en/mindstudio/2610/practicalcases/GeneralPerformanceIssue/MindStudio/26.1.0/en/cases/general_performance_issue_troubleshooting_guide/solution_to_top2.md).
 
-**Table 1**  Common optimization cases
+**Table 1** Common optimization cases
 
 | Problem Type | Model Problem | Code Optimization Suggestion |
 | --- | --- | --- |
@@ -373,7 +373,7 @@ export TASK_QUEUE_ENABLE=2
 
 - Setting `ASCEND_LAUNCH_BLOCKING=1` forcibly disables the task queue, making the `TASK_QUEUE_ENABLE` configuration ineffective.
 - `TASK_QUEUE_ENABLE=2` increases memory access concurrency and may increase the NPU peak memory at runtime.
-- For detailed configuration, see [`TASK_QUEUE_ENABLE`](https://www.hiascend.com/document/detail/en/Pytorch/2610/apiref/ENV/docs/en/environment_variable_reference/TASK_QUEUE_ENABLE.md).
+- For detailed configuration, see [`TASK_QUEUE_ENABLE`](https://gitcode.com/Ascend/pytorch/blob/v2.15.0-26.3.0/docs/en/api/environment_variable/op_execution/TASK_QUEUE_ENABLE.md).
 
 **CPU core binding optimization**
 
@@ -387,7 +387,7 @@ export CPU_AFFINITY_CONF=<mode>,npu<value1>:<value2>-<value3>
 - `mode=1`: coarse-grained core binding, which binds all threads associated with one NPU to the specified CPU core range.
 - `mode=2`: fine-grained core binding, which binds the main threads associated with one NPU to independent CPU cores.
 - `npu<value1>:<value2>-<value3>`: sets the CPU core range for the specified NPU. It takes effect only when `mode` is not 0.
-- For detailed configuration, see [`CPU_AFFINITY_CONF`](https://www.hiascend.com/document/detail/en/Pytorch/2610/apiref/ENV/docs/en/environment_variable_reference/CPU_AFFINITY_CONF.md).
+- For detailed configuration, see [`CPU_AFFINITY_CONF`](https://gitcode.com/Ascend/pytorch/blob/v2.15.0-26.3.0/docs/en/api/environment_variable/performance_tuning/CPU_AFFINITY_CONF.md).
 
 **Configuration examples**
 
@@ -446,7 +446,7 @@ Except for the task queue and CPU core binding, all other features require the c
 | Feature | Applicable Model/Service | Primary Benefit | How to Enable | Constraints and Risks |
 | --- | --- | --- | --- | --- |
 | ChunkLoss | Causal LM pretraining, where [`batch`, `seq`, `vocab`] logits cause memory spikes. Especially effective for large vocabularies or long sequences | Computes the LM Head and loss in chunks to lower the logits peak. | `--optimization.chunk_loss_size 1024` | The current training entry uses it only with `stage=pt`. The model forward/LM Head must support `loss_ctx`. |
-| CP-Ulysses | Long sequences where the number of heads is divisible by CP, and Attention activations or computation are excessive | Splits the sequence and rearranges Heads with all-to-all. | `--parallel.cp_size N --parallel.cp_type ulysses` | `num_attention_heads % N == 0`. For short sequences, communication may outweigh the benefit. |
+| CP-Ulysses | Long sequences where the number of heads is divisible by CP, and Attention activations or computation are excessive | Splits the sequence and rearranges heads with all-to-all. | `--parallel.cp_size N --parallel.cp_type ulysses` | `num_attention_heads % N == 0`. For short sequences, communication overhead may outweigh the benefit. |
 | CP-Ring | Extremely long sequences where you expect Attention computation to cover point-to-point communication | Splits the sequence and pipelines the KV exchange. | `--parallel.cp_size N --parallel.cp_type ring` | The current fixed-length splitting usually requires the sequence to be divisible by `2 * N`. You are advised to enable it only when the local sequence on each rank is long enough. |
 | EP | MoE expert parameters or expert computation is too large. | Splits parameters and computation along the expert dimension. | `--parallel.ep_size N` | The total number of experts must be divisible by `N`. It introduces token dispatch/combine. |
 | FSDP within EP | Local expert parameters/optimizer states on a single rank remain too large after EP. | Further splits expert parameters, gradients, and states. | `--parallel.ep_fsdp_size N` | Adds expert parameter all-gather/reduce-scatter. The mesh divisibility of the world size must be satisfied. |

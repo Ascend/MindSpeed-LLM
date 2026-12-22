@@ -52,7 +52,7 @@ This section explains how to use single-sample data to perform instruction fine-
         ```
 
     - Dataset preparation.
-        For dataset preparation, see the related content in [Alpaca-Style Datasets](../../../tools/data_process_sft_alpaca_style.md) and [ShareGPT Datasets](../../../tools/data_process_sft_sharegpt_style.md). At present, `.parquet`, `.csv`, `.json`, `.jsonl`, `.txt`, and `.arrow` data files are supported.
+        For dataset preparation, see [Alpaca-Style Datasets](../../../tools/data_process_sft_alpaca_style.md) and [ShareGPT Datasets](../../../tools/data_process_sft_sharegpt_style.md). At present, `.parquet`, `.csv`, `.json`, `.jsonl`, `.txt`, and `.arrow` data files are supported.
 
 3. Model weight conversion.
 

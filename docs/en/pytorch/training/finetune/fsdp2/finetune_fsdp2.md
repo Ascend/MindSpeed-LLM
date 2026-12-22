@@ -6,7 +6,7 @@ Supervised Fine-Tuning (SFT) continues training a pretrained model with high-qua
 
 > [!NOTE] Note
 >
-> If this is your first time using the FSDP2 backend, we recommend that you first complete an end-to-end walkthrough following the [MindSpeed LLM Quick Start (FSDP2 Training Backend)](../../fsdp2_quick_start.md) (Qwen3-8B pretraining and fine-tuning). This document focuses on model, dataset, YAML configuration, and parameter descriptions for full-parameter fine-tuning. It is suitable for scenarios where you change models or use custom datasets.
+> If this is your first time using the FSDP2 backend, you are advised to first complete an end-to-end walkthrough following the [MindSpeed LLM Quick Start (FSDP2 Training Backend)](../../fsdp2_quick_start.md) (Qwen3-8B pretraining and fine-tuning). This document focuses on model, dataset, YAML configuration, and parameters for full-parameter fine-tuning. It is suitable for scenarios where you change models or use custom datasets.
 
 This document describes how to perform full-parameter fine-tuning based on a HuggingFace-format pretrained model using the FSDP2 backend of MindSpeed LLM. The example uses the Qwen3-8B model and a single `Atlas 900 A2 PoD` (1x8 cluster). The main workflow is as follows:
 
@@ -249,7 +249,7 @@ The multi-node configuration example is as follows:
 
 ```bash
 NPUS_PER_NODE=8                              # Number of NPUs used on each node
-MASTER_ADDR="master node IP"                 # All nodes are configured with the master node IP. localhost is not allowed
+MASTER_ADDR="master node IP address"         # All nodes are configured with the master node IP address. localhost is not allowed
 MASTER_PORT=6499                             # All nodes use the same master node communication port
 NNODES=2                                     # Total number of nodes participating in training
 NODE_RANK="current node index"               # Value range: 0 to NNODES-1. It cannot be duplicated across nodes
@@ -303,5 +303,5 @@ When the terminal continuously outputs information such as the iteration number,
 
 - This guide applies to full-parameter SFT with the FSDP2 backend. It does not cover other post-training methods such as LoRA, PPO, and reward model training.
 - `model_name_or_path`, the dataset, and the output directory should be valid paths accessible in the training environment.
-- `template` should match the target model. Otherwise, the training input format may be inconsistent with the model's expectations.
+- `template` should match the target model. Otherwise, the training input format may be inconsistent with the expectations of the model.
 - The model scale, sequence length, batch size, and parallel scale need to be adjusted based on the number of devices and memory capacity.

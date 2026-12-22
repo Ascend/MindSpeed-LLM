@@ -6,6 +6,7 @@ Although LLMs have strong language capabilities after pretraining, they often la
 Instruction fine-tuning first collects datasets from multiple tasks and converts each task into instruction-form inputs. This helps LLMs improve generalization across diverse tasks. Specifically, it uses paired instruction and response samples in supervised learning. Therefore, the model learns to perform specific tasks. The basic principle of instruction fine-tuning is as follows.
 
 ![General pipeline of instruction tuning](../../../figures/instruction_finetune/General_pipeline_of_instruction_tuning.png)
+
 *Source: [Instruction Tuning for Large Language Models: A Survey.](https://arxiv.org/pdf/2308.10792v5)*
 
 Based on the data format used for instruction fine-tuning, there are three common use cases.

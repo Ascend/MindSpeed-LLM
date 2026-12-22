@@ -10,7 +10,7 @@ MindSpeed LLM supports profiling data collection on Ascend chips to help analyze
 
 Here are two groups of parameter snippets to append to the training command, showing common usage scenarios:
 
-- For a quick initial performance analysis, you can collect only CPU information from device 0 to inspect the ratio of communication time to computation time, the proportion of each operator, and operator scheduling information. The recommended configuration is as follows:
+- For an initial performance analysis, you can collect only CPU information from device 0 to inspect the ratio of communication time to computation time, the proportion of each operator, and operator scheduling information. The recommended configuration is as follows:
 
     ```text
     --profile                            # Enable profiling data collection
@@ -29,7 +29,7 @@ Here are two groups of parameter snippets to append to the training command, sho
     --profile-step-start  5                         # Start collecting from step 5
     --profile-step-end 6                            # End at step 6, excluding step 6
     --profile-ranks 0                               # Collect data from device 0
-    --profile-level level1                          # Collect application-layer data, lower-level NPU data, NPU operator latency and communication operator latency, AscendCL data at the CANN layer, NPU AI Core performance metrics, and latency information for small communication operators
+    --profile-level level1                          # Collect application-layer data, lower-level NPU data, NPU compute operator latency and communication operator latency, AscendCL data at the CANN layer, NPU AI Core performance metrics, and latency information for small communication operators
     --profile-with-cpu                              # Collect CPU data for communication and scheduling analysis
     --profile-with-stack                            # Collect instruction execution stack information
     --profile-with-memory                           # Collect operator memory information
@@ -56,7 +56,7 @@ Here are two groups of parameter snippets to append to the training command, sho
 
 ## FSDP2 Backend Profiling
 
-This tool is built on `torch_npu.profiler` and integrated into the MindSpeed FSDP2 training workflow. By configuring YAML or CLI parameters, you can automatically collect performance data at specified training steps and on specified ranks, and generate profiling files.
+This tool is built on `torch_npu.profiler` and integrated into the MindSpeed FSDP2 training process. By configuring YAML or CLI parameters, you can automatically collect performance data at specified training steps and on specified ranks, and generate profiling files.
 
 ### Recommended Usage
 
@@ -139,7 +139,7 @@ The directory structure of this file is as follows:
 
 ## Visual Performance Analysis
 
-Using the MindStudio Insight tool as an example, refer to the [MindStudio Insight installation guide](https://gitcode.com/Ascend/msinsight/blob/master/docs/en/install_guide/mindstudio_insight_install_overview.md) to deploy the tool, then import the generated profiling file into the tool for performance breakdown analysis.
+Using the MindStudio Insight tool as an example, refer to the [MindStudio Insight installation guide](https://gitcode.com/Ascend/msinsight/blob/26.3.0/docs/en/install_guide/mindstudio_insight_install_overview.md) to deploy the tool, then import the generated profiling file into the tool for performance breakdown analysis.
 
 The following briefly introduces the main interfaces of MindStudio Insight:
 
@@ -163,5 +163,5 @@ The following briefly introduces the main interfaces of MindStudio Insight:
 
 > [!NOTE] Note
 >
-> - If you want to learn more about how to use the tool, refer to the [MindStudio Insight system tuning](https://gitcode.com/Ascend/msinsight/blob/master/docs/en/user_guide/system_tuning/system_tuning_overview.md) section in the official MindStudio Insight documentation.
-> - If you need a more customized profiling collection method, refer to the ["Performance Data Collection and Automatic Parsing"](https://www.hiascend.com/document/detail/en/CANNCommunityEdition/920/devaids/Profiling/atlasprofiling_16_0033.html) section in the *CANN Performance Tuning Tool User Guide* to customize data collection and analysis by modifying the collection code.
+> - If you want to learn more about how to use the tool, refer to [MindStudio Insight system tuning](https://gitcode.com/Ascend/msinsight/blob/26.3.0/docs/en/user_guide/system_tuning/system_tuning_overview.md) in the official MindStudio Insight documentation.
+> - If you need a more customized profiling collection method, refer to [Performance Data Collection and Automatic Parsing](https://gitcode.com/cann/oam-tools/blob/9.3.0/docs/en/user_guide/profiling/preparation/before_you_start.md) in the CANN Performance Tuning Tool User Guide to customize data collection and breakdown analysis by modifying the collection code.

@@ -18,7 +18,7 @@ For the state transfer portion with temporal dependencies, perform AllGather on 
 
 1. CP is orthogonal to TP and SP. You can enable CP on top of TP to reduce memory usage further.
 2. TP has an `n_groups` divisibility restriction, but CP does not.
-3. In memory-constrained scenarios, CP saves more memory than recomputation.
+3. In memory-constrained scenarios, enabling CP delivers better performance than enabling recomputation as an approach to reduce memory usage.
 
 ## How to Use
 

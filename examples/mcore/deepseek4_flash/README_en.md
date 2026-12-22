@@ -70,7 +70,7 @@ On April 24, 2026, the DeepSeek-V4 series models DeepSeek-V4-Flash and DeepSeek-
 
 ## Installation Guide
 
-Refer to [MindSpeed LLM software installation](../../../docs/en/pytorch/training/install_guide.md) to configure the environment and pull the repository code.
+Refer to [MindSpeed LLM Installation](../../../docs/en/pytorch/training/install_guide.md) to configure the environment and pull the repository code.
 
 ## Weight Conversion
 

@@ -53,13 +53,13 @@ Installation from source (unified installation using submodules): This optional 
 > [!NOTE] Note
 >
 > - Before using the image, confirm the machine model. The latest image supports the AArch64 and X86_64 architectures. Run `uname -a` to verify that your environment meets the requirements.
-> - The image is pre-installed with CANN 9.2.0, TorchNPU 26.2.0 and Triton-Ascend 3.6.0. You can use it as needed.
+> - The image is pre-installed with the matching CANN 9.3.0, TorchNPU 26.3.0, and Triton-Ascend 3.6.0 software. You can use them as needed.
 > - If your environment is incompatible with the provided image, choose [Method 2: Installation from Source](#method-2-installation-from-source).
-> - The master branch will be updated with new images. For custom image building, see [Image Overview](../../../../docker/OVERVIEW.md).
+> - For custom image building, see [Image Overview](../../../../docker/OVERVIEW.md).
 
 1. Obtain the image.
 
-   The latest images correspond to the [MindSpeed LLM 26.2.0 branch](https://gitcode.com/Ascend/MindSpeed-LLM/tree/26.2.0). Click [Obtain the image](https://www.hiascend.com/developer/ascendhub/detail/e26da9266559438b93354792f25b2f4a) as needed.
+   The latest images correspond to the [MindSpeed LLM 26.3.0 branch](https://gitcode.com/Ascend/MindSpeed-LLM/tree/26.3.0). Click [Obtain the image](https://www.hiascend.com/developer/ascendhub/detail/e26da9266559438b93354792f25b2f4a) as needed.
 
    <!-- npu="950" id1 -->
    - <term>Ascend 950PR&950DT products</term>: `v26.2.0-cann9.2.0-torch_npu2.10.0.post7-950-openeuler24.03-py3.12`
@@ -130,7 +130,7 @@ Installation from source (unified installation using submodules): This optional 
    |--privileged|Removes the default permission restrictions of the container and grants the container almost host-level permissions, ensuring that Ascend driver invocation, `npu-smi`, and other tools can interact with hardware devices properly.|
    |--shm-size|Specifies the size of the shared memory (`/dev/shm`) of the container. You can set it as needed. `512g` is an example value.<br>This value must not exceed the remaining physical memory on the host. Run `free -h` to check.|
    |--device|Maps host devices to the container. Each `--device` parameter shares a host device (for example, a hardware acceleration device or other hardware) with the container for direct access.<ul><li>`/dev/davinci_manager`: Davinci-related management device.</li><li>`/dev/hisi_hdc`: HDC-related management device.</li><li>`/dev/devmm_svm`: Memory management-related device.</li><li>`/dev/davinci*X*`: NPU device, where *X* is the ID, for example, davinci0.</li></ul>Run `ll /dev/ \| grep davinci` to query the device count and names, and bind devices as needed by modifying `--device=****` in the command.|
-   |-v|Maps a physical machine folder to the corresponding directory in the container. Modify the following parameters based on the actual paths.<ul><li>`/usr/local/Ascend/driver`: Contains hardware driver files. The driver is installed on the host and must be mapped to the container for use inside the container.</li><li>`/usr/local/Ascend/firmware`: Contains hardware firmware files. The firmware is installed on the host and must be mapped to the container for use inside the container.</li><li>`/usr/local/bin/npu-smi`: Contains the `npu-smi` and other NPU status query commands. Modify based on the actual path.</li><li>`/usr/local/dcmi`: Mount point for the DCMI tool.</li><li>`/usr/local/Ascend/driver/version.info`: Contains the driver version information file.</li><li>`/etc/ascend_install.info`: Contains the installation version information file.</li><li>`/data`: Mount path for datasets, pointing to the dataset directory for the container to access datasets.</li><li>`/weights`: Mount path for weights, pointing to the weight directory for the container to access weights.</li></ul>|
+   |-v|Maps a host folder to the corresponding directory in the container. Modify the following parameters based on the actual paths.<ul><li>`/usr/local/Ascend/driver`: Contains hardware driver files. The driver is installed on the host and must be mapped to the container for use inside the container.</li><li>`/usr/local/Ascend/firmware`: Contains hardware firmware files. The firmware is installed on the host and must be mapped to the container for use inside the container.</li><li>`/usr/local/bin/npu-smi`: Contains the `npu-smi` and other NPU status query commands. Modify based on the actual path.</li><li>`/usr/local/dcmi`: Mount point for the DCMI tool.</li><li>`/usr/local/Ascend/driver/version.info`: Contains the driver version information file.</li><li>`/etc/ascend_install.info`: Contains the installation version information file.</li><li>`/data`: Mount path for datasets, pointing to the dataset directory for the container to access datasets.</li><li>`/weights`: Mount path for weights, pointing to the weight directory for the container to access weights.</li></ul>|
 
 3. Load the container and verify the environment.
 
@@ -186,7 +186,7 @@ Follow these steps to obtain the corresponding source code, install the required
 
    > [!NOTE] Note
    >
-   > - For more TorchNPU versions, click [Link](https://gitcode.com/ascend/pytorch/releases).
+   > - For more TorchNPU plugin versions, click [TorchNPU Plugin Release Page](https://gitcode.com/ascend/pytorch/releases).
    > - For TorchNPU documentation, see the [TorchNPU Getting Started Guide](https://www.hiascend.com/document/detail/zh/Pytorch/latest/index/index.html).
 
 4. Install Triton-Ascend.
@@ -208,22 +208,34 @@ Follow these steps to obtain the corresponding source code, install the required
    ```shell
    git clone https://gitcode.com/ascend/MindSpeed.git
    cd MindSpeed
-   git checkout master  # Switch to the master branch of MindSpeed Core
+   git checkout 26.3.0_core_r0.12.1  # Switch to the 26.3.0_core_r0.12.1 branch of MindSpeed Core
    pip3 install -r requirements.txt
    pip3 install -e .
    cd ..
    ```
 
-6. Install the FSDPTurbo acceleration library.
+6. Install TorchAO-Ascend.
+
+   ```shell
+   pip3 install --no-deps https://ascend.devcloud.huaweicloud.com/pypi/nightly/torchao-ascend/torchao_ascend-0.18.0.dev20261129160855-py3-none-any.whl
+   ```
+
+    > [!NOTE] Note
+    >
+    > - The preceding command is pinned to a verified nightly package version. To upgrade, find the latest version number in the [nightly index](https://ascend.devcloud.huaweicloud.com/pypi/nightly/torchao-ascend/) and replace it. After the upgrade, you must verify compatibility with the PyTorch/TorchNPU versions in the base environment.
+    > - `--no-deps` applies to the verified version mentioned earlier. The `torch>=2.11.0` declared by this nightly package is only a package metadata constraint. The PyTorch/TorchNPU interfaces it actually relies on are already provided in PyTorch 2.10.0, and `--no-deps` prevents pip from forcing a PyTorch upgrade based on the metadata and breaking the version lock of the base environment.
+
+7. Install the FSDPTurbo acceleration library.
 
    ```shell
    git clone https://gitcode.com/Ascend/FSDPTurbo.git
    cd FSDPTurbo
-   pip3 install -e .
+   git checkout 26.3.0
+   pip3 install -e . --no-build-isolation --no-deps
    cd ..
    ```
 
-7. Prepare the MindSpeed LLM and Megatron-LM source code.
+8. Prepare the MindSpeed LLM and Megatron-LM source code.
 
    ```shell
    git clone https://gitcode.com/ascend/MindSpeed-LLM.git
@@ -232,7 +244,7 @@ Follow these steps to obtain the corresponding source code, install the required
    git checkout core_v0.12.1
    cp -r megatron ../MindSpeed-LLM/
    cd ../MindSpeed-LLM
-   git checkout master
+   git checkout 26.3.0
    mkdir logs
 
    pip3 install -r requirements.txt  # Install the remaining dependency packages
@@ -247,8 +259,9 @@ Follow these steps to obtain the corresponding source code, install the required
 
 MindSpeed LLM supports unified management of third-party dependency repositories through Git submodules, which facilitates version tracing and collaborative development. The submodules are placed in the `3rdparty/` directory:
 
-- **MindSpeed**: Pulls the latest code from the remote master branch by default.
-- **FSDPTurbo**: Pulls the latest code from the remote main branch by default.
+- **MindSpeed**: Pulls the latest code from the remote 26.3.0_core_r0.12.1 branch by default.
+- **torchao-ascend**: Is pinned to the nightly package `torchao_ascend-0.18.0.dev20261129160855`.
+- **FSDPTurbo**: Pulls the latest code from the remote 26.3.0 branch by default.
 - **Megatron-LM**: Is pinned to the tag `core_v0.12.1`.
 
 1. Prepare the basic environment.
@@ -270,7 +283,7 @@ MindSpeed LLM supports unified management of third-party dependency repositories
    >
    > To update the submodules, perform the following operations:
    > - MindSpeed and FSDPTurbo track the latest remote versions by default. They are refreshed during initialization. To pull the latest commits later, run `git submodule update --init --remote 3rdparty/MindSpeed 3rdparty/FSDPTurbo`. (Commits in the `3rdparty` directory can be ignored.)
-   > - Megatron-LM is pinned to the corresponding version. Running `git submodule update --init` always checks out this version and does not update it automatically. To switch versions, see the following section [(Optional) Switch the submodule version](#checkout_submodules).
+   > - Ascend for TorchAO and Megatron-LM are pinned to the corresponding versions. Running `git submodule update --init` always checks out these versions and does not update them automatically. To switch versions, see the following section [(Optional) Switch the submodule version](#checkout_submodules).
 
    The source code structure is as follows:
 
@@ -278,8 +291,8 @@ MindSpeed LLM supports unified management of third-party dependency repositories
    MindSpeed-LLM/
    ├── 3rdparty/
    │   ├── MindSpeed/          # Acceleration library (corresponds to step 5 of Method 2)
-   │   ├── FSDPTurbo/          # FSDP acceleration library (corresponds to step 6 of Method 2)
-   │   └── Megatron-LM/        # Megatron-LM core code (corresponds to step 7 of Method 2)
+   │   ├── FSDPTurbo/          # FSDP acceleration library (corresponds to step 7 of Method 2)
+   │   └── Megatron-LM/        # Megatron-LM core code (corresponds to step 8 of Method 2)
    └── ...
    ```
 
@@ -290,6 +303,9 @@ MindSpeed LLM supports unified management of third-party dependency repositories
    ```shell
    # Install MindSpeed dependencies
    pip3 install -r 3rdparty/MindSpeed/requirements.txt
+
+   # Install TorchAO-Ascend
+   pip3 install --no-deps https://ascend.devcloud.huaweicloud.com/pypi/nightly/torchao-ascend/torchao_ascend-0.18.0.dev20261129160855-py3-none-any.whl
 
    # Create symbolic links to the dependency repository source code in the MindSpeed LLM root directory
    ln -s 3rdparty/MindSpeed/mindspeed mindspeed

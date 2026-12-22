@@ -156,5 +156,5 @@ bash examples/mcore/llama2/generate_llama2_7b_lora_ptd.sh
 
 ## 引用
 
-- [Going beyond classical LLM LoRA fine-tuning with Hebb learning: blazingly fast and accurate (European Conference on Artificial Intelligence (accepted), 2025)](https://ecai2025.org/accepted-papers/)
+- [Going Beyond LoRA Fine-Tuning with Hebb Learning: Blazingly Fast and Accurate](https://publications.hse.ru/en/chapters/1095445223)
 - [Implementation Challenges and Strategies for Hebbian Learning in Convolutional Neural Networks (Optical Memory and Neural Networks Journal, 2023)](https://dl.acm.org/doi/abs/10.3103/S1060992X23060048)

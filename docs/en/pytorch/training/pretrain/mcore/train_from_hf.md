@@ -8,7 +8,7 @@ This feature integrates data preprocessing, weight conversion, and training flow
 
 - **Weight conversion and training integration:** Supports loading, converting, and saving weights from Hugging Face. By automatically detecting the weight file format in the load directory, the system can automatically enable relevant conversion functions to achieve bidirectional automatic conversion from Hugging Face weights to the Megatron format and training integration. You do not need to execute a separate weight conversion step, achieving one-click startup from Hugging Face weights to training tasks.
 
-- **Automatic data preprocessing:** The data preprocessing feature automatically identifies and converts raw data files during model training. You do not need to convert the raw data manually. The system determines whether the input path points to a raw data format (such as `.jsonl`, `.parquet`, and so on) based on the input path, and automatically completes the data format conversion during training initialization.
+- **Automatic data preprocessing:** The data preprocessing feature automatically identifies and converts raw data files during model training. You do not need to convert the raw data manually. The system determines whether the input path points to a raw data format (such as `.jsonl`, `.parquet`, and so on) and automatically completes the data format conversion during training initialization.
 
 The following use cases apply to offline weight conversion and data preprocessing:
 
@@ -180,8 +180,8 @@ The currently supported forms are as follows:
 Using Qwen3-8B model fine-tuning as an example, to enable both data preprocessing and integrated weight-conversion training, add the following parameters to the [Qwen3-8B fine-tuning script](../../../../../../examples/mcore/qwen3/tune_qwen3_8b_4K_full_ptd.sh):
 
 ```bash
-DATA_PATH="/path_your_dataset/xxx.parquet"
-CKPT_LOAD_DIR="/path_to_huggingface_model/Qwen3-8B"
+DATA_PATH="/path_your_dataset/xxx.parquet"              # Raw dataset path, which supports raw formats such as parquet and jsonl
+CKPT_LOAD_DIR="/path_to_huggingface_model/Qwen3-8B"     # Hugging Face weight directory, which must contain configuration files such as config.json
 
 bash examples/mcore/qwen3/tune_qwen3_8b_4K_full_ptd.sh \
     --data-path "${DATA_PATH}" \

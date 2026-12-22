@@ -1,5 +1,7 @@
 # BBH Evaluation
 
+This document describes the BBH evaluation, which assesses the multi-step reasoning capabilities of LLMs on 23 challenging BIG-Bench tasks. It provides three evaluation modes: direct evaluation, fine-tuned template evaluation, and Chain-of-Thought (CoT) evaluation. It is intended for users who evaluate models with the MindSpeed LLM repository.
+
 ## Use Cases
 
 ### Problem Description
@@ -35,7 +37,7 @@ Set this to 32 to ensure that tasks requiring long outputs, such as [word_sortin
 
 #### Impact
 
-- This mode uses the [template file](../../../../../../mindspeed_llm/tasks/evaluation/eval_impl/fewshot_template/bbh_template.json) as the evaluation template, concatenates it with the question the model must answer, and then feeds the result directly to the model for evaluation.
+- This mode uses the [BBH evaluation template file](../../../../../../mindspeed_llm/tasks/evaluation/eval_impl/fewshot_template/bbh_template.json) as the evaluation template, concatenates it with the question the model must answer, and then feeds the result directly to the model for evaluation.
 
 - Note that the template used in this mode is not a CoT template style.
 

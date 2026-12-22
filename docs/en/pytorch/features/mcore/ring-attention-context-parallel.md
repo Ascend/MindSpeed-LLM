@@ -39,6 +39,6 @@ By splitting the input sequence across multiple compute devices in parallel, mem
 
 ## Notes
 
-1. When Context Parallel is enabled, you must also enable Flash Attention. Otherwise, this feature is not supported.
+1. When Context Parallel is enabled, you must also enable FlashAttention. Otherwise, this feature is not supported.
 2. When training GPT-like models, you are advised to set `attention-mask-type` to `causal`.
 3. With an 8K sequence length, computation time becomes shorter. Therefore, the send and receive time after CP partitioning may exceed the computation time, which degrades performance. Therefore, you are advised to configure `seq-length / context-parallel-size > 8K` for the best results. The specific formula is `S/(T*alpha) >= 1/(W*beta)`, where `S = seq-length / context-parallel-size`, `T` is the theoretical compute capability of the chip, `alpha` is computation efficiency, `W` is the theoretical communication bandwidth, and `beta` is bandwidth utilization.

@@ -1,5 +1,7 @@
 # Alpaca-Style Datasets
 
+This document describes Alpaca-style datasets and covers the list of common Alpaca conversational instruction fine-tuning datasets as well as dataset download, field mapping, and data preprocessing methods. It is intended for users who need to preprocess fine-tuning data based on Alpaca-style datasets.
+
 ## Common Alpaca Datasets
 
 Common instruction-tuning datasets for dialogue include:
@@ -67,13 +69,13 @@ Alpaca-style example:
 ]
 ```
 
-For data in the format above, the complete `--map-keys` parameter should be:
+For data in the preceding format, the complete `--map-keys` parameter should be:
 
 `'{"prompt":"instruction","query":"input","response":"output","system":"system","history":"history"}'`
 
 The key values `prompt`, `query`, `response`, `system`, and `history` represent the mapped dataset attributes. These names are fixed in the code and must not change. The values `instruction`, `input`, `output`, `system`, and `history` correspond to the dataset column names.
 
-Because most Alpaca datasets use the `instruction`/`input`/`output` format, we set default values for the `prompt`, `query`, and `response` keys. Therefore, the `--map-keys` parameter above can be simplified to `'{"system": "system","history": "history"}'`.
+Because most Alpaca datasets use the `["instruction", "input", "output"]` format, we set default values for the `["prompt", "query", "response"]` keys. Therefore, the `--map-keys` parameter for the preceding format can be simplified to `'{"system": "system","history": "history"}'`.
 
 If the dataset does not contain `system` or `history` columns, you can omit `--map-keys`.
 
@@ -112,7 +114,7 @@ bash tests/poc/llama2/data_convert_llama2_instruction.sh
 
 The instruction-tuning dataset processing output is as follows:
 
-```shell
+```output
 ./finetune_dataset/alpaca_packed_attention_mask_document.bin
 ./finetune_dataset/alpaca_packed_attention_mask_document.idx
 ./finetune_dataset/alpaca_packed_input_ids_document.bin

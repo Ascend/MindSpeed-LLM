@@ -1,5 +1,7 @@
 # GSM8K Evaluation
 
+This document describes how to use the GSM8K evaluation set in MindSpeed LLM. It covers the parameter configurations of direct evaluation mode and chain-of-thought (CoT) evaluation mode, and is intended for users who need to evaluate how well LLMs perform multi-step reasoning on elementary school math problems.
+
 ## Use Cases
 
 ### Problem Description

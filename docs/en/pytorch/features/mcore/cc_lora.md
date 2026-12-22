@@ -2,7 +2,7 @@
 
 ## Problem Analysis
 
-The LoRA fine-tuning algorithm updates low-rank matrices attached to frozen pretrained model weights, which enables efficient model fine-tuning. During this process, the forward and backward passes of the frozen pretrained weights and the low-rank weights run serially. In distributed scenarios, this creates redundant communication overhead. The pretrained branch and the update branch are independent. Therefore, asynchronous execution can optimize compute and communication. In addition, by identifying mathematically equivalent computation paths, you can cover a wide range of scenarios and achieve the highest possible performance.
+The LoRA fine-tuning algorithm updates low-rank matrices attached to frozen pretrained model weights, which enables efficient model fine-tuning. During this process, the forward and backward passes of the frozen pretrained weights and the low-rank weights run serially. In distributed scenarios, this creates redundant communication overhead. In fact, the pretrained branch and the update branch are independent. Therefore, asynchronous execution can optimize compute and communication. In addition, by identifying mathematically equivalent computation paths, you can cover a wide range of scenarios and achieve the highest possible performance.
 
 ## Solution
 
@@ -25,7 +25,7 @@ The LoRA fine-tuning algorithm updates low-rank matrices attached to frozen pret
    \mathrm{all\_gather}(\mathrm{grad}_y * B)
    $$
 
-3. Optimize the scaling logic through mathematically equivalent transformations.
+3. Optimize the scaling logic through mathematically equivalent transformations:
 
 $$
   Input: x\in\mathbb{R}^{B\times S\times H}, \quad Output: Y = Wx + \lambda BAx = \begin{cases}
@@ -44,7 +44,7 @@ Note: CCLoRA conflicts with the `--overlap-param-gather` feature. Do not use the
 
 ## Results
 
-The hardware used for the following validation is an Atlas 900 A2 PODc cluster at a scale of 1 x 8.
+The hardware used for the following validation is an Atlas 900 A2 PODc cluster at a scale of 1 × 8.
 
 | Model | NPU | TP | PP | SP | Baseline Throughput | CCLoRA+ Throughput | Performance Gain |
 | :---: | :--: | :--: | :--: | :--: | :------: | :---------: | :------: |

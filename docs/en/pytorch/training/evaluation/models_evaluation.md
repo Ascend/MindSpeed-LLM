@@ -1,4 +1,6 @@
-# MindSpeed-LLM Evaluation Support
+# MindSpeed LLM Evaluation Support
+
+This document describes the LLM evaluation support of MindSpeed LLM, lists the currently supported benchmark datasets, and provides the evaluation scores of each model on MindSpeed LLM and public leaderboards. It is intended for users who need to evaluate LLM accuracy.
 
 ## Supported Benchmarks
 

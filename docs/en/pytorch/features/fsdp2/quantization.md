@@ -114,4 +114,4 @@ You only need to add the quantization-related parameters in `QUANT_ARGS` to the 
 
 ## Notes
 
-- When you enable efsdp, due to limitations in the underlying framework, set `efsdp_shard_placement_fn` to `shard_by_dim_0` to ensure correct sharding and communication of quantized weights.
+- When you enable EFSDP, due to limitations in the underlying framework, set `--parallel.efsdp_shard_placement_fn` to `shard_by_dim_0` to ensure correct sharding and communication of quantized weights.

@@ -1,5 +1,7 @@
 # Security Statement
 
+This document describes the security statement for MindSpeed LLM, covering System Security Hardening, Recommended Runtime User, File Permission Control, Data Security Statement, Runtime Security Statement, Public Internet Address Statement, Public Interface Statement, Communication Security Hardening, Communication Matrix, and Vulnerability Response. It applies to users who need to ensure security during MindSpeed LLM deployment and runtime.
+
 ## System Security Hardening
 
 1. You are advised to enable ASLR at level 2 on the system. It is also known as full randomization of address space layout. You can configure it as follows.
@@ -17,7 +19,7 @@ For security and least-privilege reasons, you are advised not to use `root` or o
 1. You are advised to set the runtime system `umask` value to `0027` or higher on the host and in containers. This ensures that newly created directories have a maximum default permission of `750` and newly created files have a maximum default permission of `640`.
 2. You are advised to apply permission controls to sensitive content such as personal data, business assets, source files, and various files saved during training. Relevant scenarios include permission control for the MindSpeed LLM installation directory and permission control for shared datasets used by multiple users. You can refer to Table 1 for the recommended permission settings.
 3. MindSpeed LLM generates training data during data preprocessing and generates weight files during training. The default file permission is `640`. You can tighten the permissions on generated files according to actual needs.
-4. When you train with a non-`root` user, the permissions on your `CKPT_SAVE_DIR` path may be too restrictive, which prevents access to that directory. You can add `chmod -R 660 $CKPT_SAVE_DIR` to the script to modify the access permissions on that directory and ensure that the model weight files can be read and written normally.
+4. When you train with a non-`root` user, the permissions on the `CKPT_SAVE_DIR` path may be too restrictive, which prevents access to that directory. You can add `chmod -R 660 $CKPT_SAVE_DIR` to the script to modify the access permissions on that directory and ensure that the model weight files can be read and written normally.
 
 **Table 1** Recommended maximum permission limits for files and folders in different scenarios
 
@@ -49,8 +51,8 @@ For security and least-privilege reasons, you are advised not to use `root` or o
 ## Runtime Security Statement
 
 1. You are advised to write training scripts that match the available resources. If the training script does not match the resource conditions, for example, if the dataset loading memory exceeds the available memory or if the training script generates more data locally than the available disk space, errors may occur and the process may exit unexpectedly.
-2. MindSpeed LLM uses PyTorch internally, and version mismatches may cause runtime errors. For details, see the PyTorch [Security Statement](https://gitcode.com/Ascend/pytorch/blob/master/SECURITYNOTE.en.md).
-3. This software uses `torch.load` from PyTorch to load models, and the code uses this interface in certain scenarios. In some scenarios, `weights_only=False` is explicitly configured, which means these loading operations inherit the potential dangers of the `pickle` module, allowing arbitrary code execution. Attackers may exploit the `pickle` deserialization vulnerability to achieve remote code execution (RCE) by constructing malicious model files. Additionally, even when `weights_only=True` is configured, a deserialization vulnerability, CVE-2025-32434, still exists for PyTorch versions `<= 2.5.1`. Please ensure the safety of the loaded weights and avoid malicious model loading that could attack the execution machine or device.
+2. MindSpeed LLM uses PyTorch internally, and version mismatches may cause runtime errors. For details, see the PyTorch [Security Statement](https://gitcode.com/Ascend/pytorch/blob/v2.10.0-26.3.0/SECURITYNOTE.en.md).
+3. This software uses `torch.load` from PyTorch to load models, and the code uses this interface in certain scenarios. In some scenarios, `weights_only=False` is explicitly configured, which means these loading operations inherit the potential dangers of the `pickle` module, allowing arbitrary code execution. Attackers may exploit the `pickle` deserialization vulnerability to achieve remote code execution (RCE) by constructing malicious model files. Additionally, even when `weights_only=True` is configured, a deserialization vulnerability, CVE-2025-32434, still exists for PyTorch versions <= 2.5.1. Please ensure the safety of the loaded weights and avoid malicious model loading that could attack the execution machine or device.
 
 ## Public Internet Address Statement
 
@@ -72,11 +74,11 @@ MindSpeed LLM has not yet released a wheel package. Therefore, it does not provi
 
 ## Communication Security Hardening
 
-[Communication security hardening instructions](https://gitcode.com/Ascend/pytorch/blob/master/SECURITYNOTE.en.md#communication-security-hardening)
+[Communication security hardening instructions](https://gitcode.com/Ascend/pytorch/blob/v2.10.0-26.3.0/SECURITYNOTE.en.md#communication-security-hardening)
 
 ## Communication Matrix
 
-[Communication matrix instructions](https://gitcode.com/Ascend/pytorch/blob/master/SECURITYNOTE.en.md#communication-matrix)
+[Communication matrix instructions](https://gitcode.com/Ascend/pytorch/blob/v2.10.0-26.3.0/SECURITYNOTE.en.md#communication-matrix)
 
 ### Special Scenarios
 

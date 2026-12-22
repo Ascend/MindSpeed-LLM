@@ -1,5 +1,7 @@
 # MindSpeed LLM Streaming Inference
 
+This document describes MindSpeed LLM streaming inference, shows the effect of streaming inference, and provides a usage example and the streaming inference script parameters. It is intended for users who need to run MindSpeed LLM streaming inference.
+
 ## Usage
 
 - ChatGLM3-6B-Base streaming inference results

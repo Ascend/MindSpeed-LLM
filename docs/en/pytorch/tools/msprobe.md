@@ -1,4 +1,6 @@
-# msProbe Precision Data Collection 
+# msProbe Precision Data Collection
+
+This document describes msProbe precision data collection and explains how to enable msProbe and configure the collection level and output path when training on the FSDP2 and Megatron backends. It also describes the process of locating complex precision issues based on statistics and applies to MindSpeed LLM users who need to locate training precision issues.
 
 ## Overview
 
@@ -164,5 +166,5 @@ dump_path/
 
 For more information about configuration and the troubleshooting process, see:
 
-- [msProbe Configuration File Introduction](https://gitcode.com/Ascend/msprobe/blob/master/docs/en/user_guide/dump/config_json_introduct.md)
-- [msProbe LLM Training Precision Troubleshooting Guide](https://gitcode.com/Ascend/msprobe/blob/master/docs/en/best_practices/train_debug_guide.md)
+- [msProbe Configuration File Introduction](https://gitcode.com/Ascend/msprobe/blob/26.3.0/docs/en/user_guide/dump/config_json_introduct.md)
+- [msProbe LLM Training Precision Troubleshooting Guide](https://gitcode.com/Ascend/msprobe/blob/26.3.0/docs/en/best_practices/train_debug_guide.md)

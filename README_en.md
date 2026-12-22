@@ -27,9 +27,9 @@ MindSpeed LLM is a distributed large language model training toolkit built on th
 ---
 
 - [Jun. 18, 2026]: 🚀 [**GLM-5.2** fixed-length data pretraining support](./examples/mcore/glm52) [beta] 
-- [Apr. 25, 2026]: 🚀 [**DeepSeekV4-Flash** fixed-length data pretraining support](./examples/mcore/deepseek4_flash/README.md) [beta] 
+- [Apr. 25, 2026]: 🚀 [**DeepSeekV4-Flash** fixed-length data pretraining support](./examples/mcore/deepseek4_flash/README_en.md) [beta] 
 - [Apr. 16, 2026]: 🚀 [**MiniMax_M27** model support](https://gitcode.com/Ascend/MindSpeed-LLM/tree/26.1.0/examples/fsdp2/minimax_m27) [beta] 
-- [Mar. 28, 2026]: 🚀 [**Mamba3-block** demo model support](https://gitcode.com/Ascend/MindSpeed-LLM/tree/26.1.0/examples/fsdp2/mamba3) [beta] 
+- [Mar. 28, 2026]: 🚀 [**Mamba-3-block** demo model support](https://gitcode.com/Ascend/MindSpeed-LLM/tree/26.1.0/examples/fsdp2/mamba3) [beta] 
 - [Mar. 27, 2026]: 🌴 MindSpeed LLM released the [v26.0.0 branch](https://gitcode.com/Ascend/MindSpeed-LLM/tree/26.0.0), which supports core_v0.12.1.
 - [Mar. 10, 2026]: 🚀 MindSpeed LLM model sunset plan phase two ([link](https://gitcode.com/Ascend/MindSpeed-LLM/issues/1224)) started. Thank you for every contribution over the years.
 - [Feb. 12, 2026]: 🚀 [**GLM-5** model support](./examples/mcore/glm5) [beta] 
@@ -45,7 +45,7 @@ MindSpeed LLM is a distributed large language model training toolkit built on th
 - [Dec. 24, 2025]: 🚀 **gpt-oss** model support
 - [Dec. 11, 2025]: 🚀 **Qwen3-Next** model training supports Triton fusion to accelerate GDN module computation [beta] 
 - [Nov. 25, 2025]: 🚀 [Online data and weight loading for training](./docs/en/pytorch/training/pretrain/mcore/train_from_hf.md)
-- [Nov. 14, 2025]: 🚀 **magistral** model support [beta] 
+- [Nov. 14, 2025]: 🚀 **Magistral** model support [beta] 
 - [Oct. 30, 2025]: 🚀 MindSpeed LLM model sunset plan ([link](https://gitcode.com/Ascend/MindSpeed-LLM/issues/943)) started. Thank you for every contribution over the years.
 - [Oct. 28, 2025]: 🌴 MindSpeed LLM released the [v2.2.0 branch](https://gitcode.com/Ascend/MindSpeed-LLM/tree/2.2.0), which supports core_v0.12.1.
 - [Sep. 16, 2025]: 🚀 **Qwen3-Next** model support
@@ -410,8 +410,9 @@ MindSpeed LLM released version maintenance policy:
 
 | MindSpeed LLM Version | Corresponding Tag | Maintenance Policy | Current Status | Release Date | Next Status | EOL Date |
 | --------------------- | ------------| ------------ | ------------ | ------------ | ---------------------- | ----------- |
-| 26.2.0                | v26.2.0      | Regular release     | Development         | Expected to be released on Sep. 30, 2026   | Expected to enter no-maintenance status starting Mar. 30, 2027 |             |
-| 26.1.0                | v26.1.0      | Regular release     | Development         | Expected to be released on Jun. 30, 2026   | Expected to enter no-maintenance status starting Dec. 30, 2026 |             |
+| 26.3.0                | v26.3.0      | Regular release     | Development         | Expected to be released on Dec. 30, 2026   | Expected to enter no-maintenance status starting Jun. 30, 2027 |             |
+| 26.2.0                | v26.2.0      | Regular release     | Development         | Released on Sep. 30, 2026   | Expected to enter no-maintenance status starting Mar. 30, 2027 |             |
+| 26.1.0                | v26.1.0      | Regular release     | Development         | Released on Jun. 30, 2026   | Expected to enter no-maintenance status starting Dec. 30, 2026 |             |
 | 26.0.0                | v26.0.0      | Regular release     | Maintenance         | Mar. 30, 2026   | Expected to enter no-maintenance status starting Sep. 30, 2026    |             |
 | 2.3.0                 | v2.3.0       | Regular release     | Maintenance         | Dec. 30, 2025   | Expected to enter no-maintenance status starting Jun. 30, 2026   |             |
 | 2.2.0                 | v2.2.0       | Regular release     | EOL         | Sep. 30, 2025    | End of life            | Mar. 30, 2026    |

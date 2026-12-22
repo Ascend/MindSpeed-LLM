@@ -1,5 +1,7 @@
 # Full Parameter Reference
 
+This document describes all parameters for FSDP2 backend training and inference. It explains parameter names, types, default values, and meanings for the model, data, parallel, training, profiling, msProbe, model input and output collection, inference, and optimization feature parameter classes, and provides a Megatron parameter mapping. It is intended for users who need to configure FSDP2 training and inference parameters.
+
 ## Model Arguments (`ModelArguments`)
 
 Contains parameters related to model and tokenizer loading and initialization.
@@ -341,7 +343,7 @@ Contains parameters related to dataset loading, preprocessing, and data formats.
       <td>drop_thinking</td>
       <td>Optional[bool]</td>
       <td>True</td>
-      <td>Whether to drop the thinking content (reasoning_content) of previous rounds during multi-turn conversation training. When set to True (the default), the system strips the thinking content of previous rounds and uses only the reasoning part of the last assistant reply as the loss target. When set to False, the system keeps the thinking content of all rounds. This field takes effect only when you use the DeepSeek-V4 template, and the system does not drop the thinking content when the messages contain tool calls (<code>tools</code>). It corresponds to the <code>--drop-thinking</code> parameter in Megatron.</td>
+      <td>Whether to drop the thinking content (<code>reasoning_content</code>) of previous rounds during multi-turn conversation training. When set to True (the default), the system strips the thinking content of previous rounds and uses only the reasoning part of the last assistant reply as the loss target. When set to False, the system keeps the thinking content of all rounds. This field takes effect only when you use the DeepSeek-V4 template, and the system does not drop the thinking content when the messages contain tool calls (<code>tools</code>). It corresponds to the <code>--drop-thinking</code> parameter in Megatron.</td>
     </tr>
     <tr>
       <td>tokenized_path</td>
@@ -377,7 +379,7 @@ Contains parameters related to dataset loading, preprocessing, and data formats.
       <td>no_shared_storage</td>
       <td>Optional[bool]</td>
       <td>False</td>
-      <td>Whether to enable shared storage.</td>
+      <td>Whether to disable shared storage. When set to True, the system does not use shared storage. When set to False, the system uses shared storage.</td>
     </tr>
     <tr>
       <td>dataloader_type</td>
@@ -681,13 +683,13 @@ Contains parameters related to training hyperparameters, optimizers, model savin
       <td>indexer_loss_coeff</td>
       <td>float</td>
       <td>1.0</td>
-      <td>The coefficient for the indexer loss.</td>
+      <td>The coefficient for the indexer loss, which controls the weight of the indexer loss in the total training loss.</td>
     </tr>
     <tr>
       <td>router_aux_loss_coef</td>
       <td>float</td>
       <td>0.0</td>
-      <td>The coefficient for the auxiliary loss.</td>
+      <td>The coefficient for the auxiliary loss, which controls the weight of the expert-routing auxiliary loss in the total loss.</td>
     </tr>
     <tr>
       <td>num_train_epochs</td>
@@ -819,7 +821,7 @@ Contains parameters related to training hyperparameters, optimizers, model savin
       <td>mtp_loss_scaling_factor</td>
       <td>float</td>
       <td>0.3</td>
-      <td>The scaling factor for the Multi Token Prediction (MTP) loss.</td>
+      <td>The scaling factor for the Multi-Token Prediction (MTP) loss.</td>
     </tr>
     <tr>
       <td>deterministic</td>
@@ -1013,7 +1015,7 @@ Contains inference-related parameters.
 <td>do_sample</td>
 <td>bool</td>
 <td>False</td>
-<td>Whether to use random sampling for generation. If you set this field to False, the system uses Greedy Decoding by default. In FSDP multi-GPU inference, to avoid deadlocks caused by inconsistent output across GPUs during sampling, you are usually advised to keep the default False.</td>
+<td>Whether to use random sampling for generation. If you set this field to False, the system uses Greedy Decoding by default. In FSDP multi-device inference, to avoid deadlocks caused by inconsistent output across devices during sampling, you are usually advised to keep the default False.</td>
 </tr>
 </tbody>
 </table>
@@ -1054,7 +1056,7 @@ Contains parameters related to fused operator enablement, memory optimization fe
       <td>use_flash_attn</td>
       <td>bool</td>
       <td>False</td>
-      <td>Whether to enable the FA operator.</td>
+      <td>Whether to enable the Flash Attention (FA) operator.</td>
     </tr>
     <tr>
       <td>use_sparse_flash_attn</td>
@@ -1126,7 +1128,7 @@ Contains parameters related to fused operator enablement, memory optimization fe
     <td>use_triton_rmsnormgated</td>
     <td>bool</td>
     <td>False</td>
-    <td>Whether to enable the Triton fused operator to accelerate RMSNorm_gated computation.</td>
+    <td>Whether to enable the Triton fused operator to accelerate <code>RMSNorm_gated</code> computation.</td>
     </tr>
     <tr>
     <td>fix_router</td>

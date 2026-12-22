@@ -22,6 +22,7 @@ Key parameters
 | `--no-load-rng` | ❌ Do not set this option. Otherwise, the system does not restore the random state. |
 
 > [!NOTE] Note
+>
 > If you set `--finetune`, `--no-load-optim`, or `--no-load-rng`, the system does not restore the optimizer state or the random state. Therefore, it cannot truly resume training.
 
 ---
@@ -44,7 +45,7 @@ Example
 
 Each save produces the following structure:
 
-```shell
+```output
 /your/checkpoint/path/
 ├── latest_checkpointed_iteration.txt
 ├── iter_0000001/
@@ -105,4 +106,4 @@ load-checkpoint ....................:(9289.88, 9288.22)
 
 1. **File integrity**: Ensure that the checkpoint files under `$CHECKPOINT_PATH` are complete and intact.
 2. **Training configuration consistency**: When you resume training, the batch size, model structure, number of training iterations, optimizer type, and similar settings should match the saved run.
-3. **Distributed environment match**: Keep the number of NPUs and the parallel strategy, such as TP/DP, unchanged. Otherwise, loading fails.
+3. **Distributed environment match**: Keep the number of NPUs and the parallel strategy (tensor parallelism/data parallelism, TP/DP) unchanged. Otherwise, loading fails.

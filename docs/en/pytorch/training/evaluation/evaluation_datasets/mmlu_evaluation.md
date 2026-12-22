@@ -1,5 +1,7 @@
 # MMLU Evaluation
 
+This document describes MMLU evaluation, which covers humanities, social sciences, STEM, and other professional fields. It provides four evaluation modes: direct evaluation, fine-tuned template evaluation, alternative template output, and PPL. It is intended for you if you use MindSpeed LLM to evaluate how much knowledge a model has mastered.
+
 ## Use Cases
 
 ### Problem Description
@@ -11,7 +13,7 @@ Massive Multitask Language Understanding (MMLU) evaluation includes a wide range
 3. **Science, technology, engineering, and mathematics (STEM)**: Such as mathematics, physics, chemistry, and biology.
 4. **Other professional fields**: Such as law, medicine, and business.
 
-Each domain also contains multiple specific tasks and questions. Through these diverse tasks, MMLU can evaluate mastery of knowledge and cross-domain generalization ability of a model.
+Each domain also contains multiple specific tasks and questions. Through these diverse tasks, MMLU can evaluate how much knowledge a model has mastered in different domains and its cross-domain generalization ability.
 
 The subject sets included in [STEM](#STEM), [Humanities](#humanities), and [Social Sciences](#social-sciences) are listed at the end of this document.
 
