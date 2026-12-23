@@ -27,7 +27,7 @@ MindSpeed LLM is a distributed large language model training toolkit built on th
 ---
 
 - [Jun. 18, 2026]: 🚀 [**GLM-5.2** fixed-length data pretraining support](./examples/mcore/glm52) [beta] 
-- [Apr. 25, 2026]: 🚀 [**DeepSeekV4-Flash** fixed-length data pretraining support](./examples/mcore/deepseek4_flash/README_en.md) [beta] 
+- [Apr. 25, 2026]: 🚀 [**DeepSeek-V4-Flash** fixed-length data pretraining support](./examples/mcore/deepseek4_flash/README_en.md) [beta]
 - [Apr. 16, 2026]: 🚀 [**MiniMax_M27** model support](https://gitcode.com/Ascend/MindSpeed-LLM/tree/26.1.0/examples/fsdp2/minimax_m27) [beta] 
 - [Mar. 28, 2026]: 🚀 [**Mamba-3-block** demo model support](https://gitcode.com/Ascend/MindSpeed-LLM/tree/26.1.0/examples/fsdp2/mamba3) [beta] 
 - [Mar. 27, 2026]: 🌴 MindSpeed LLM released the [v26.0.0 branch](https://gitcode.com/Ascend/MindSpeed-LLM/tree/26.0.0), which supports core_v0.12.1.
@@ -38,7 +38,7 @@ MindSpeed LLM is a distributed large language model training toolkit built on th
 
 - [Feb. 11, 2026]: 🚀 [**Step-3.5-Flash** model support](https://gitcode.com/Ascend/MindSpeed-LLM/tree/26.1.0/examples/fsdp2/step35) [beta] 
 - [Feb. 10, 2026]: 🚀 [FSDP2 training backend is now available, supporting the **Qwen3-Next** model](https://gitcode.com/Ascend/MindSpeed-LLM/tree/26.1.0/examples/fsdp2/qwen3_next) [beta] 
-- [Feb. 04, 2026]: 🚀 [**Qwen3-Coder-Next** model support for the mcore backend](https://gitcode.com/Ascend/MindSpeed-LLM/tree/26.1.0/examples/mcore/qwen3_coder_next) [beta] 
+- [Feb. 04, 2026]: 🚀 [**Qwen3-Coder-Next** model support for the MCore backend](https://gitcode.com/Ascend/MindSpeed-LLM/tree/26.1.0/examples/mcore/qwen3_coder_next) [beta]
 - [Jan. 28, 2026]: 🌴 [Community image package 2.3.0 branch is now available](https://gitcode.com/Ascend/MindSpeed-LLM/blob/2.3.0/docs/pytorch/install_guide.md) [beta] 
 - [Jan. 23, 2026]: 🌴 [Community image package 2.2.0 branch is now available](https://gitcode.com/Ascend/MindSpeed-LLM/blob/2.2.0/docs/pytorch/install_guide.md) [beta] 
 - [Jan. 16, 2026]: 🌴 MindSpeed LLM released the [v2.3.0 branch](https://gitcode.com/Ascend/MindSpeed-LLM/tree/2.3.0), which supports core_v0.12.1.
@@ -53,7 +53,7 @@ MindSpeed LLM is a distributed large language model training toolkit built on th
 - [Jul. 28, 2025]: 🚀 Simultaneous first-release support for the **GLM-4.5-Air** model series
 - [Jul. 25, 2025]: 🌴 MindSpeed LLM released the [v2.1.0 branch](https://gitcode.com/Ascend/MindSpeed-LLM/tree/2.1.0), which supports core_r0.8.0.
 - [Jul. 10, 2025]: 🚀 Features in the **DeepSeek-R1** series are being rolled out gradually.
-- [May. 19, 2025]: 🚀 Simultaneous first-release support for the **Qwen3** model series
+- [May 19, 2025]: 🚀 Simultaneous first-release support for the **Qwen3** model series
 - [Mar. 27, 2025]: 🚀 **DeepSeek-R1-ZERO Qwen-7B** **DeepSeek-R1-ZERO Qwen-32B**
 - [Mar. 26, 2025]: 🚀 **[DeepSeek-V3-671B model suite](./examples/mcore/deepseek3)** is now available.
 

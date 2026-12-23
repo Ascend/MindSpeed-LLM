@@ -1401,7 +1401,7 @@ Sparse models use a sparse neuron connectivity pattern. Therefore, only a small 
       <td> 4K </td>
       <th> MCore </th>
       <td> 8x16 </td>
-      <td>  </td>
+      <td> </td>
       <td>[Ascend]</td>
       <td>[Test]</td>
     </tr>

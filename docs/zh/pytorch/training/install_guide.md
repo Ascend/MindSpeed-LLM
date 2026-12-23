@@ -287,7 +287,7 @@ MindSpeed LLM支持通过Git Submodule统一管理三方依赖仓库，便于版
 
    源码结构如下：
 
-   ```shell
+   ```text
    MindSpeed-LLM/
    ├── 3rdparty/
    │   ├── MindSpeed/          # 加速库（对应方式二步骤5）

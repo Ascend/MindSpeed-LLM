@@ -196,7 +196,7 @@ The Timeline lays out the runtime status of the host and device during training 
 
 The preceding table lists the Timeline lanes most commonly used during analysis. You can expand each lane to view details. For a complete introduction to the interface, see [MindStudio Insight Timeline](https://gitcode.com/Ascend/msinsight/blob/26.3.0/docs/en/user_guide/system_tuning/timeline.md).
 
-**Figure 2**  Detailed information after expanding a lane
+**Figure 2** Detailed information after expanding a lane
 
 <img alt="Detailed information after expanding a lane" src="../figures/performance_tuning/timeline_tracks_expanded.png" width="80%"/>
 
@@ -315,11 +315,11 @@ For the latest details, see [Operator Performance Issue Optimization Solutions](
 | Redundant code | Small-batch repeated memory copies generate many memory operators. You can improve performance by combining the copies.<br/>`tasks = torch.cat([self.task_tokenizer(x["task"]).to(self.device).unsqueeze(0) for x in batched_inputs], dim=0)` | Complete the operations on the CPU, and then copy the data to the NPU as a whole for execution.<br/>`tasks = torch.cat([self.task_tokenizer(x["task"]).unsqueeze(0) for x in batched_inputs], dim=0)`<br/>`tasks=tasks.to(self.device)` |
 | Code lacking hardware affinity | Operators may degrade significantly under extreme shapes. Take the SelectV2 operator as an example. The specific behavior is shown in Figure 4.<br/>`fg_scores_mask = fg_mask[:, :, None].repeat(1, 1, self.num_classes)`<br/>`target_scores=torch.where(fg_scores_mask>0,target_scores,0)` | Avoid calling this operator and replace it with matrix operations.<br/>`fg_scores_mask = fg_mask.unsqueeze(-1)`<br/>`target_scores*=(fg_scores_mask>0).float()` |
 
-**Figure 3**  TransData operator accounting for a high proportion of time
+**Figure 3** TransData operator accounting for a high proportion of time
 
 <img alt="TransData operator accounting for a high proportion of time" src="../figures/performance_tuning/transdata_operator_hotspot.png" width="70%"/>
 
-**Figure 4**  Performance degradation of the SelectV2 operator under extreme shapes
+**Figure 4** Performance degradation of the SelectV2 operator under extreme shapes
 
 <img alt="Performance degradation of the SelectV2 operator under extreme shapes" src="../figures/performance_tuning/selectv2_extreme_shape_degradation.png" width="70%"/>
 
@@ -337,19 +337,19 @@ In TorchNPU training scenarios, operator scheduling, memory allocation, and task
 - The `Free` time proportion is too high and significantly exceeds the normal range.
 - Long gaps, synchronous calls, or massive small-operator dispatch appear in the CPU/PyTorch tracks or Runtime tracks.
 
-**Figure 5**  Performance data of a typical Host Bound scenario
+**Figure 5** Performance data of a typical Host Bound scenario
 
 <img alt="Performance data of a typical Host Bound scenario" src="../figures/performance_tuning/host_bound_overview.png" width="80%"/>
 
-**Figure 6**  Dispatch bottleneck with an excessively high Free time proportion
+**Figure 6** Dispatch bottleneck with an excessively high Free time proportion
 
 <img alt="Dispatch bottleneck with an excessively high Free time proportion" src="../figures/performance_tuning/host_bound_free_time_1.png" width="80%"/>
 
-**Figure 7**  Another dispatch bottleneck with an excessively high Free time proportion
+**Figure 7** Another dispatch bottleneck with an excessively high Free time proportion
 
 <img alt="Another dispatch bottleneck with an excessively high Free time proportion" src="../figures/performance_tuning/host_bound_free_time_2.png" width="80%"/>
 
-**Figure 8**  Nearly vertical host-to-device connections
+**Figure 8** Nearly vertical host-to-device connections
 
 <img alt="Nearly vertical host-to-device connections" src="../figures/performance_tuning/host_to_device_vertical.png" width="60%"/>
 

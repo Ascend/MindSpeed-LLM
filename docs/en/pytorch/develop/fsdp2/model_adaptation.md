@@ -435,7 +435,7 @@ After completing the gpt-oss adaptation, you are advised to check in the followi
 
 ## Frequently Asked Questions
 
-- How to choose between native Transformers adaptation and custom registry adaptation
+- How to choose between Native Transformers Adaptation and Custom Registry Adaptation
 
   If you only need to verify the training pipeline and do not need to modify the gpt-oss model source code, use Native Transformers Adaptation. If you need NPU-fused operators, expert parallelism customization, or modification of the MoE computation logic, use Custom Registry Adaptation.
 

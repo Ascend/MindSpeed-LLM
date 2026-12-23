@@ -283,11 +283,11 @@ MindSpeed LLM supports unified management of third-party dependency repositories
    >
    > To update the submodules, perform the following operations:
    > - MindSpeed and FSDPTurbo track the latest remote versions by default. They are refreshed during initialization. To pull the latest commits later, run `git submodule update --init --remote 3rdparty/MindSpeed 3rdparty/FSDPTurbo`. (Commits in the `3rdparty` directory can be ignored.)
-   > - Ascend for TorchAO and Megatron-LM are pinned to the corresponding versions. Running `git submodule update --init` always checks out these versions and does not update them automatically. To switch versions, see the following section [(Optional) Switch the submodule version](#checkout_submodules).
+   > - TorchAO-Ascend and Megatron-LM are pinned to the corresponding versions. Running `git submodule update --init` always checks out these versions and does not update them automatically. To switch versions, see the following section [(Optional) Switch the submodule version](#checkout_submodules).
 
    The source code structure is as follows:
 
-   ```shell
+   ```text
    MindSpeed-LLM/
    ├── 3rdparty/
    │   ├── MindSpeed/          # Acceleration library (corresponds to step 5 of Method 2)
