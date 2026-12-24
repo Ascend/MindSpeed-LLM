@@ -461,7 +461,7 @@ export CPU_AFFINITY_CONF=1,npu0:0-1,npu1:2-5,npu3:6-6
 | FSDP 前向预取 | 每层参数 all-gather 未掩盖通信时间较长，且存在可用显存 | 提前拉取后续模块参数，以计算覆盖通信 | `--parallel.num_to_forward_prefetch 2` | 从 `1 -> 2` 逐步试；过大会增加瞬时参数/通信 buffer 和拥塞 |
 | FSDP 反向预取 | reduce-scatter 或下一层参数准备存在未掩盖通信时间 | 提高反向通算重叠 | `--parallel.num_to_backward_prefetch 2` | 与前向预取同样需要观察峰值显存和链路拥塞 |
 | Fused Dispatcher | MoE token dispatch/combine 由较多分散操作组成 | 融合 token 分发与合并操作，降低 EP 通信调度开销 | `--parallel.ep_dispatcher fused` | 只适用于已适配 MoE；需要检查专家负载均衡和端到端收益 |
-| EP MC2 | MoE EP 的 all-to-all 与专家 GroupedMatMul 都很重，未掩盖通信时间较长 | 融合 all-to-all 与 GroupedMatMul，流水掩盖通信 | `--parallel.ep_dispatcher mc2` | 依赖 `fsdp_turbo.ops.grouped_matmul_mc2` 和匹配的软件/硬件；专家数需整除 EP |
+| EP MC2 | MoE EP 的 all-to-all 与专家 GroupedMatMul 都很重，未掩盖通信时间较长 | 融合 all-to-all 与 GroupedMatMul，流水掩盖通信 | `--parallel.ep_dispatcher mc2` | 软硬件需支持 `fsdp_turbo.ops.all2all_grouped_matmul` 和 `fsdp_turbo.ops.grouped_matmul_all2all`。专家数必须是 EP 并行度的整数倍 |
 
 **Host 下发瓶颈优化特性**
 

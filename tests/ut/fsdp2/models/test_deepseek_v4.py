@@ -22,7 +22,7 @@ def deepseek_fixture(isolated_module, monkeypatch):
         "deepseek_v4/modeling_deepseek_v4.py",
         {
             "fsdp_turbo.distributed.expert_parallel.utils": {"fixed_router_for_debug": unavailable},
-            "fsdp_turbo.ops.moe": {"grouped_matmul": unavailable},
+            "fsdp_turbo.ops.grouped_matmul": {"grouped_matmul": unavailable},
             "mindspeed_llm.fsdp2.distributed.parallel_state": {"ParallelState": unavailable},
             "mindspeed_llm.fsdp2.ops.npu_mhc": {
                 "npu_mhc_pre_sinkhorn": unavailable,

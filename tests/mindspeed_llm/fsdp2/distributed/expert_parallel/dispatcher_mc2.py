@@ -4,7 +4,9 @@ import torch
 from torch.distributed.tensor import DTensor
 from fsdp_turbo.distributed.expert_parallel.utils import fixed_router_for_debug, normalize_expert_args
 from fsdp_turbo.distributed.dist_ops import gather_along_first_dim_expert_parallel
-from fsdp_turbo.ops.moe import permute, unpermute, all2all_grouped_matmul, grouped_matmul_all2all
+from fsdp_turbo.ops.all2all_grouped_matmul import all2all_grouped_matmul
+from fsdp_turbo.ops.grouped_matmul_all2all import grouped_matmul_all2all
+from fsdp_turbo.ops.moe import permute, unpermute
 
 from mindspeed_llm.fsdp2.ops.triton_swiglu_with_limit import apply_swiglu_activation
 

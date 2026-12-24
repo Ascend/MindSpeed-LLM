@@ -47,7 +47,7 @@ from transformers.utils.generic import maybe_autocast, merge_with_config_default
 from transformers.utils.output_capturing import OutputRecorder, capture_outputs
 from transformers.models.deepseek_v4.configuration_deepseek_v4 import DeepseekV4Config
 from fsdp_turbo.distributed.expert_parallel.utils import fixed_router_for_debug
-from fsdp_turbo.ops.moe import grouped_matmul
+from fsdp_turbo.ops.grouped_matmul import grouped_matmul
 
 from mindspeed_llm.fsdp2.models.common.mtp import MultiTokenPredictionBlock, MTPCausalLMOutputWithPast
 from mindspeed_llm.fsdp2.utils.global_vars import get_args

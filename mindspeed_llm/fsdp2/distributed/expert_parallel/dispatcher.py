@@ -20,8 +20,10 @@ from fsdp_turbo.distributed.expert_parallel.utils import (
     fixed_router_for_debug,
     normalize_expert_args,
 )
-from fsdp_turbo.ops.moe import grouped_matmul, permute, unpermute
 from fsdp_turbo.distributed.dist_ops import gather_along_first_dim_expert_parallel
+from fsdp_turbo.ops.grouped_matmul import grouped_matmul
+from fsdp_turbo.ops.grouped_matmul.grouped_matmul_eager import grouped_matmul_eager
+from fsdp_turbo.ops.moe import permute, unpermute
 
 from mindspeed_llm.fsdp2.ops.triton_swiglu_with_limit import apply_swiglu_activation
 
@@ -172,16 +174,18 @@ def experts_computation(
     use_triton_swiglu_limit=False,
 ):
     if quant_config is not None:
-        from fsdp_turbo.ops.moe import mx_quant_group_gemm
+        from fsdp_turbo.quantization.mx_group_gemm import mx_quant_group_gemm
 
         group_list = torch.cumsum(split_list, dim=0)
 
         def gmm_fn(x, w):
             return mx_quant_group_gemm(x, w, group_list, quant_config, grad_enabled=torch.is_grad_enabled())
     else:
+        # Keep the eager dispatcher and empty-expert fallback local to this call.
+        matmul = grouped_matmul if fused else grouped_matmul_eager
 
         def gmm_fn(x, w):
-            return grouped_matmul(x, split_list, w, use_eager=not fused)
+            return matmul(x, split_list, w)
 
     fc1 = gmm_fn(hidden_states, gate_up_weights)
     act = apply_swiglu_activation(fc1, act_fn, act_limit, use_triton_swiglu_limit)

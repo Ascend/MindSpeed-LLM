@@ -12,6 +12,14 @@ on:
         required: true
         type: string
         description: "stage_0 本次构建并推送的 nightly 镜像完整地址"
+      runs_on_type:
+        required: false
+        type: string
+        default: "arch=x86"
+      runs_on_scope:
+        required: false
+        type: string
+        default: "k8s=public"
 
 permissions:
   repository: read
@@ -21,7 +29,7 @@ jobs:
   JOB_test_nightly:
     name: Nightly_smoke
     select: selected_by_default
-    runs-on: [ self-hosted, pytest, nightly, npu=8 ]
+    runs-on: [ self-hosted, "${{ inputs.runs_on_type }}", "${{ inputs.runs_on_scope }}" ]
     outputs:
       testcase-obs-url: ${{ steps.run-nightly-smoke.outputs.testcase-obs-url }}
       env-log-file: ${{ steps.run-nightly-smoke.outputs.env-log-file }}

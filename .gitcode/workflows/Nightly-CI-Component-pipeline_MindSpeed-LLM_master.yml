@@ -95,3 +95,5 @@ stages:
         with:
           testcase_config_file: "resources/pytest_mindspeed_llm.ini"
           image_label: "${{ env.NIGHTLY_IMAGE }}:${{ jobs.Prepare_image_tag.outputs.image_tag }}"
+          runs_on_type: "arch=x86"
+          runs_on_scope: "k8s=public"
