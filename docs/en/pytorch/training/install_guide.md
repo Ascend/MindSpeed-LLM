@@ -229,6 +229,7 @@ Follow these steps to obtain the corresponding source code, install the required
    ```shell
    git clone https://gitcode.com/Ascend/FSDPTurbo.git
    cd FSDPTurbo
+   git checkout c2d9131a
    pip3 install -e . --no-build-isolation --no-deps
    cd ..
    ```

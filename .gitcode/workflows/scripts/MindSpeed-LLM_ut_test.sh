@@ -35,7 +35,7 @@ if [ ${branch} == "master" ]; then
 
     git clone https://gitcode.com/Ascend/FSDPTurbo.git
     cd FSDPTurbo
-    git checkout main
+    git checkout c2d9131a
     cp -r fsdp_turbo "${WORKSPACE}"/CODE/
     cd ..
 

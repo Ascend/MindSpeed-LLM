@@ -230,6 +230,7 @@ MindSpeed LLM支持镜像安装和源码安装。
     ```shell
     git clone https://gitcode.com/Ascend/FSDPTurbo.git
     cd FSDPTurbo
+    git checkout c2d9131a
     pip3 install -e . --no-build-isolation --no-deps
     cd ..
     ```
