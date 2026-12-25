@@ -47,7 +47,7 @@ MindSpeed LLM adds performance optimization support for low-precision training o
 
 | MindSpeed LLM Version | MindSpeed Core Code Branch Name | Megatron-LM Version | PyTorch Version | TorchNPU Version | CANN Version | Triton-Ascend Version | FSDPTurbo Version | TorchAO-Ascend Version | Python Version |
 | -------------------- | ------------------------------ | ---------------- | --------------- | ----------------------------------- | ------------ | --------------------- | -------------- | ---------------- | -------------- |
-| 26.3.0               | 26.3.0_core_r0.12.1            | core_v0.12.1     | 2.10.0           | 26.3.0                             | 9.3.0        | 3.6.0                 | 26.3.0         | 0.18.0.dev20261129160855 | Python 3.12    |
+| 26.3.0               | 26.3.0_core_r0.12.1            | core_v0.12.1     | 2.10.0           | 26.3.0                             | 9.3.0        | 3.6.0.post3                 | 26.3.0         | 0.18.0.dev20261129160855 | Python 3.12    |
 | 26.2.0               | 26.2.0_core_r0.12.1            | core_v0.12.1     | 2.10.0           | 26.2.0                             | 9.2.0        | 3.6.0                 | 26.2.0         | /                        | Python 3.12    |
 | 26.1.0               | 26.1.0_core_r0.12.1            | core_v0.12.1     | 2.7.1            | 26.1.0                             | 9.1.0        | 3.2.2                 | /              | /                        | Python 3.12    |
 | 26.0.0               | 26.0.0_core_r0.12.1            | core_v0.12.1     | 2.7.1            | 26.0.0                             | 9.0.0        | 3.2.1                 | /              | /                        | Python 3.12    |

@@ -196,7 +196,7 @@ Follow these steps to obtain the corresponding source code, install the required
    You can use the following installation command:
 
    ```shell
-   pip install triton-ascend==3.6.0 --extra-index-url=https://mirrors.huaweicloud.com/ascend/repos/pypi
+   pip install triton-ascend==3.6.0.post3 --extra-index-url=https://mirrors.huaweicloud.com/ascend/repos/pypi
    ```
 
    > [!NOTE] Note
