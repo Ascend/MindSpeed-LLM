@@ -220,6 +220,9 @@ def _build_document_sample_shuffle_indices(
             drop_last_partial_sequence = self.config.drop_last_partial_validation_sequence
 
         # Build the sample index
+        # Compile helpers_cpp on demand before Megatron imports the extension.
+        import mindspeed_llm.core.datasets.helpers  # noqa: F401
+
         if self.index_split == Split.valid:
             drop_last_partial_sequence = self.config.drop_last_partial_validation_sequence
         else:
