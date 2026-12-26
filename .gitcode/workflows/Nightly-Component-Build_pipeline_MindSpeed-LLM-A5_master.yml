@@ -1,0 +1,150 @@
+name: Nightly-Component-Build_pipeline_MindSpeed-LLM-A5_master
+
+on:
+  workflow_dispatch:
+  schedule:
+    # GitCode schedules these Ascend repositories in Asia/Shanghai.
+    - cron: '30 2 * * *'
+
+# Keep manual and scheduled runs in order when they share the same latest tag.
+concurrency:
+  enable: true
+  max: 1
+  exceed-action: QUEUE
+  group: a5-mindspeed-llm-nightly
+
+env:
+  # Keep the existing A5 path used by yellow-zone clients until their pull address changes.
+  NIGHTLY_IMAGE: "swr.cn-north-4.myhuaweicloud.com/atlas-ci/mindspeed-llm-a5"
+
+stages:
+  stage_prepare:
+    name: Prepare image tag
+    select: selected_by_default
+    jobs:
+      Prepare_image_tag:
+        name: Prepare image tag
+        permissions:
+          repository: read
+        runs-on: [self-hosted, buildkitTest]
+        outputs:
+          image_tag: ${{ steps.timestamp.outputs.image_tag }}
+        steps:
+          - name: generate timestamp
+            id: timestamp
+            run: |
+              set -eu
+              image_tag="$(TZ=Asia/Shanghai date +%Y%m%d%H%M%S)"
+              output_file="$(printenv ATOMGIT_OUTPUT)"
+              printf 'image_tag=%s\n' "$image_tag" >> "$output_file"
+              printf 'Image tag: %s\n' "$image_tag"
+
+  stage_0:
+    name: Build A5 image
+    select: selected_by_default
+    jobs:
+      Build_nightly_a5_image:
+        name: Build_MindSpeed_LLM_A5
+        permissions:
+          repository: read
+          id-token: write
+        uses: pipelineascode/buildkit-dev/.gitcode/workflows/reusable-build-image.yml@v1.0.1
+        with:
+          dockerfile_url: "https://gitcode.com/Ascend/pytest-infra/blob/main/resources/dockerfile/Dockerfile.mindspeed_llm_a5"
+          harbor_registry: "swr.cn-north-4.myhuaweicloud.com"
+          harbor_image: "atlas-ci/mindspeed-llm-a5"
+          harbor_tag: "${{ jobs.Prepare_image_tag.outputs.image_tag }}"
+          oidc_account_id: "0d336831568090260fd5c01450729240"
+          region: "cn-north-4"
+          provider_name: "pta_swr_nightly"
+          audience: "pta_swr_nightly"
+          agency_name: "pta_swr_nightly"
+          duration_seconds: "3600"
+          runner_label: "buildkitTest"
+          target_platforms: "linux/arm64"
+          build_context: "resources/dockerfile"
+          # Refresh remote artifacts even when their URLs and the Dockerfile are unchanged.
+          no_cache: "1"
+          # Match the official Dockerfile's Ubuntu release via the BuildKit team's SWR mirror.
+          # Docker Hub returned 504. Revisit this override when OS_IMAGE or registry access changes.
+          build_args: "OS_IMAGE=swr.cn-southwest-2.myhuaweicloud.com/ascend_infra/base/ubuntu:22.04"
+
+  stage_verify:
+    name: Verify anonymous pull
+    select: selected_by_default
+    jobs:
+      Verify_image:
+        name: Verify A5 image
+        outputs:
+          digest: ${{ steps.pull.outputs.digest }}
+        runs-on: [self-hosted, buildkitTest]
+        permissions:
+          repository: read
+        env:
+          IMAGE: "${{ env.NIGHTLY_IMAGE }}:${{ jobs.Prepare_image_tag.outputs.image_tag }}"
+        steps:
+          - name: Pull the ARM64 image anonymously
+            id: pull
+            run: |
+              set -euo pipefail
+              if ! command -v skopeo >/dev/null; then
+                if command -v dnf >/dev/null; then
+                  dnf -y install skopeo
+                else
+                  apt-get -qq update
+                  apt-get -qq install -y --no-install-recommends skopeo
+                fi
+              fi
+              pull_dir=$(mktemp -d)
+              trap 'rm -rf -- "$pull_dir"' EXIT
+              [[ "$IMAGE" =~ :[0-9]{14}$ ]] || exit 1
+              expected=$(skopeo inspect --no-creds --raw "docker://$IMAGE" | sha256sum | cut -d' ' -f1)
+              skopeo copy --all --src-no-creds --digestfile "$pull_dir/digest" "docker://$IMAGE" "dir:$pull_dir/image"
+              digest=$(cat "$pull_dir/digest")
+              test "$digest" = "sha256:$expected"
+              skopeo inspect "dir:$pull_dir/image" > "$pull_dir/metadata.json"
+              grep -Eq '"Os":[[:space:]]*"linux"' "$pull_dir/metadata.json"
+              grep -Eq '"Architecture":[[:space:]]*"arm64"' "$pull_dir/metadata.json"
+              printf 'digest=%s\n' "$digest" >> "$(printenv ATOMGIT_OUTPUT)"
+              printf 'Verified image: %s\nPlatform: linux/arm64\nDigest: %s\n' "$IMAGE" "$digest"
+
+  stage_publish:
+    name: Publish latest
+    select: selected_by_default
+    jobs:
+      Publish_latest:
+        name: Publish latest
+        if: ${{ atomgit.repository == 'Ascend/MindSpeed-LLM' && atomgit.ref == 'refs/heads/master' }}
+        permissions:
+          repository: read
+          id-token: write
+        runs-on: [self-hosted, buildkitTest]
+        env:
+          DOCKER_CONFIG: /home/user/.docker
+          PATH: /root/.cache/buildkit/bin/amd64:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+          VERIFIED_DIGEST: "${{ jobs.Verify_image.outputs.digest }}"
+          # Yellow-zone consumers track this original A5 tag until their pull configuration changes.
+          LATEST_IMAGE: "${{ env.NIGHTLY_IMAGE }}:latest"
+        steps:
+          - name: Check verified image digest
+            run: |
+              set -euo pipefail
+              [[ "$VERIFIED_DIGEST" =~ ^sha256:[0-9a-f]{64}$ ]] || exit 1
+          - name: swr login via oidc
+            uses: pipelineascode/buildkit-dev/.gitcode/actions/swr-login@v1.0.1
+            with:
+              account_id: "0d336831568090260fd5c01450729240"
+              registry: "swr.cn-north-4.myhuaweicloud.com"
+              region: "cn-north-4"
+              provider_name: "pta_swr_nightly"
+              audience: "pta_swr_nightly"
+              agency_name: "pta_swr_nightly"
+              duration_seconds: "3600"
+          - name: tag built image as latest
+            run: |
+              set -euo pipefail
+              source_image="${LATEST_IMAGE%:latest}@$VERIFIED_DIGEST"
+              docker buildx imagetools create --tag "$LATEST_IMAGE" "$source_image"
+              docker buildx imagetools inspect "$source_image"
+              docker buildx imagetools inspect "$LATEST_IMAGE" | tee latest.txt
+              grep -Fq "$VERIFIED_DIGEST" latest.txt
