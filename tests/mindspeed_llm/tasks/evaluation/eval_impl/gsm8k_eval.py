@@ -130,7 +130,7 @@ class Gsm8kEval(DatasetEval):
                                     final_answer = answer
                                 else:
                                     final_answer = re.findall(self.output_template, answer_result)
-                                    final_answer = [final_answer[0][::-1].replace('.', '', 1)[::-1]]
+                                    final_answer = final_answer[0][::-1].replace('.', '', 1)[::-1]
                                 logger.info(f"correct: {answers[idx]}, AI: {final_answer}, rank: {dist.get_rank()}")
                                 subject_result[str(index - len(chat_results) + idx + 1)] = final_answer
                                 if subject_result[str(index - len(chat_results) + idx + 1)] == answers[idx]:

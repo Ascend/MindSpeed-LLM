@@ -34,13 +34,17 @@ logger = logging.getLogger(__name__)
 
 
 class Gsm8kEval(DatasetEval):
-    def __init__(self, test_dir, eval_args,
-                 instruction_template="{fewshot_template}\n\n{question}",
-                 output_template=r'The answer is (.*?) '):
+    def __init__(
+        self,
+        test_dir,
+        eval_args,
+        instruction_template="{fewshot_template}\n\n{question}",
+        output_template=r'The answer is (.*?) ',
+    ):
         self.test_dir = test_dir
         self.instruction_template = instruction_template
         self.output_template = output_template
-        self.batch_size = eval_args.evaluation_batch_size      
+        self.batch_size = eval_args.evaluation_batch_size
         self.rank = dist.get_rank()
         self.file_pbar = None
         self.task_pbar = None
@@ -52,9 +56,8 @@ class Gsm8kEval(DatasetEval):
         score_datas = []
         total_acc_n = 0
         total_n = 0
-        rank = None
         args = get_args()
-        
+
         with open(GSM8K_TEMPLATE_DIR, encoding='utf-8') as f:
             gsm8k_few_shot_template = json.load(f)
 
@@ -63,10 +66,10 @@ class Gsm8kEval(DatasetEval):
 
         for file in os.listdir(self.test_dir):
             file_path = os.path.join(self.test_dir, file)
-            
+
             if not os.path.exists(file_path):
                 raise FileNotFoundError(f"Error: {file_path} does not exist.")
-            
+
             with open(file_path, encoding='utf-8') as f:
                 gsm8k_list = []
                 for line in f.readlines():
@@ -78,9 +81,7 @@ class Gsm8kEval(DatasetEval):
 
             if self.max_eval_samples is not None:
                 origin_len = len(gsm8k_list)
-                gsm8k_list = (
-                    gsm8k_list[0:min(self.max_eval_samples, origin_len)]
-                )
+                gsm8k_list = gsm8k_list[0 : min(self.max_eval_samples, origin_len)]
 
                 logger.info("%s length from %s to %s !!!", file_path, str(origin_len), str(len(gsm8k_list)))
 
@@ -88,11 +89,12 @@ class Gsm8kEval(DatasetEval):
                 group = self.broadcast_rank
                 align_start_dp_rank = 0
             else:
-                gsm8k_list, group, align_start_dp_rank = get_final_list_dataset(gsm8k_list, 
-                                                                                dist.get_world_size(), 
-                                                                                args.tensor_model_parallel_size, 
-                                                                                args.pipeline_model_parallel_size
-                                                                                )
+                gsm8k_list, group, align_start_dp_rank = get_final_list_dataset(
+                    gsm8k_list,
+                    dist.get_world_size(),
+                    args.tensor_model_parallel_size,
+                    args.pipeline_model_parallel_size,
+                )
 
             if self.rank == 0:
                 self.task_pbar = tqdm.tqdm(total=len(gsm8k_list), desc=file, leave=False)
@@ -102,16 +104,17 @@ class Gsm8kEval(DatasetEval):
                 if args.chain_of_thought:
                     instruction = four_shots_prompt + item['question'] + "\nLet's think step by step\nAnswer:"
                 else:
-                    instruction = self.instruction_template.format(fewshot_template=gsm8k_few_shot_template['few_shot'],
-                                                                   question=item['question'])
+                    instruction = self.instruction_template.format(
+                        fewshot_template=gsm8k_few_shot_template['few_shot'], question=item['question']
+                    )
                 instructions.append(instruction)
                 answers.append(item['answer'].split('#### ')[-1])
-                
+
                 if len(instructions) == self.batch_size or len(gsm8k_list) == index + 1:
                     chat_results, _ = chat.chat(instruction=instructions, history=[])
                     dist.barrier()
-                    
-                    if align_start_dp_rank >= 0 and len(gsm8k_list) == index + 1 and mpu.get_data_parallel_rank() >= align_start_dp_rank:
+
+                    if len(gsm8k_list) == index + 1 and 0 <= align_start_dp_rank <= mpu.get_data_parallel_rank():
                         chat_results = chat_results[:-1]
 
                     for idx, chat_result in enumerate(chat_results):
@@ -129,7 +132,7 @@ class Gsm8kEval(DatasetEval):
                                     final_answer = answer
                                 else:
                                     final_answer = re.findall(self.output_template, answer_result)
-                                    final_answer = [final_answer[0][::-1].replace('.', '', 1)[::-1]]
+                                    final_answer = final_answer[0][::-1].replace('.', '', 1)[::-1]
                                 logger.info(f"correct: {answers[idx]}, AI: {final_answer}, rank: {dist.get_rank()}")
                                 subject_result[str(index - len(chat_results) + idx + 1)] = final_answer
                                 if subject_result[str(index - len(chat_results) + idx + 1)] == answers[idx]:
@@ -137,20 +140,19 @@ class Gsm8kEval(DatasetEval):
                         except Exception as e:
                             if dist.get_rank() in group[0]:
                                 logger.info(e)
-                            subject_result[str(index - len(chat_results) + idx + 1)] = str(
-                                e) + ". AI answer:" + answer
+                            subject_result[str(index - len(chat_results) + idx + 1)] = str(e) + ". AI answer:" + answer
 
                     instructions = []
                     answers = []
 
                 if self.task_pbar is not None:
                     self.task_pbar.update()
-                
+
                 index += 1
 
             if dist.get_rank() in group[0]:
                 question_num = len(gsm8k_list)
-                if align_start_dp_rank >= 0 and mpu.get_data_parallel_rank() >= align_start_dp_rank:
+                if 0 <= align_start_dp_rank <= mpu.get_data_parallel_rank():
                     question_num -= 1
                 if not args.broadcast:
                     local_tensor = torch.tensor([acc_n, question_num], device=torch.cuda.current_device())
@@ -159,7 +161,9 @@ class Gsm8kEval(DatasetEval):
                 else:
                     total_questions = question_num
                 if dist.get_rank() == 0:
-                    logger.info(f'There {acc_n} corrects in {total_questions} questions, with accuracy {acc_n / total_questions}')
+                    logger.info(
+                        f'There {acc_n} corrects in {total_questions} questions, with accuracy {acc_n / total_questions}'
+                    )
                     total_n += total_questions
                     total_acc_n += acc_n
                     score_datas.append(['gsm8k', total_questions, acc_n / total_questions])
@@ -168,7 +172,7 @@ class Gsm8kEval(DatasetEval):
                 self.task_pbar.close()
 
             if self.file_pbar is not None:
-                self.file_pbar.update()        
+                self.file_pbar.update()
 
         if dist.get_rank() in group[0]:
             logger.info(f"gsm8k acc = {total_acc_n}/{total_n}={check_divisible_by_zero(total_acc_n, total_n)}")
@@ -176,5 +180,7 @@ class Gsm8kEval(DatasetEval):
         score_df = pd.DataFrame(columns=['subject', 'question_n', 'acc'], data=score_datas)
         return final_result, score_df
 
-    def top_k_eval(self, ) -> (dict, pd.DataFrame):
+    def top_k_eval(
+        self,
+    ) -> (dict, pd.DataFrame):
         pass
