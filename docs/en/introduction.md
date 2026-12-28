@@ -34,7 +34,7 @@ The MindSpeed LLM architecture is shown in [Figure 1](#architecture) and consist
 
 ## Features
 
-- Mainstream LLMs: Supports more than 100 mainstream LLM models, including the Qwen3, DeepSeek, and Mamba2 family. It covers LLM architectures such as dense, MoE, and SSM, and provides high-performance training scripts tailored for the Ascend architecture that are ready to use.
+- Mainstream LLMs: Supports more than 100 mainstream LLM models, including the Qwen3, DeepSeek, and Mamba2 family. It covers LLM architectures such as Dense, MoE, and SSM, and provides high-performance training scripts tailored for the Ascend architecture that are ready to use.
 
 - Distributed pretraining: Provides end-to-end distributed pretraining, including a data preprocessing solution and multi-dimensional parallel strategies, including tensor parallelism (TP), pipeline parallelism (PP), data parallelism (DP), context parallelism (CP), and expert parallelism (EP).
 

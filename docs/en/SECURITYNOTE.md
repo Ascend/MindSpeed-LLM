@@ -2,7 +2,7 @@
 
 ## System Security Hardening
 
-1. You are advised to enable ASLR at level 2 on the system. It is also known as full randomization of address space layout. You can configure it as follows.
+1. You are advised to enable ASLR at level 2 on the system. It is also known as full randomization of address space layout. You can configure it as follows:
 
     ```shell
     echo 2 > /proc/sys/kernel/randomize_va_space

@@ -1,5 +1,7 @@
 # Weight Conversion
 
+This document describes weight conversion, covering the mutual conversion between the Hugging Face and Megatron-MCore weight formats, weight download, and debugging of reduced-layer Hugging Face weight conversion. This document applies to users who need to convert and migrate LLM weight formats.
+
 ## Weight Conversion Background
 
 As model scale grows from the hundred-million level to the trillion level, terabyte-scale parameter models place extremely high demands on system resources during deployment and migration, and a single device cannot hold the full set of model parameters. MindSpeed LLM uses a memory-efficient weight conversion solution that supports on-demand loading to address the tendency of large-parameter models to crash during conversion. Therefore, it provides a technical foundation for the efficient training and application of ultra-large models.
@@ -199,7 +201,7 @@ bash examples/mcore/qwen3_moe/ckpt_convert_qwen3_moe_235b_mcore2hf.sh
 
 ### Debug Feature: Converting Hugging Face Reduced-Layer Weights to the MCore Format
 
-This framework supports **reduced-layer debugging** when converting Hugging Face weights to the MCore format without changing the model configuration file. You can configure the reduction with the following CLI parameters.
+This framework supports **reduced-layer debugging** when converting Hugging Face weights to the MCore format without changing the model configuration file. You can configure the reduction with the following CLI parameters:
 
 `--num-layers`
 

@@ -71,21 +71,21 @@ step_time = computation_time
 
 ## 性能数据采集
 
-详细参数见[性能数据采集](../tools/profiling.md)。官方工具的采集方式和适用场景请参考《性能问题通用定位指南》中的“[性能工具的使用](https://gitcode.com/Ascend/docs/blob/master/MindStudio/26.1.0/zh/cases/general_performance_issue_troubleshooting_guide/performance_tool_usage.md)”章节。
+详细参数见[性能数据采集](../tools/profiling.md)。官方工具的采集方式和适用场景请参考[msProf快速入门](https://gitcode.com/Ascend/msprof/blob/26.3.0/docs/zh/quick_start/msprof_quick_start.md)。
 
 ### 采集方式选择
 
-昇腾性能工具提供命令行采集、框架 Profiler、动态采集和在线监测等多种方式。FSDP2 训练优先使用 MindSpeed LLM 已封装的 Ascend PyTorch 调优工具（Ascend PyTorch Profiler），Profiling 参数配置请参见[性能数据采集](../tools/profiling.md)。仅在需要补充底层数据或进行长时间监测时，才选择其他工具。
+昇腾性能工具提供命令行采集、框架Profiler、动态采集和在线监测等多种方式。FSDP2训练优先使用MindSpeed LLM已封装的Ascend PyTorch调优工具（Ascend PyTorch Profiler），Profiling参数配置请参见[性能数据采集](../tools/profiling.md)。仅在需要补充底层数据或进行长时间监测时，才选择其他工具。
 
 FSDP2 Profiler 的采集项应随分析目标选择：
 
 | 分析目标 | 推荐配置 |
 | --- | --- |
-| 常规性能分析 | `profile_level=level1`，同时采集 CPU 和 NPU |
-| 对比 NPU 端执行耗时 | 关闭 stack、memory 和 shape 等附加项 |
-| 定位热点算子的代码位置 | 在常规配置上增加 `profile_with_stack=true` |
-| 分析算子显存申请 | 增加 `profile_with_memory=true`，必要时同时记录 shape |
-| 分析集群通信 | `profile_level=level1`，采集具有代表性的多个 rank |
+| 常规性能分析 | `profile_level=level1`，同时采集CPU和NPU |
+| 对比 NPU 端执行耗时 | 关闭stack、memory和shape等附加项 |
+| 定位热点算子的代码位置 | 在常规配置上增加`profile_with_stack=true` |
+| 分析算子显存申请 | 增加`profile_with_memory=true`，必要时同时记录shape |
+| 分析集群通信 | `profile_level=level1`，采集具有代表性的多个rank |
 
 **采集等级与数据对应关系**
 

@@ -391,7 +391,7 @@ Contains parameters related to dataset loading, preprocessing, and data formats.
       <td>reset_attention_mask</td>
       <td>Optional[bool]</td>
       <td>False</td>
-      <td>For pretraining pack scenarios, when enabled, the system generates <code>actual_seq_len</code> based on the eod position and passes it to the model for training. Enabling <code>reset_attention_mask</code> requires enabling <code>append_eod</code>.</td>
+      <td>For pretraining pack scenarios, when enabled, the system generates <code>actual_seq_len</code> based on the EOD position and passes it to the model for training. Enabling <code>reset_attention_mask</code> requires enabling <code>append_eod</code>.</td>
     </tr>
     <tr>
       <td>append_eod</td>
