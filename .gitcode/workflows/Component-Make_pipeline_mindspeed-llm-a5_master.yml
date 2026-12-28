@@ -1,4 +1,4 @@
-name: Nightly-Component-Build_pipeline_MindSpeed-LLM-A5_master
+name: Component-Make_pipeline_mindspeed-llm-a5_master
 
 on:
   workflow_dispatch:
