@@ -113,25 +113,26 @@ class BoolqEval(DatasetEval):
                         chat_results = chat_results[:-1]
                     if chat_results:
                         for idx, chat_result in enumerate(chat_results):
-                            answer = chat_result[1].lstrip().strip() if not args.alternative_prompt else first_capital_postprocess(chat_results[0])
+                            question_id = str(index - len(instructions) + idx + 1)
+                            answer = chat_result[1].lstrip().strip() if not args.alternative_prompt else first_capital_postprocess(chat_result)
                             try:
                                 if dist.get_rank() in group[0]:
                                     if not args.alternative_prompt:
                                         logger.info(f"correct: {str(targets[idx])[0]}, AI: {answer}")
-                                        subject_result[str(index - len(chat_result) + idx + 1)] = answer
-                                        if subject_result[str(index - len(chat_result) + idx + 1)] == str(targets[idx])[0]:
+                                        subject_result[question_id] = answer
+                                        if subject_result[question_id] == str(targets[idx])[0]:
                                             acc_n += 1
                                     else:
                                         if not args.origin_postprocess and answer not in 'ABCD':
                                             answer = self.answer_reference[answer]
                                         logger.info(f"correct: {self.answer_reference[str(targets[idx])]}, AI: {answer}")
-                                        subject_result[str(index - len(chat_result) + idx + 1)] = answer
-                                        if subject_result[str(index - len(chat_result) + idx + 1)] == self.answer_reference[str(targets[idx])]:
+                                        subject_result[question_id] = answer
+                                        if subject_result[question_id] == self.answer_reference[str(targets[idx])]:
                                             acc_n += 1
                             except Exception as e:
                                 if rank == 0:
                                     logger.info(e)
-                                subject_result[str(index - len(chat_result) + idx + 1)] = str(
+                                subject_result[question_id] = str(
                                     e) + ". AI answer:" + answer
                     instructions = []
                     targets = []

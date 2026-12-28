@@ -33,12 +33,20 @@ logger = logging.getLogger(__name__)
 
 
 class BoolqEval(DatasetEval):
-    def __init__(self, test_dir, eval_args,
-                 instruction_template="{passage}\nQuestion: {question}?\nAnswer:"):
+    def __init__(self, test_dir, eval_args, instruction_template="{passage}\nQuestion: {question}?\nAnswer:"):
         self.test_dir = test_dir
         self.instruction_template = instruction_template
         self.alternative_prompt = "{title} -- {passage}\nQuestion: {question}\nA. Yes\nB. No\nAnswer:"
-        self.answer_reference = {'True': 'A', 'False': 'B', 'Yes': 'A', 'No': 'B', 'Y': 'A', 'N': 'B', 'T': 'A', 'F': 'B'}
+        self.answer_reference = {
+            'True': 'A',
+            'False': 'B',
+            'Yes': 'A',
+            'No': 'B',
+            'Y': 'A',
+            'N': 'B',
+            'T': 'A',
+            'F': 'B',
+        }
         self.batch_size = eval_args.evaluation_batch_size
         self.rank = dist.get_rank()
         self.file_pbar = None
@@ -63,10 +71,10 @@ class BoolqEval(DatasetEval):
             if 'dev' not in file:
                 continue
             file_path = os.path.join(self.test_dir, file)
-            
+
             if not os.path.exists(file_path):
                 raise FileExistsError("The file ({}) does not exist !".format(file_path))
-            
+
             with open(file_path, encoding='utf-8') as f:
                 boolq_question_list = []
                 for line in f.readlines():
@@ -78,21 +86,20 @@ class BoolqEval(DatasetEval):
 
             if self.max_eval_samples is not None:
                 origin_len = len(boolq_question_list)
-                boolq_question_list = (
-                    boolq_question_list[0:min(self.max_eval_samples, origin_len)]
-                )
+                boolq_question_list = boolq_question_list[0 : min(self.max_eval_samples, origin_len)]
 
                 logger.info("%s length from %s to %s !!!", file, str(origin_len), str(len(boolq_question_list)))
-            
+
             if args.broadcast:
                 group = self.broadcast_rank
                 align_start_dp_rank = 0
             else:
-                boolq_question_list, group, align_start_dp_rank = get_final_list_dataset(boolq_question_list, 
-                                                                                        dist.get_world_size(), 
-                                                                                        args.tensor_model_parallel_size, 
-                                                                                        args.pipeline_model_parallel_size
-                                                                                        )
+                boolq_question_list, group, align_start_dp_rank = get_final_list_dataset(
+                    boolq_question_list,
+                    dist.get_world_size(),
+                    args.tensor_model_parallel_size,
+                    args.pipeline_model_parallel_size,
+                )
 
             if self.rank == 0:
                 self.task_pbar = tqdm.tqdm(total=len(boolq_question_list), desc=file, leave=False)
@@ -100,7 +107,9 @@ class BoolqEval(DatasetEval):
             index = 0
             for _, item in enumerate(boolq_question_list):
                 if args.alternative_prompt:
-                    instruction = self.alternative_prompt.format(title=item['title'], passage=item['passage'], question=item['question'])
+                    instruction = self.alternative_prompt.format(
+                        title=item['title'], passage=item['passage'], question=item['question']
+                    )
                 else:
                     instruction = self.instruction_template.format(passage=item['passage'], question=item['question'])
                 instructions.append(instruction)
@@ -108,41 +117,50 @@ class BoolqEval(DatasetEval):
 
                 if len(instructions) == self.batch_size or len(boolq_question_list) == index + 1:
                     chat_results, rank = chat.chat(instruction=instructions, history=[])
-                    if align_start_dp_rank >= 0 and len(boolq_question_list) == index + 1 and mpu.get_data_parallel_rank() >= align_start_dp_rank:
+                    if (
+                        len(boolq_question_list) == index + 1
+                        and 0 <= align_start_dp_rank <= mpu.get_data_parallel_rank()
+                    ):
                         chat_results = chat_results[:-1]
                     if chat_results:
                         for idx, chat_result in enumerate(chat_results):
-                            answer = chat_result[1].lstrip().strip() if not args.alternative_prompt else first_capital_postprocess(chat_results[0])
+                            question_id = str(index - len(instructions) + idx + 1)
+                            answer = (
+                                chat_result[1].lstrip().strip()
+                                if not args.alternative_prompt
+                                else first_capital_postprocess(chat_result)
+                            )
                             try:
                                 if dist.get_rank() in group[0]:
                                     if not args.alternative_prompt:
                                         logger.info(f"correct: {str(targets[idx])[0]}, AI: {answer}")
-                                        subject_result[str(index - len(chat_result) + idx + 1)] = answer
-                                        if subject_result[str(index - len(chat_result) + idx + 1)] == str(targets[idx])[0]:
+                                        subject_result[question_id] = answer
+                                        if subject_result[question_id] == str(targets[idx])[0]:
                                             acc_n += 1
                                     else:
                                         if not args.origin_postprocess and answer not in 'ABCD':
                                             answer = self.answer_reference[answer]
-                                        logger.info(f"correct: {self.answer_reference[str(targets[idx])]}, AI: {answer}")
-                                        subject_result[str(index - len(chat_result) + idx + 1)] = answer
-                                        if subject_result[str(index - len(chat_result) + idx + 1)] == self.answer_reference[str(targets[idx])]:
+                                        logger.info(
+                                            f"correct: {self.answer_reference[str(targets[idx])]}, AI: {answer}"
+                                        )
+                                        subject_result[question_id] = answer
+                                        if subject_result[question_id] == self.answer_reference[str(targets[idx])]:
                                             acc_n += 1
                             except Exception as e:
                                 if rank == 0:
                                     logger.info(e)
-                                subject_result[str(index - len(chat_result) + idx + 1)] = str(
-                                    e) + ". AI answer:" + answer
+                                subject_result[question_id] = str(e) + ". AI answer:" + answer
                     instructions = []
                     targets = []
 
                 if self.task_pbar is not None:
                     self.task_pbar.update()
-                
+
                 index += 1
 
             if dist.get_rank() in group[0]:
                 question_num = len(boolq_question_list)
-                if align_start_dp_rank >= 0 and mpu.get_data_parallel_rank() >= align_start_dp_rank:
+                if 0 <= align_start_dp_rank <= mpu.get_data_parallel_rank():
                     question_num -= 1
                 if not args.broadcast:
                     local_tensor = torch.tensor([acc_n, question_num], device=torch.cuda.current_device())
@@ -151,7 +169,9 @@ class BoolqEval(DatasetEval):
                 else:
                     total_questions = question_num
                 if dist.get_rank() == 0:
-                    logger.info(f'{file} has {acc_n} corrects in {total_questions} questions, with accuracy {acc_n / total_questions}')
+                    logger.info(
+                        f'{file} has {acc_n} corrects in {total_questions} questions, with accuracy {acc_n / total_questions}'
+                    )
                     total_n += total_questions
                     total_acc_n += acc_n
                     answer_result[file] = subject_result
@@ -169,5 +189,7 @@ class BoolqEval(DatasetEval):
         score_df = pd.DataFrame(columns=['subject', 'question_n', 'acc'], data=score_datas)
         return answer_result, score_df
 
-    def top_k_eval(self, ) -> (dict, pd.DataFrame):
+    def top_k_eval(
+        self,
+    ) -> (dict, pd.DataFrame):
         pass
