@@ -127,6 +127,7 @@
 
     - `DATA_PATH`：数据集路径。请注意实际数据预处理生成文件末尾会增加`_text_document`，该参数填写到数据集的文件前缀即可。例如实际的数据集相对路径是`./dataset/enwiki/enwiki_text_document.bin`等，那么只需填`./dataset/enwiki/enwiki_text_document`即可。
     - `CKPT_LOAD_DIR`：权重加载路径。预训练时可以选择随机初始化模型权重，此时该参数不用配置，同时需要注释掉预训练脚本中的`--load ${CKPT_LOAD_DIR} \`代码行。
+    - `--enable-hf2mg-convert`：Qwen3-8B预训练脚本中默认带有该参数，用于开启HF→Megatron权重转换。启用时`--load`必须指向HuggingFace格式的权重目录，不支持已转换的Megatron格式权重。若按[权重转换](../../../tools/checkpoint_convert_hf_mcore_large_params.md)得到Megatron格式权重并填入`CKPT_LOAD_DIR`，请删除（或注释掉）预训练脚本中的`--enable-hf2mg-convert`参数，否则工具会在`CKPT_LOAD_DIR`下查找HuggingFace权重并报错。
     - `tokenizer-type`：参数值为PretrainedFromHF时，词表路径仅需要填到模型文件夹即可，不需要到tokenizer.model文件；参数值不为PretrainedFromHF时，例如Qwen3Tokenizer，需要指定到tokenizer.model文件。示例如下：
 
         ```bash
