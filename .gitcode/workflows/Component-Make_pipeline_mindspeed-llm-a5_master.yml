@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   schedule:
     # GitCode schedules these Ascend repositories in Asia/Shanghai.
-    - cron: '30 2 * * *'
+    - cron: '10 4 * * *'
 
 # Keep manual and scheduled runs in order when they share the same latest tag.
 concurrency:
