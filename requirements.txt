@@ -1,5 +1,5 @@
 numpy
-transformers==5.2.0
+transformers[kernels]==5.2.0
 scipy
 sentencepiece
 einops
